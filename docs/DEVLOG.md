@@ -4,6 +4,11 @@ Format per entry: `YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI | othe
 
 ## Entries
 
+### 2026-11-26 · 22.5 · Tool: Cursor · Risk heat map layers
+Colorblind 5-step green→red palette; hazard GeoJSON (PE/BO) + vulnerability toggles; fitBounds to city cells; Sample data badge; demo-cell API fallback so landing Lima shows colored cells; smooth circle view; cell panel hazard + zone-history link. No individual homes in payloads.
+
+**Tests:** map-cells palette; lint/typecheck/copy/i18n; FC_NUM_RUNS=1000 suite.
+
 ### 2026-11-26 · 22.2 · Tool: Cursor · Recurrence statistics
 Pure Poisson `recurrence.ts` (rate, P=1−e^(−λt), rounding, &lt;3 guard). `config/seismic.json` completeness years verified:false. Result section with required long-term-statistic wording; cross-check tip when frequent M≥6 vs coarse hazard — does not change risk index. Methodology + AUDIT UNVERIFIED for completeness years.
 

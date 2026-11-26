@@ -42,11 +42,25 @@ describe("map demo cells", () => {
 });
 
 describe("elevated scale", () => {
-  it("maps shares into five sequential steps", () => {
+  it("maps shares into five sequential green→red steps", () => {
     expect(elevatedStepIndex(0)).toBe(0);
     expect(elevatedStepIndex(0.19)).toBe(0);
     expect(elevatedStepIndex(0.39)).toBe(1);
     expect(elevatedStepIndex(0.99)).toBe(4);
-    expect(elevatedFill(0.5)).toMatch(/^#/);
+    expect(elevatedFill(0.05)).toBe("#2f8f5b");
+    expect(elevatedFill(0.5)).toBe("#e08a2e");
+    expect(elevatedFill(0.95)).toBe("#8f1d2c");
+  });
+
+  it("palette steps have distinct lightness for colorblind separation", () => {
+    const fills = [
+      elevatedFill(0.1),
+      elevatedFill(0.3),
+      elevatedFill(0.5),
+      elevatedFill(0.7),
+      elevatedFill(0.9),
+    ];
+    expect(new Set(fills).size).toBe(5);
   });
 });
+

@@ -7,10 +7,11 @@ import { AppShell } from "@/components/layout/app-shell";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { MapLegend } from "@/components/map/map-legend";
 import { loadLocationDraft } from "@/lib/check/draft-store";
-import { ELEVATED_SCALE } from "@/lib/map/scale";
 import type { MapCell, MapCity } from "@/lib/map/types";
 import type { Level, Typology } from "@/domain/types";
+import { Link } from "@/i18n/navigation";
 
 const VulnerabilityMap = dynamic(
   () =>
@@ -34,6 +35,8 @@ type ApiResponse = {
   city: string;
   cities: MapCity[];
   cells: MapCell[];
+  isDemo?: boolean;
+  hazardGeo?: string;
 };
 
 export function MapView() {
@@ -53,6 +56,11 @@ export function MapView() {
   const [homePin, setHomePin] = useState<{ lat: number; lng: number } | null>(
     null,
   );
+  const [isDemo, setIsDemo] = useState(false);
+  const [hazardUrl, setHazardUrl] = useState<string | null>(null);
+  const [showVulnerability, setShowVulnerability] = useState(true);
+  const [showHazard, setShowHazard] = useState(true);
+  const [smoothView, setSmoothView] = useState(false);
 
   useEffect(() => {
     const draft = loadLocationDraft();
@@ -73,6 +81,8 @@ export function MapView() {
       if (data.ok) {
         setCities(data.cities);
         setCells(data.cells);
+        setIsDemo(Boolean(data.isDemo));
+        setHazardUrl(data.hazardGeo ?? null);
       } else {
         setLoadError(true);
         setCells([]);
@@ -105,6 +115,9 @@ export function MapView() {
     [cells],
   );
 
+  const hazardLevelForCity =
+    city.id === "lima" ? 4 : city.id === "cochabamba" ? 3 : null;
+
   return (
     <AppShell>
       <div className="mx-auto w-full max-w-[var(--content-max)] overflow-x-hidden px-0 sm:px-0">
@@ -136,6 +149,45 @@ export function MapView() {
               )}
             </select>
           </label>
+        </div>
+
+        <div className="mb-2 flex flex-wrap gap-2 px-4 pb-1">
+          <button
+            type="button"
+            className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${
+              showVulnerability
+                ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
+                : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
+            }`}
+            onClick={() => setShowVulnerability((v) => !v)}
+            aria-pressed={showVulnerability}
+          >
+            {t("layerVulnerability")}
+          </button>
+          <button
+            type="button"
+            className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${
+              showHazard
+                ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
+                : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
+            }`}
+            onClick={() => setShowHazard((v) => !v)}
+            aria-pressed={showHazard}
+          >
+            {t("layerHazard")}
+          </button>
+          <button
+            type="button"
+            className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${
+              smoothView
+                ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
+                : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
+            }`}
+            onClick={() => setSmoothView((v) => !v)}
+            aria-pressed={smoothView}
+          >
+            {t("smoothView")}
+          </button>
         </div>
 
         <div className="mb-2 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -190,23 +242,19 @@ export function MapView() {
           homePin={homePin}
           selectedId={selected?.gridCellId ?? null}
           onSelect={setSelected}
+          showVulnerability={showVulnerability}
+          showHazard={showHazard}
+          hazardUrl={hazardUrl}
+          smoothView={smoothView}
+          fitToCells
         />
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 px-4 text-xs text-[var(--color-ink-muted)]">
-          <span className="font-medium text-[var(--color-ink)]">
-            {t("legend")}
-          </span>
-          {ELEVATED_SCALE.map((step, i) => (
-            <span key={step.labelKey} className="inline-flex items-center gap-1">
-              <span
-                className="inline-block h-3 w-5 border border-[var(--color-concrete-300)]"
-                style={{ background: step.fill }}
-                aria-hidden
-              />
-              {t(`scale.step${i + 1}`)}
-            </span>
-          ))}
-        </div>
+        <MapLegend
+          showVulnerability={showVulnerability}
+          showHazard={showHazard}
+          isDemo={isDemo}
+          hazardSource={t("hazardSource")}
+        />
 
         <section className="mt-6 px-4 pb-8" aria-labelledby="top-cells-heading">
           <h2
@@ -287,6 +335,17 @@ export function MapView() {
                 ))}
               </ul>
             </div>
+            {hazardLevelForCity != null ? (
+              <p>
+                {t("cellHazard", { level: hazardLevelForCity })}
+              </p>
+            ) : null}
+            <Link
+              href={`/check/location?lat=${selected.centerLat}&lng=${selected.centerLng}`}
+              className="inline-block font-semibold text-[var(--color-brand)] underline-offset-4 hover:underline"
+            >
+              {t("zoneHistoryLink")}
+            </Link>
             <p className="text-[var(--color-ink-muted)]">{t("privacyNote")}</p>
           </div>
         ) : null}

@@ -60,8 +60,10 @@
       "title": "Señal del barrio",
       "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Datos de demostración.",
       "cta": "Abrir el mapa comunitario",
-      "attribution": "© Colaboradores de OpenStreetMap"
+      "attribution": "© Colaboradores de OpenStreetMap",
+      "sampleData": "Datos de muestra"
     },
+
     "biz": {
       "title": "Para profesionales e instituciones",
       "sub": "Precios indicativos — punto de partida, no cotización.",
@@ -681,6 +683,16 @@
       "allTypologies": "Todos los tipos"
     },
     "legend": "Proporción amarillo + rojo",
+    "legendVulnerability": "Vulnerabilidad de viviendas (proporción amarillo+rojo)",
+    "legendHazard": "Nivel de amenaza sísmica",
+    "hazardLevel": "Nivel {level}",
+    "hazardSource": "Fuente de amenaza: zonificación / tabla de ciudades (ver licencia del geojson). Polígonos demo simplificados.",
+    "layerVulnerability": "Capa de vulnerabilidad",
+    "layerHazard": "Capa de amenaza",
+    "smoothView": "Vista suave",
+    "sampleData": "Datos de muestra",
+    "cellHazard": "Nivel de amenaza del área: {level}",
+    "zoneHistoryLink": "Historia sísmica de esta zona",
     "scale": {
       "step1": "0–20%",
       "step2": "20–40%",
@@ -693,12 +705,13 @@
     "homes": "{count} casas",
     "cellDetail": "Detalle de la zona",
     "topTypologies": "Tipos de construcción más comunes",
-    "privacyNote": "Los centros son aproximados (~100 m). Nunca se muestran direcciones exactas.",
+    "privacyNote": "Los centros son aproximados (~100 m). Nunca se muestran direcciones exactas. Solo celdas con k ≥ 5 casas.",
     "loading": "Cargando datos del mapa…",
     "empty": "Ninguna zona coincide con estos filtros.",
     "close": "Cerrar",
     "attribution": "© Colaboradores de OpenStreetMap"
   },
+
   "pros": {
     "title": "Profesionales",
     "subtitle": "Directorio de muestra para ciudades demo. Solo puedes pedir una revisión si ya tienes un resultado.",

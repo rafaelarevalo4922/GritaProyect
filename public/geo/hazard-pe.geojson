@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "source": "Peru E.030-2018 seismic zoning (city-table approximation for demo cities)",
+    "license": "Public zoning reference; map geometries are simplified for Grieta demo (not official cadastral boundaries)",
+    "countryCode": "PE",
+    "verified": false
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "hazardLevel": 4,
+        "name": "Lima metro (Zona 4)",
+        "source": "E.030-2018"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-77.18, -11.90],
+          [-76.85, -11.90],
+          [-76.85, -12.25],
+          [-77.18, -12.25],
+          [-77.18, -11.90]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hazardLevel": 4,
+        "name": "Callao–Lima coast band",
+        "source": "E.030-2018"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-77.22, -12.00],
+          [-77.10, -12.00],
+          [-77.10, -12.15],
+          [-77.22, -12.15],
+          [-77.22, -12.00]
+        ]]
+      }
+    }
+  ]
+}

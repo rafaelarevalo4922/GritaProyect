@@ -60,8 +60,10 @@
       "title": "Neighborhood signal",
       "sub": "Anonymized cells with enough homes to protect privacy. Built from demo screening data.",
       "cta": "Open the community map",
-      "attribution": "© OpenStreetMap contributors"
+      "attribution": "© OpenStreetMap contributors",
+      "sampleData": "Sample data"
     },
+
     "biz": {
       "title": "For professionals and institutions",
       "sub": "Indicative pricing — conversation starters, not quotes.",
@@ -682,6 +684,16 @@
       "allTypologies": "All building types"
     },
     "legend": "Share yellow + red",
+    "legendVulnerability": "Home vulnerability (yellow+red share)",
+    "legendHazard": "Seismic hazard level",
+    "hazardLevel": "Level {level}",
+    "hazardSource": "Hazard source: country zoning / city table (see geojson license). Demo polygons are simplified.",
+    "layerVulnerability": "Vulnerability layer",
+    "layerHazard": "Hazard layer",
+    "smoothView": "Smooth view",
+    "sampleData": "Sample data",
+    "cellHazard": "Area hazard level: {level}",
+    "zoneHistoryLink": "Seismic history of this area",
     "scale": {
       "step1": "0–20%",
       "step2": "20–40%",
@@ -694,7 +706,7 @@
     "homes": "{count} homes",
     "cellDetail": "Area detail",
     "topTypologies": "Most common building types",
-    "privacyNote": "Centers are approximate (~100 m). Exact addresses are never shown.",
+    "privacyNote": "Centers are approximate (~100 m). Exact addresses are never shown. Only cells with k ≥ 5 homes.",
     "loading": "Loading map data…",
     "empty": "No areas match these filters yet.",
     "close": "Close",

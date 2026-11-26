@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "source": "Bolivia seismic zoning placeholder (city-table approximation)",
+    "license": "Placeholder geometries for Grieta demo — pending engineer review",
+    "countryCode": "BO",
+    "verified": false
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "hazardLevel": 3,
+        "name": "Cochabamba metro (level 3)",
+        "source": "config/countries/bo.json (unverified)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-66.28, -17.30],
+          [-66.05, -17.30],
+          [-66.05, -17.48],
+          [-66.28, -17.48],
+          [-66.28, -17.30]
+        ]]
+      }
+    }
+  ]
+}

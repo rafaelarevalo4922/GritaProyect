@@ -27,17 +27,30 @@ export function LandingPage() {
   const tCommon = useTranslations("common");
   const [cells, setCells] = useState<MapCell[]>([]);
   const [city, setCity] = useState<MapCity | null>(null);
+  const [isDemo, setIsDemo] = useState(false);
+  const [hazardUrl, setHazardUrl] = useState<string | null>(null);
 
   useEffect(() => {
     void fetch("/api/map/cells?city=lima")
       .then((r) => r.json())
-      .then((data: { ok: boolean; cells: MapCell[]; cities: MapCity[] }) => {
-        if (!data.ok) return;
-        setCells(data.cells);
-        setCity(data.cities.find((c) => c.id === "lima") ?? null);
-      })
+      .then(
+        (data: {
+          ok: boolean;
+          cells: MapCell[];
+          cities: MapCity[];
+          isDemo?: boolean;
+          hazardGeo?: string;
+        }) => {
+          if (!data.ok) return;
+          setCells(data.cells);
+          setIsDemo(Boolean(data.isDemo));
+          setHazardUrl(data.hazardGeo ?? null);
+          setCity(data.cities.find((c) => c.id === "lima") ?? null);
+        },
+      )
       .catch(() => undefined);
   }, []);
+
 
   return (
     <div className="overflow-x-hidden bg-[var(--color-paper)] text-[var(--color-ink)]">
@@ -160,14 +173,28 @@ export function LandingPage() {
           </Link>
         </div>
         {city ? (
-          <VulnerabilityMap
-            cells={cells}
-            center={city.center}
-            zoom={city.zoom}
-            attribution={t("mapTeaser.attribution")}
-            selectedId={null}
-            onSelect={() => undefined}
-          />
+          <div>
+            {isDemo ? (
+              <p
+                className="mb-2 inline-block rounded-[var(--radius-sm)] bg-[var(--color-level-amber-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--color-level-amber)]"
+                data-testid="sample-data-badge"
+              >
+                {t("mapTeaser.sampleData")}
+              </p>
+            ) : null}
+            <VulnerabilityMap
+              cells={cells}
+              center={city.center}
+              zoom={city.zoom}
+              attribution={t("mapTeaser.attribution")}
+              selectedId={null}
+              onSelect={() => undefined}
+              showVulnerability
+              showHazard
+              hazardUrl={hazardUrl}
+              fitToCells
+            />
+          </div>
         ) : null}
       </section>
 

@@ -101,6 +101,7 @@ From `docs/submission/FINAL_CHECKLIST.md` + `grieta-entrega/fuera-del-repo/`:
 | --- | --- | --- |
 | Catalog completeness years (`config/seismic.json` M6=1973, M7=1900) | **UNVERIFIED** | Placeholders; cite a PE/BO completeness study before `verified:true` |
 | Recurrence Poisson model | **PASS** (method) | Standard; display rounding + &lt;3 guard; does not change risk index |
+| Hazard GeoJSON (`public/geo/hazard-*.geojson`) | **UNVERIFIED** | Simplified demo polygons from city zoning; not official cadastral boundaries |
 
 ## Top blockers
 

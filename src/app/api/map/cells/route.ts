@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { Level, Typology } from "@/domain/types";
-import { listMapCities } from "@/lib/map/demo-cells";
+import { getDemoCells, listMapCities } from "@/lib/map/demo-cells";
 import { filterRpcCells, mapRpcCell, type RpcCell } from "@/lib/map/from-rpc";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -18,8 +18,8 @@ const TYPOLOGIES = new Set<Typology>([
 ]);
 
 /**
- * Aggregated vulnerability cells. Live data from `vulnerability_cells` RPC.
- * Synthetic seed cells are not served here (unit fixtures / seed script only).
+ * Aggregated vulnerability cells (k ≥ 5). Prefers live RPC; falls back to
+ * demo seed cells so landing / map always show Lima colored cells.
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -58,6 +58,8 @@ export async function GET(request: Request) {
   }
 
   let cells: ReturnType<typeof mapRpcCell>[] = [];
+  let isDemo = false;
+
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
     const { data, error } = await supabase.rpc("vulnerability_cells", {
@@ -73,10 +75,20 @@ export async function GET(request: Request) {
     }
   }
 
+  if (cells.length === 0) {
+    isDemo = true;
+    cells = getDemoCells({ city: cityParam, level, typology });
+  }
+
   return NextResponse.json(
     {
       ok: true,
       city: cityParam,
+      isDemo,
+      hazardGeo:
+        cityMeta.countryCode === "BO"
+          ? "/geo/hazard-bo.geojson"
+          : "/geo/hazard-pe.geojson",
       cities: listMapCities().map((c) => ({
         id: c.id,
         name: c.name,
