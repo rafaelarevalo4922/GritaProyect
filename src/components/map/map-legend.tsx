@@ -8,6 +8,7 @@ type Props = {
   showHazard: boolean;
   isDemo: boolean;
   hazardSource?: string;
+  hazardUnverified?: boolean;
 };
 
 export function MapLegend({
@@ -15,8 +16,13 @@ export function MapLegend({
   showHazard,
   isDemo,
   hazardSource,
+  hazardUnverified = false,
 }: Props) {
   const t = useTranslations("map");
+
+  if (!showVulnerability && !showHazard && !isDemo) {
+    return null;
+  }
 
   return (
     <div
@@ -24,7 +30,7 @@ export function MapLegend({
       data-testid="map-legend"
     >
       <div className="flex flex-wrap items-center gap-2">
-        {isDemo ? (
+        {isDemo && showVulnerability ? (
           <span
             className="rounded-[var(--radius-sm)] bg-[var(--color-level-amber-bg)] px-2 py-0.5 font-semibold text-[var(--color-level-amber)]"
             data-testid="sample-data-badge"
@@ -61,7 +67,7 @@ export function MapLegend({
             <span key={step.level} className="inline-flex items-center gap-1">
               <span
                 className="inline-block h-3 w-5 border border-[var(--color-concrete-300)]"
-                style={{ background: step.fill }}
+                style={{ background: step.fill, opacity: 0.55 }}
                 aria-hidden
               />
               {t("hazardLevel", { level: step.level })}
@@ -69,6 +75,11 @@ export function MapLegend({
           ))}
           {hazardSource ? (
             <span className="w-full text-[10px]">{hazardSource}</span>
+          ) : null}
+          {hazardUnverified ? (
+            <span className="w-full text-[10px] font-semibold uppercase tracking-wide">
+              {t("hazardUnverified")}
+            </span>
           ) : null}
         </div>
       ) : null}

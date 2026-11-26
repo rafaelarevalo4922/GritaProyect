@@ -8,7 +8,15 @@ import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { MapLegend } from "@/components/map/map-legend";
+import { MapLayerControls } from "@/components/map/map-layer-controls";
 import { loadLocationDraft } from "@/lib/check/draft-store";
+import {
+  DEFAULT_MAP_LAYER_PREFS,
+  loadMapLayerPrefs,
+  saveMapLayerPrefs,
+  type MapLayerPrefs,
+} from "@/lib/map/layer-prefs";
+import { CITY_HAZARD_LEVEL } from "@/lib/map/demo-cells";
 import type { MapCell, MapCity } from "@/lib/map/types";
 import type { Level, Typology } from "@/domain/types";
 import { Link } from "@/i18n/navigation";
@@ -37,6 +45,7 @@ type ApiResponse = {
   cells: MapCell[];
   isDemo?: boolean;
   hazardGeo?: string;
+  hazardLevel?: number | null;
 };
 
 export function MapView() {
@@ -58,15 +67,23 @@ export function MapView() {
   );
   const [isDemo, setIsDemo] = useState(false);
   const [hazardUrl, setHazardUrl] = useState<string | null>(null);
-  const [showVulnerability, setShowVulnerability] = useState(true);
-  const [showHazard, setShowHazard] = useState(true);
+  const [apiHazardLevel, setApiHazardLevel] = useState<number | null>(null);
+  const [layerPrefs, setLayerPrefs] = useState<MapLayerPrefs>(
+    DEFAULT_MAP_LAYER_PREFS,
+  );
   const [smoothView, setSmoothView] = useState(false);
 
   useEffect(() => {
+    setLayerPrefs(loadMapLayerPrefs(DEFAULT_MAP_LAYER_PREFS));
     const draft = loadLocationDraft();
     if (draft?.lat != null && draft?.lng != null) {
       setHomePin({ lat: draft.lat, lng: draft.lng });
     }
+  }, []);
+
+  const updateLayers = useCallback((next: MapLayerPrefs) => {
+    setLayerPrefs(next);
+    saveMapLayerPrefs(next);
   }, []);
 
   const load = useCallback(async () => {
@@ -83,6 +100,9 @@ export function MapView() {
         setCells(data.cells);
         setIsDemo(Boolean(data.isDemo));
         setHazardUrl(data.hazardGeo ?? null);
+        setApiHazardLevel(
+          data.hazardLevel ?? CITY_HAZARD_LEVEL[cityId] ?? null,
+        );
       } else {
         setLoadError(true);
         setCells([]);
@@ -116,7 +136,7 @@ export function MapView() {
   );
 
   const hazardLevelForCity =
-    city.id === "lima" ? 4 : city.id === "cochabamba" ? 3 : null;
+    apiHazardLevel ?? CITY_HAZARD_LEVEL[city.id] ?? null;
 
   return (
     <AppShell>
@@ -135,47 +155,26 @@ export function MapView() {
             <select
               className="min-h-[var(--touch-min)] rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)] px-3"
               value={cityId}
+              data-testid="city-switcher"
               onChange={(e) => {
                 setCityId(e.target.value);
                 setSelected(null);
               }}
             >
-              {(cities.length ? cities : [{ id: "lima", name: "Lima" }]).map(
-                (c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ),
-              )}
+              {(cities.length
+                ? cities
+                : [{ id: "lima", name: "Lima" }]
+              ).map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
             </select>
           </label>
         </div>
 
-        <div className="mb-2 flex flex-wrap gap-2 px-4 pb-1">
-          <button
-            type="button"
-            className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${
-              showVulnerability
-                ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
-                : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
-            }`}
-            onClick={() => setShowVulnerability((v) => !v)}
-            aria-pressed={showVulnerability}
-          >
-            {t("layerVulnerability")}
-          </button>
-          <button
-            type="button"
-            className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${
-              showHazard
-                ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
-                : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
-            }`}
-            onClick={() => setShowHazard((v) => !v)}
-            aria-pressed={showHazard}
-          >
-            {t("layerHazard")}
-          </button>
+        <div className="mb-2 flex flex-wrap items-center gap-2 px-4 pb-1">
+          <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
           <button
             type="button"
             className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${
@@ -242,18 +241,19 @@ export function MapView() {
           homePin={homePin}
           selectedId={selected?.gridCellId ?? null}
           onSelect={setSelected}
-          showVulnerability={showVulnerability}
-          showHazard={showHazard}
+          showVulnerability={layerPrefs.showHomes}
+          showHazard={layerPrefs.showHazard}
           hazardUrl={hazardUrl}
           smoothView={smoothView}
           fitToCells
         />
 
         <MapLegend
-          showVulnerability={showVulnerability}
-          showHazard={showHazard}
+          showVulnerability={layerPrefs.showHomes}
+          showHazard={layerPrefs.showHazard}
           isDemo={isDemo}
           hazardSource={t("hazardSource")}
+          hazardUnverified
         />
 
         <section className="mt-6 px-4 pb-8" aria-labelledby="top-cells-heading">
@@ -336,9 +336,7 @@ export function MapView() {
               </ul>
             </div>
             {hazardLevelForCity != null ? (
-              <p>
-                {t("cellHazard", { level: hazardLevelForCity })}
-              </p>
+              <p>{t("cellHazard", { level: hazardLevelForCity })}</p>
             ) : null}
             <Link
               href={`/check/location?lat=${selected.centerLat}&lng=${selected.centerLng}`}

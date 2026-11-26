@@ -37,7 +37,7 @@ Distance: Haversine (epicentral); show depth separately.
 
 ## 5. Heat map (`src/components/map/`)
 - Layers:
-  - `HazardLayer`: pre-built GeoJSON of hazard zones (from zoning polygons or the hazard grid contoured to 4 bands) in `public/geo/hazard-{pe,bo}.geojson` with `source`, `license`. Fill opacity 0.35, outline subtle.
+  - `HazardLayer`: pre-built GeoJSON of hazard zones (land-clipped zoning bands, non-overlapping) in `public/geo/hazard-{pe,bo,latam}.geojson` with `source`, `license`, `verified:false` until annex-checked. Fill opacity 0.18–0.25, thin outline, Leaflet pane below homes. Layer toggles default Homes ON / Hazard OFF; Clean view hides overlays.
   - `VulnerabilityLayer`: k ≥ 5 grid cells from `vulnerability_cells`; fill by share yellow+red (0–20, 20–40, 40–60, 60–80, 80–100%).
 - Palette (colorblind-checked, 5 steps): `#2f8f5b` (green) · `#c9b02b` (yellow) · `#e08a2e` (orange) · `#c8553d` (red-orange) · `#8f1d2c` (dark red). Verify contrast of legend labels; simulate deuteranopia and adjust lightness so steps stay distinguishable.
 - Optional `leaflet.heat` smoothed view computed from cell centroids weighted by share, radius ≥ cell size, toggled "Smooth view".

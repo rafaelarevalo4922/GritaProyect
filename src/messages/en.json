@@ -58,10 +58,11 @@
     },
     "mapTeaser": {
       "title": "Neighborhood signal",
-      "sub": "Anonymized cells with enough homes to protect privacy. Built from demo screening data.",
+      "sub": "Anonymized cells with enough homes to protect privacy. Built from demo screening data across Peru and Bolivia cities.",
       "cta": "Open the community map",
       "attribution": "© OpenStreetMap contributors",
-      "sampleData": "Sample data"
+      "sampleData": "Sample data",
+      "changeCity": "Change city"
     },
 
     "biz": {
@@ -622,6 +623,13 @@
     "showAll": "See all factors",
     "showLess": "Show less",
     "context": "Seismic context",
+    "locationMap": {
+      "title": "Your area on the map",
+      "body": "Pin shows the neighborhood you marked. Cell color is the screening signal for homes nearby; hazard wash is the seismic zone level for that place.",
+      "cellColor": "Neighborhood screening cell",
+      "hazardColor": "Hazard zone level {level}",
+      "privacy": "Exact street address is never shown. Centers are approximate (~100 m)."
+    },
     "dataMethods": "Data and methods",
     "footnotes": {
       "soil": "Soil class as answered by the user in the check.",
@@ -720,9 +728,13 @@
     "legendVulnerability": "Home vulnerability (yellow+red share)",
     "legendHazard": "Seismic hazard level",
     "hazardLevel": "Level {level}",
-    "hazardSource": "Hazard source: country zoning / city table (see geojson license). Demo polygons are simplified.",
-    "layerVulnerability": "Vulnerability layer",
-    "layerHazard": "Hazard layer",
+    "hazardSource": "Hazard source: PE E.030-2018 simplified land bands + BO placeholder (see geojson license). Not official cadastral boundaries.",
+    "hazardUnverified": "UNVERIFIED vs official annex — demo contours only",
+    "layersGroup": "Map layers",
+    "cleanView": "Clean view",
+    "layerVulnerability": "Homes",
+    "layerHomes": "Homes",
+    "layerHazard": "Hazard zones",
     "smoothView": "Smooth view",
     "sampleData": "Sample data",
     "cellHazard": "Area hazard level: {level}",

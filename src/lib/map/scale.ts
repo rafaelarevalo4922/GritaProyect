@@ -20,12 +20,15 @@ export const ELEVATED_SCALE = [
   { max: 1.01, fill: RISK_PALETTE[4], labelKey: "scale.step5" as const, range: "80–100%" },
 ];
 
-/** Hazard level 1–4 → palette step (skips mid yellow for clearer 4-band zoning). */
+/**
+ * Hazard level 1–4 → muted wash colors (same hue family as RISK_PALETTE).
+ * Kept lighter so homes cells on the pane above stay readable.
+ */
 export const HAZARD_SCALE = [
-  { level: 1, fill: RISK_PALETTE[0], range: "1" },
-  { level: 2, fill: RISK_PALETTE[1], range: "2" },
-  { level: 3, fill: RISK_PALETTE[2], range: "3" },
-  { level: 4, fill: RISK_PALETTE[4], range: "4" },
+  { level: 1, fill: "#7eb892", range: "1" },
+  { level: 2, fill: "#d4c56a", range: "2" },
+  { level: 3, fill: "#e0a66a", range: "3" },
+  { level: 4, fill: "#c47a7a", range: "4" },
 ] as const;
 
 export function elevatedFill(share: number): string {

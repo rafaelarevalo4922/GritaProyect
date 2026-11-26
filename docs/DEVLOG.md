@@ -4,6 +4,11 @@ Format per entry: `YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI | othe
 
 ## Entries
 
+### 2026-11-26 · 22.5-fix · Tool: Cursor · Risk map layers polish (R52)
+Land-clipped PE/BO/LatAm hazard bands (no sea boxes, non-overlapping, opacity ~0.22, pane below homes); layer controls Clean / Hazard / Homes with localStorage (default Homes ON, Hazard OFF); city switcher + `all` LatAm view; Arequipa / La Paz / Santa Cruz demo cells (k≥5); zoom aggregation; result location map with pin + cell/hazard colors; Sample data + UNVERIFIED legend; Playwright screenshots at 390/1280.
+
+**Tests:** map-cells, layer-prefs; lint/typecheck/FC suite/copy/i18n green.
+
 ### 2026-11-26 · 22.6 · Tool: Cursor · Report order and footnotes
 Reordered result / shared report / PDF per R53.1; SourceFootnote tooltips; data-and-methods block; PDF numbered footnotes; `docs/media/epic-22-report-order.md` snapshot.
 

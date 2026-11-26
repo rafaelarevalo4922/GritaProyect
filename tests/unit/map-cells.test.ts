@@ -1,11 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { getDemoCells, listMapCities } from "@/lib/map/demo-cells";
+import {
+  aggregateBinDegrees,
+  aggregateCellsForZoom,
+} from "@/lib/map/aggregate-cells";
+import {
+  getDemoCells,
+  hazardGeoForCity,
+  listMapCities,
+} from "@/lib/map/demo-cells";
 import { elevatedFill, elevatedStepIndex } from "@/lib/map/scale";
 
 describe("map demo cells", () => {
-  it("lists Lima and Cochabamba", () => {
-    const cities = listMapCities().map((c) => c.id);
-    expect(cities).toEqual(["lima", "cochabamba"]);
+  it("lists PE and BO cities plus optional LatAm aggregate", () => {
+    const ids = listMapCities({ includeAll: true }).map((c) => c.id);
+    expect(ids).toContain("lima");
+    expect(ids).toContain("arequipa");
+    expect(ids).toContain("cochabamba");
+    expect(ids).toContain("la_paz");
+    expect(ids).toContain("santa_cruz");
+    expect(ids).toContain("all");
+    expect(ids).not.toContain("quito");
+  });
+
+  it("includes Ecuador cities only when opted in", () => {
+    const ids = listMapCities({ includeEC: true }).map((c) => c.id);
+    expect(ids).toContain("quito");
+    expect(ids).toContain("guayaquil");
   });
 
   it("never returns cells with fewer than 5 homes", () => {
@@ -16,6 +36,14 @@ describe("map demo cells", () => {
         expect(cell.totalCount).toBeGreaterThanOrEqual(5);
       }
     }
+  });
+
+  it("all-cities view returns cells in more than one country", () => {
+    const cells = getDemoCells({ city: "all" });
+    expect(cells.length).toBeGreaterThan(20);
+    const lats = cells.map((c) => c.centerLat);
+    expect(Math.min(...lats)).toBeLessThan(-16);
+    expect(Math.max(...lats)).toBeGreaterThan(-13);
   });
 
   it("payload has no assessment ids or exact address fields", () => {
@@ -38,6 +66,12 @@ describe("map demo cells", () => {
     for (const cell of adobe) {
       expect(cell.topTypologies.some((t) => t.typology === "adobe")).toBe(true);
     }
+  });
+
+  it("picks hazard geo by country / regional view", () => {
+    expect(hazardGeoForCity("lima", "PE")).toBe("/geo/hazard-pe.geojson");
+    expect(hazardGeoForCity("cochabamba", "BO")).toBe("/geo/hazard-bo.geojson");
+    expect(hazardGeoForCity("all", "LATAM")).toBe("/geo/hazard-latam.geojson");
   });
 });
 
@@ -64,3 +98,19 @@ describe("elevated scale", () => {
   });
 });
 
+describe("zoom aggregation", () => {
+  it("keeps raw cells at zoom ≥ 11", () => {
+    expect(aggregateBinDegrees(11)).toBeNull();
+    expect(aggregateBinDegrees(14)).toBeNull();
+  });
+
+  it("merges cells at low zoom and keeps k ≥ 5", () => {
+    const cells = getDemoCells({ city: "lima" });
+    const agg = aggregateCellsForZoom(cells, 8);
+    expect(agg.length).toBeGreaterThan(0);
+    expect(agg.length).toBeLessThanOrEqual(cells.length);
+    for (const cell of agg) {
+      expect(cell.totalCount).toBeGreaterThanOrEqual(5);
+    }
+  });
+});

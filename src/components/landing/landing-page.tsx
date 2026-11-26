@@ -1,12 +1,20 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CrackLine } from "@/components/brand/crack-line";
 import { Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
+import { MapLayerControls } from "@/components/map/map-layer-controls";
+import { MapLegend } from "@/components/map/map-legend";
 import { Link } from "@/i18n/navigation";
+import {
+  DEFAULT_MAP_LAYER_PREFS,
+  loadMapLayerPrefs,
+  saveMapLayerPrefs,
+  type MapLayerPrefs,
+} from "@/lib/map/layer-prefs";
 import type { MapCell, MapCity } from "@/lib/map/types";
 
 const VulnerabilityMap = dynamic(
@@ -24,14 +32,45 @@ const VulnerabilityMap = dynamic(
 
 export function LandingPage() {
   const t = useTranslations("landing");
+  const tMap = useTranslations("map");
   const tCommon = useTranslations("common");
   const [cells, setCells] = useState<MapCell[]>([]);
-  const [city, setCity] = useState<MapCity | null>(null);
-  const [isDemo, setIsDemo] = useState(false);
-  const [hazardUrl, setHazardUrl] = useState<string | null>(null);
+  const [cities, setCities] = useState<MapCity[]>([
+    {
+      id: "lima",
+      name: "Lima",
+      countryCode: "PE",
+      center: { lat: -12.05, lng: -77.04 },
+      zoom: 12,
+    },
+  ]);
+  const [cityId, setCityId] = useState("lima");
+  const [city, setCity] = useState<MapCity | null>({
+    id: "lima",
+    name: "Lima",
+    countryCode: "PE",
+    center: { lat: -12.05, lng: -77.04 },
+    zoom: 12,
+  });
+  const [isDemo, setIsDemo] = useState(true);
+  const [hazardUrl, setHazardUrl] = useState<string | null>(
+    "/geo/hazard-pe.geojson",
+  );
+  const [layerPrefs, setLayerPrefs] = useState<MapLayerPrefs>(
+    DEFAULT_MAP_LAYER_PREFS,
+  );
 
   useEffect(() => {
-    void fetch("/api/map/cells?city=lima")
+    setLayerPrefs(loadMapLayerPrefs(DEFAULT_MAP_LAYER_PREFS));
+  }, []);
+
+  const updateLayers = useCallback((next: MapLayerPrefs) => {
+    setLayerPrefs(next);
+    saveMapLayerPrefs(next);
+  }, []);
+
+  useEffect(() => {
+    void fetch(`/api/map/cells?city=${cityId}`)
       .then((r) => r.json())
       .then(
         (data: {
@@ -45,11 +84,16 @@ export function LandingPage() {
           setCells(data.cells);
           setIsDemo(Boolean(data.isDemo));
           setHazardUrl(data.hazardGeo ?? null);
-          setCity(data.cities.find((c) => c.id === "lima") ?? null);
+          setCities(data.cities);
+          setCity(
+            data.cities.find((c) => c.id === cityId) ??
+              data.cities.find((c) => c.id === "lima") ??
+              null,
+          );
         },
       )
       .catch(() => undefined);
-  }, []);
+  }, [cityId]);
 
 
   return (
@@ -172,16 +216,28 @@ export function LandingPage() {
             {t("mapTeaser.cta")}
           </Link>
         </div>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
+          <label className="text-sm">
+            <span className="sr-only">{t("mapTeaser.changeCity")}</span>
+            <select
+              className="min-h-[var(--touch-min)] rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)] px-3"
+              value={cityId}
+              data-testid="landing-city-switcher"
+              onChange={(e) => setCityId(e.target.value)}
+            >
+              {(cities.length ? cities : [{ id: "lima", name: "Lima" }]).map(
+                (c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ),
+              )}
+            </select>
+          </label>
+        </div>
         {city ? (
           <div>
-            {isDemo ? (
-              <p
-                className="mb-2 inline-block rounded-[var(--radius-sm)] bg-[var(--color-level-amber-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--color-level-amber)]"
-                data-testid="sample-data-badge"
-              >
-                {t("mapTeaser.sampleData")}
-              </p>
-            ) : null}
             <VulnerabilityMap
               cells={cells}
               center={city.center}
@@ -189,10 +245,17 @@ export function LandingPage() {
               attribution={t("mapTeaser.attribution")}
               selectedId={null}
               onSelect={() => undefined}
-              showVulnerability
-              showHazard
+              showVulnerability={layerPrefs.showHomes}
+              showHazard={layerPrefs.showHazard}
               hazardUrl={hazardUrl}
               fitToCells
+            />
+            <MapLegend
+              showVulnerability={layerPrefs.showHomes}
+              showHazard={layerPrefs.showHazard}
+              isDemo={isDemo}
+              hazardSource={tMap("hazardSource")}
+              hazardUnverified
             />
           </div>
         ) : null}

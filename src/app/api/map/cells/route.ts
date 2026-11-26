@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import type { Level, Typology } from "@/domain/types";
-import { getDemoCells, listMapCities } from "@/lib/map/demo-cells";
+import {
+  CITY_HAZARD_LEVEL,
+  getDemoCells,
+  hazardGeoForCity,
+  listMapCities,
+} from "@/lib/map/demo-cells";
 import { filterRpcCells, mapRpcCell, type RpcCell } from "@/lib/map/from-rpc";
+import { getFeatures } from "@/lib/features";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -19,15 +25,17 @@ const TYPOLOGIES = new Set<Typology>([
 
 /**
  * Aggregated vulnerability cells (k ≥ 5). Prefers live RPC; falls back to
- * demo seed cells so landing / map always show Lima colored cells.
+ * demo seed cells so landing / map always show colored cells.
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const cityParam = (url.searchParams.get("city") ?? "lima").toLowerCase();
   const levelRaw = url.searchParams.get("level");
   const typologyRaw = url.searchParams.get("typology");
+  const includeEC = getFeatures().countryEC;
 
-  const cityMeta = listMapCities().find((c) => c.id === cityParam);
+  const cities = listMapCities({ includeEC, includeAll: true });
+  const cityMeta = cities.find((c) => c.id === cityParam);
   if (!cityMeta) {
     return NextResponse.json(
       { ok: false, code: "VALIDATION", message: "Unknown city" },
@@ -60,7 +68,7 @@ export async function GET(request: Request) {
   let cells: ReturnType<typeof mapRpcCell>[] = [];
   let isDemo = false;
 
-  if (isSupabaseConfigured()) {
+  if (cityParam !== "all" && isSupabaseConfigured()) {
     const supabase = await createClient();
     const { data, error } = await supabase.rpc("vulnerability_cells", {
       p_city: cityMeta.name,
@@ -77,7 +85,12 @@ export async function GET(request: Request) {
 
   if (cells.length === 0) {
     isDemo = true;
-    cells = getDemoCells({ city: cityParam, level, typology });
+    cells = getDemoCells({
+      city: cityParam,
+      level,
+      typology,
+      includeEC,
+    });
   }
 
   return NextResponse.json(
@@ -85,11 +98,9 @@ export async function GET(request: Request) {
       ok: true,
       city: cityParam,
       isDemo,
-      hazardGeo:
-        cityMeta.countryCode === "BO"
-          ? "/geo/hazard-bo.geojson"
-          : "/geo/hazard-pe.geojson",
-      cities: listMapCities().map((c) => ({
+      hazardGeo: hazardGeoForCity(cityMeta.id, cityMeta.countryCode),
+      hazardLevel: CITY_HAZARD_LEVEL[cityParam] ?? null,
+      cities: cities.map((c) => ({
         id: c.id,
         name: c.name,
         countryCode: c.countryCode,

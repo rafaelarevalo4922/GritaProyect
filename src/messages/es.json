@@ -58,10 +58,11 @@
     },
     "mapTeaser": {
       "title": "Señal del barrio",
-      "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Datos de demostración.",
+      "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Datos de demostración en ciudades de Perú y Bolivia.",
       "cta": "Abrir el mapa comunitario",
       "attribution": "© Colaboradores de OpenStreetMap",
-      "sampleData": "Datos de muestra"
+      "sampleData": "Datos de muestra",
+      "changeCity": "Cambiar ciudad"
     },
 
     "biz": {
@@ -621,6 +622,13 @@
     "showAll": "Ver todos los factores",
     "showLess": "Ver menos",
     "context": "Contexto sísmico",
+    "locationMap": {
+      "title": "Tu zona en el mapa",
+      "body": "El pin muestra el barrio que marcaste. El color de la celda es la señal de cribado de viviendas cercanas; el tinte de amenaza es el nivel de zona sísmica de ese lugar.",
+      "cellColor": "Celda de cribado del barrio",
+      "hazardColor": "Nivel de zona de amenaza {level}",
+      "privacy": "Nunca se muestra la dirección exacta. Los centros son aproximados (~100 m)."
+    },
     "dataMethods": "Datos y métodos",
     "footnotes": {
       "soil": "Clase de suelo según las respuestas del usuario en la revisión.",
@@ -719,9 +727,13 @@
     "legendVulnerability": "Vulnerabilidad de viviendas (proporción amarillo+rojo)",
     "legendHazard": "Nivel de amenaza sísmica",
     "hazardLevel": "Nivel {level}",
-    "hazardSource": "Fuente de amenaza: zonificación / tabla de ciudades (ver licencia del geojson). Polígonos demo simplificados.",
-    "layerVulnerability": "Capa de vulnerabilidad",
-    "layerHazard": "Capa de amenaza",
+    "hazardSource": "Fuente de amenaza: PE E.030-2018 franjas simplificadas en tierra + BO placeholder (ver licencia del geojson). No son límites catastrales oficiales.",
+    "hazardUnverified": "NO VERIFICADO frente al anexo oficial — solo contornos demo",
+    "layersGroup": "Capas del mapa",
+    "cleanView": "Vista limpia",
+    "layerVulnerability": "Viviendas",
+    "layerHomes": "Viviendas",
+    "layerHazard": "Zonas de amenaza",
     "smoothView": "Vista suave",
     "sampleData": "Datos de muestra",
     "cellHazard": "Nivel de amenaza del área: {level}",

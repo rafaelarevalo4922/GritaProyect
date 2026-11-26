@@ -17,6 +17,7 @@
     "copy:check": "tsx scripts/copy-check.ts",
     "seed": "tsx scripts/seed.ts",
     "build:hazard-grid": "tsx scripts/build-hazard-grid.ts",
+    "build:hazard-geo": "tsx scripts/build-hazard-geo.ts",
     "rules:build": "tsx scripts/rules-build.ts",
     "rules:check": "tsx scripts/rules-build.ts --check",
     "countries:build": "tsx scripts/countries-build.ts",

@@ -18,6 +18,7 @@ import { ZoneHistorySection } from "@/components/result/zone-history-section";
 import { RecurrenceSection } from "@/components/result/recurrence-section";
 import { ScenarioImpactSection } from "@/components/result/scenario-impact-section";
 import { TsunamiSectionView } from "@/components/result/tsunami-section";
+import { LocationZoneMap } from "@/components/result/location-zone-map";
 import { SourceFootnote } from "@/components/result/source-footnote";
 import { HazardBadge } from "@/components/check/hazard-badge";
 
@@ -327,6 +328,13 @@ export function ResultView({ data }: ResultViewProps) {
               ) : null}
             </div>
           </div>
+          <LocationZoneMap
+            lat={data.lat}
+            lng={data.lng}
+            hazardLevel={input.hazardLevel}
+            city={data.city}
+            countryCode={data.countryCode}
+          />
           <HistoricalShakingCard
             city={data.city}
             lat={data.lat}
