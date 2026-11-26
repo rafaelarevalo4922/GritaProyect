@@ -1,0 +1,887 @@
+{
+  "common": {
+    "brand": "Grieta",
+    "nav": {
+      "home": "Inicio",
+      "check": "Revisión",
+      "map": "Mapa",
+      "pros": "Profesionales",
+      "settings": "Ajustes",
+      "primary": "Principal"
+    },
+    "language": {
+      "switchTo": "EN",
+      "switchLabel": "Cambiar a inglés"
+    },
+    "actions": {
+      "close": "Cerrar",
+      "next": "Siguiente",
+      "back": "Atrás",
+      "save": "Guardar",
+      "startCheck": "Empezar mi revisión",
+      "seeDemo": "Ver demo",
+      "undo": "Deshacer"
+    },
+    "loading": "Cargando",
+    "autoAdvanced": "Avanzamos a la siguiente pregunta"
+  },
+  "landing": {
+    "headline": "¿Tu casa está lista para el próximo sismo?",
+    "sub": "Una revisión gratuita de 5 minutos para casas construidas sin ingeniero. Sabrás si necesitas uno, y con qué urgencia.",
+    "whatItIs": "Es una revisión visual rápida. No reemplaza la evaluación de un ingeniero estructural.",
+    "easterEgg": "Grietín asomándose por Kiroween",
+    "loadingLine": "Cargando",
+    "how": {
+      "title": "Cómo funciona",
+      "sub": "Tres pasos cortos. Resultado honesto en semáforo.",
+      "step1": {
+        "label": "Paso 1",
+        "title": "Marca tu zona",
+        "body": "Guardamos una celda de barrio aproximada — nunca una dirección exacta."
+      },
+      "step2": {
+        "label": "Paso 2",
+        "title": "Describe la casa",
+        "body": "Tarjetas simples para muros, pisos y puntos débiles conocidos."
+      },
+      "step3": {
+        "label": "Paso 3",
+        "title": "Fotografía grietas",
+        "body": "Usa una moneda de escala. Confirma lo que sugiere la foto antes de puntuar."
+      }
+    },
+    "means": {
+      "title": "Qué significa el resultado",
+      "body": "Verde, amarillo o rojo es una señal de prioridad visual rápida: si conviene llamar a un ingeniero, y con qué urgencia.",
+      "notTitle": "Qué no significa",
+      "notBody": "No reemplaza la evaluación de un ingeniero estructural. No es un certificado, inspección ni diseño de refuerzo."
+    },
+    "mapTeaser": {
+      "title": "Señal del barrio",
+      "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Datos de demostración.",
+      "cta": "Abrir el mapa comunitario",
+      "attribution": "© Colaboradores de OpenStreetMap"
+    },
+    "biz": {
+      "title": "Para profesionales e instituciones",
+      "sub": "Precios indicativos — punto de partida, no cotización.",
+      "engineers": {
+        "title": "Ingenieros y contratistas",
+        "body": "Solicitudes de revisión calificadas con enlace al informe — solo ciudad y nivel.",
+        "price": "Desde ~$29 / lead calificado (indicativo)"
+      },
+      "finance": {
+        "title": "Microfinanzas y marcas",
+        "body": "Saber qué casas necesitan atención antes de financiar mejoras.",
+        "price": "Pilotos desde ~$500 / mes (indicativo)"
+      },
+      "cities": {
+        "title": "Municipalidades",
+        "body": "Mapa de vulnerabilidad anonimizado para barrios con k ≥ 5 casas.",
+        "price": "Pilotos de ciudad desde ~$2.000 (indicativo)"
+      },
+      "contact": "Escríbenos:"
+    },
+    "method": {
+      "title": "Datos y metodología",
+      "body": "Inspirado en la práctica de revisión visual rápida. Capas de peligro y catálogos son fuentes públicas; el modelo de puntuación es abierto y versionado.",
+      "sources": {
+        "hazard": "Tablas nacionales o municipales de peligro sísmico cuando existen; si no, un valor cauteloso.",
+        "usgs": "Catálogo de sismos USGS para eventos fuertes cercanos (vía proxy del servidor).",
+        "osm": "Teselas OpenStreetMap y geocodificación Nominatim (atribución siempre visible).",
+        "practice": "Las reglas de puntuación viven en JSON versionado — no es una caja negra."
+      }
+    },
+    "footer": {
+      "built": "Hecho con Kiro para Kiroween 2026",
+      "github": "GitHub",
+      "mit": "Licencia MIT",
+      "osm": "© OpenStreetMap",
+      "terms": "Términos",
+      "disclaimer": "Descargo",
+      "privacy": "Privacidad",
+      "methodology": "Metodología"
+    }
+  },
+  "check": {
+    "title": "Revisión",
+    "stepLabel": "Paso",
+    "estimate": "≈ 5 min",
+    "comingSoon": "El flujo de revisión se construye en los épicos 3–5.",
+    "location": {
+      "title": "¿Dónde está tu casa?",
+      "searchLabel": "Buscar dirección o barrio",
+      "searchPlaceholder": "Ej. Lima, Perú",
+      "useMyLocation": "Usar mi ubicación",
+      "privacyNote": "Solo guardamos un área aproximada (~100 m). Nunca tu dirección exacta.",
+      "soilLegend": "¿Cómo es el terreno?",
+      "soil": {
+        "firm_flat": {
+          "title": "Terreno plano firme",
+          "hint": "Suelo estable"
+        },
+        "slope": {
+          "title": "Ladera",
+          "hint": "En pendiente"
+        },
+        "fill": {
+          "title": "Relleno",
+          "hint": "Terreno rellenado"
+        },
+        "riverbank": {
+          "title": "Cerca de río o quebrada",
+          "hint": "Borde de agua"
+        },
+        "unknown": {
+          "title": "No lo sé",
+          "hint": "Usaremos la opción más cautelosa"
+        }
+      },
+      "hazard": {
+        "1": "Bajo",
+        "2": "Moderado",
+        "3": "Alto",
+        "4": "Muy alto",
+        "label": "Peligro sísmico del área",
+        "attribution": "Fuente"
+      },
+      "quakes": {
+        "title": "Sismos fuertes registrados cerca",
+        "empty": "No encontramos sismos fuertes cercanos en el catálogo.",
+        "mag": "M{mag}",
+        "seeMore": "Ver más"
+      },
+      "geoDenied": "No pudimos usar tu ubicación. Busca tu zona o mueve el pin.",
+      "noResults": "Sin resultados. Prueba con otra búsqueda.",
+      "outsideCoverage": "Usaremos el ajuste más cauteloso para tu zona.",
+      "next": "Siguiente",
+      "mapAttribution": "© OpenStreetMap contributors",
+      "placeCard": {
+        "title": "Zona detectada",
+        "loading": "Detectando barrio…",
+        "street": "Calle",
+        "neighbourhood": "Barrio",
+        "city": "Ciudad",
+        "country": "País",
+        "failed": "No pudimos nombrar esta zona. Puedes buscarla arriba."
+      }
+    },
+    "home": {
+      "preNotice": "Esto es una revisión visual rápida. No reemplaza a un ingeniero.",
+      "whatThisIs": "Qué es esta revisión",
+      "photoHelp": "Ayúdame con una foto",
+      "suggestion": "Parece: {label}. ¿Es correcto?",
+      "suggestionYes": "Sí, usar esto",
+      "suggestionNo": "No, yo elijo",
+      "floorsLabel": "¿Cuántos pisos?",
+      "next": "Siguiente",
+      "questions": {
+        "typology": {
+          "prompt": "¿Cuál es el material principal de los muros?",
+          "options": {
+            "adobe": {
+              "title": "Adobe / tapial",
+              "hint": "Bloques de tierra"
+            },
+            "unreinforced_masonry": {
+              "title": "Ladrillo sin columnas",
+              "hint": "Muros de ladrillo o bloque"
+            },
+            "confined_masonry": {
+              "title": "Ladrillo con columnas",
+              "hint": "Columnas y vigas alrededor"
+            },
+            "rc_frame_infill": {
+              "title": "Pórtico de concreto",
+              "hint": "Columnas de concreto, relleno de ladrillo"
+            },
+            "light_frame": {
+              "title": "Madera o estructura liviana",
+              "hint": "Madera o metal liviano"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Lo trataremos con cuidado"
+            }
+          }
+        },
+        "floors": {
+          "prompt": "¿Cuántos pisos tiene la casa?",
+          "hint": "Cuenta desde el suelo. 5 significa cinco o más."
+        },
+        "added_floors_no_engineer": {
+          "prompt": "¿Se agregó algún piso después, sin ingeniero?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Pisos agregados después"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Hecha de una vez"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "open_ground_floor": {
+          "prompt": "¿La planta baja está abierta como garage o tienda?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Pocos muros abajo"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Planta baja cerrada"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "thin_columns": {
+          "prompt": "¿Las columnas se ven delgadas para los pisos de arriba?",
+          "options": {
+            "yes": {
+              "title": "Sí, delgadas",
+              "hint": "Finas respecto a los pisos"
+            },
+            "no": {
+              "title": "No, robustas",
+              "hint": "Se ven firmes"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "irregular_shape": {
+          "prompt": "¿La casa es irregular o tiene retranqueos?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "En L o con escalones"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Rectángulo simple"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "heavy_roof_or_tank": {
+          "prompt": "¿Hay techo pesado o tanque de agua arriba?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Tanque o losa pesada"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Techo liviano"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "adjacent_different_height": {
+          "prompt": "¿Está pegada a un vecino de distinta altura?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Muro compartido, alturas distintas"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Libre o misma altura"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "deterioration": {
+          "prompt": "¿Hay humedad, corrosión o fierro a la vista?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Humedad o acero oxidado"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Se ve seco y sano"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "previous_damage_unrepaired": {
+          "prompt": "¿Hay daño de un sismo pasado sin reparar?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Grietas viejas o pendientes"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Sin daño conocido"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "no_plans_or_permit": {
+          "prompt": "¿Se construyó con planos o permiso?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Hay planos o permiso"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Sin planos"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "hollow_poor_masonry": {
+          "prompt": "¿Hay ladrillo hueco o pandereta en muros que sostienen la casa?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Pandereta o hueco en muros de carga"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Ladrillo sólido o bien confinados"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "overhanging_upper_floors": {
+          "prompt": "¿Los pisos de arriba sobresalen hacia la calle (volados)?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Hay volados o salientes"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Fachada alineada"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "short_columns": {
+          "prompt": "¿En el primer piso hay ventanas altas junto a las columnas?",
+          "options": {
+            "yes": {
+              "title": "Sí",
+              "hint": "Ventanas altas junto a columnas"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Sin ese detalle"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos algo de riesgo"
+            }
+          }
+        },
+        "ageBand": {
+          "prompt": "¿Aproximadamente qué antigüedad tiene?",
+          "skip": "Omitir (no lo sé)",
+          "options": {
+            "lt10": {
+              "title": "Menos de 10 años",
+              "hint": "Reciente"
+            },
+            "10to25": {
+              "title": "10 a 25 años",
+              "hint": "Edad media"
+            },
+            "25to40": {
+              "title": "25 a 40 años",
+              "hint": "Más antigua"
+            },
+            "gt40": {
+              "title": "Más de 40 años",
+              "hint": "Muy antigua"
+            },
+            "unknown": {
+              "title": "No lo sé",
+              "hint": "Asumiremos edad media"
+            }
+          }
+        }
+      }
+    },
+    "cracks": {
+      "title": "Fotografía las grietas que te preocupan",
+      "intro": "Pon una tarjeta bancaria o de identidad junto a cada grieta (mejor que una moneda).",
+      "guide1": "Foto de cerca con tarjeta ISO para escala",
+      "guide2": "Otra foto desde unos 2 metros",
+      "guide3": "Usa buena luz exterior si puedes",
+      "cameraTip": "Encuadra la grieta. Mantén una tarjeta a la vista si puedes.",
+      "coinDetected": "Referencia de escala detectada ✓",
+      "cardDetected": "Tarjeta detectada ✓",
+      "measure": {
+        "title": "Medir ancho con tarjeta",
+        "adjustCorners": "Ajusta las 4 esquinas de la tarjeta",
+        "tapEdges": "Toca los dos bordes en la parte más ancha",
+        "loupe": "Lupa",
+        "result": "Ancho estimado: {mm} ± {sigma} mm",
+        "unknown": "Ancho desconocido",
+        "reject_no_card": "No se ve una tarjeta. Colócala junto a la grieta.",
+        "reject_too_oblique": "Sostén el teléfono derecho frente a la pared.",
+        "reject_card_too_small": "Acércate: la tarjeta debe verse más grande.",
+        "markTip": "Marca con lápiz y fecha los extremos de la grieta. Si la próxima vez pasó la marca, está creciendo."
+      },
+      "shutter": "Tomar o elegir foto",
+      "analyzing": "Leyendo tu foto…",
+      "qualitySharp": "Nítida",
+      "qualityBlurry": "Se ve borrosa — vuelve a tomar si puedes",
+      "qualityBright": "Suficiente luz",
+      "qualityDark": "Se ve oscura — prueba con más luz",
+      "crackLabel": "Grieta {n}",
+      "deleteCrack": "Quitar grieta",
+      "analyzeFailed": "No pudimos leerla. Puedes describirla en el siguiente paso.",
+      "noCracks": "No tengo grietas",
+      "continue": "Continuar"
+    },
+    "confirm": {
+      "title": "Confirma cada grieta",
+      "none": "No hay grietas que confirmar. Puedes ver tu resultado.",
+      "summary": "Grieta {current} de {count}",
+      "elementPrompt": "¿Dónde está esta grieta?",
+      "patternPrompt": "¿Qué forma tiene?",
+      "widthPrompt": "¿Qué tan ancha es? (usa la medición con tarjeta si la tienes)",
+      "growingPrompt": "¿Está creciendo con el tiempo?",
+      "growingYes": "Sí, crece",
+      "growingNo": "No / no sé",
+      "seeResult": "Ver mi resultado",
+      "element": {
+        "load_bearing_wall": "Muro de carga",
+        "partition_wall": "Tabique liviano",
+        "column": "Columna",
+        "beam": "Viga",
+        "slab_ceiling": "Losa / cielo",
+        "foundation_base": "Cimentación / base",
+        "plaster_only": "Solo revoque",
+        "unknown": "No lo sé"
+      },
+      "pattern": {
+        "diagonal": "Diagonal",
+        "x_shape": "En X",
+        "horizontal": "Horizontal",
+        "vertical": "Vertical",
+        "stair_step": "Escalonada",
+        "map_pattern": "Red de líneas finas",
+        "unknown": "No lo sé"
+      },
+      "width": {
+        "hairline": "Capilar (<1 mm)",
+        "fine": "Fina (1–3 mm)",
+        "wide": "Ancha (3–10 mm)",
+        "very_wide": "Muy ancha (>10 mm)",
+        "unknown": "No lo sé"
+      }
+    }
+  },
+  "result": {
+    "title": "Resultado",
+    "level": {
+      "green": {
+        "word": "Verde",
+        "summary": "No se encontraron señales prioritarias de alerta."
+      },
+      "yellow": {
+        "word": "Amarillo",
+        "summary": "Recomendamos una revisión por un ingeniero estructural."
+      },
+      "red": {
+        "word": "Rojo",
+        "summary": "Consigue una evaluación profesional lo antes posible."
+      }
+    },
+    "disclaimer": "Esta es una revisión visual rápida. No reemplaza la evaluación de un ingeniero estructural.",
+    "noPrediction": "No predecimos terremotos. Esto es una revisión de preparación de tu casa, no un pronóstico.",
+    "confidence": {
+      "title": "Confianza del diagnóstico",
+      "band": {
+        "low": "Baja",
+        "medium": "Media",
+        "high": "Alta"
+      },
+      "improve": "Cómo mejorar",
+      "tips": {
+        "answer_unknowns": "Responde las preguntas marcadas como «No sé» cuando puedas.",
+        "add_card_scale": "Vuelve a fotografiar la grieta con una tarjeta a la vista.",
+        "move_pin_coverage": "Mueve el pin a una zona con datos de peligro mapeados.",
+        "hazard_from_zoning": "El peligro de zona viene de la tabla de zonificación (no de una grilla PGA)."
+      }
+    },
+    "why": "Por qué",
+    "whyRed": "Por qué salió rojo",
+    "whatToDo": "Qué hacer",
+    "riskIndex": "Índice de vulnerabilidad de la casa",
+    "riskIndexFootnote": "No es una probabilidad de sismo. Rangos altos se muestran como 90+ para no fingir precisión.",
+    "redAlertBadge": "Alerta roja",
+    "becauseOf": "Porque: {reason}",
+    "becauseReasons": {
+      "level_red": "Porque el resultado es rojo",
+      "level_yellow": "Porque el resultado es amarillo",
+      "level_green": "Porque el resultado es verde"
+    },
+    "historicalShaking": {
+      "title": "Sacudida histórica en tu zona",
+      "line": "En tu ubicación se estimó intensidad {mmi} en el sismo de {event} ({year}).",
+      "estimate": "Estimación a partir de ShakeMap / catálogo USGS",
+      "usgsLink": "Ver evento USGS"
+    },
+    "zoneHistory": {
+      "title": "Historia sísmica de tu zona",
+      "radiusTitle": "Dentro de {km} km",
+      "totals": "{since1900} sismos M ≥ 5.0 desde 1900 ({since1973} desde 1973, cuando el registro global es más completo).",
+      "bands": "Por magnitud: {m5} de M 5.0–5.9, {m6} de M 6.0–6.9, {m7plus} de M ≥ 7.0.",
+      "strongest": "Más fuerte: M {mag} el {date}, a {distanceKm} km, profundidad {depthKm} km.",
+      "lastM5": "Más reciente M ≥ 5.0: M {mag} el {date} (hace {years} años y {months} meses).",
+      "lastM6": "Más reciente M ≥ 6.0: M {mag} el {date} (hace {years} años y {months} meses).",
+      "timeline": "Eventos por década",
+      "timelineLegend": "Amarillo M5 · naranja M6 · rojo oscuro M7+",
+      "usgsLink": "Evento USGS",
+      "source": "Fuente: {name}, catálogo construido el {builtAt}.",
+      "completeness": "Los registros más antiguos son menos completos."
+    },
+
+    "startCheck": "Empezar una revisión",
+    "showAll": "Ver todos los factores",
+    "showLess": "Ver menos",
+    "context": "Contexto sísmico",
+    "soil": "Suelo",
+    "typology": "Tipo de construcción",
+    "floors": "Pisos",
+    "area": "Zona",
+    "shareReport": "Compartir informe",
+    "findPro": "Buscar un profesional",
+    "monitor": "Monitorear una grieta",
+    "storyCrack": "Revelación del resultado",
+    "pendingReview": {
+      "body": "Reglas pendientes de revisión profesional.",
+      "link": "Ver metodología"
+    },
+    "urgency": {
+      "now": "Ahora",
+      "month": "Este mes",
+      "plan": "Planificar"
+    },
+    "because": "Porque: {code}",
+    "redBanner": {
+      "title": "Actúa pronto",
+      "body": "Toma precauciones inmediatas y contacta a un ingeniero estructural lo antes posible.",
+      "civilDefense": "Orientación de defensa civil"
+    },
+    "guarantees": {
+      "title": "Garantías del motor",
+      "sub": "Comprobado con pruebas basadas en propiedades ({runs} casos en CI)."
+    },
+    "xray": {
+      "title": "Vista de rayos X",
+      "banner": "Ilustración, no una simulación estructural",
+      "shake": "Sacudir",
+      "weakList": "Puntos débiles",
+      "noWeak": "Sin puntos débiles destacados",
+      "addedTag": "agregado después",
+      "weak": {
+        "openGround": "Planta baja abierta",
+        "addedFloor": "Piso agregado",
+        "column": "Columna vulnerable",
+        "crack": "Grieta estructural",
+        "tank": "Tanque / techo pesado",
+        "slope": "Terreno en pendiente"
+      }
+    },
+    "share": {
+      "title": "Compartir este informe",
+      "copyLink": "Copiar enlace",
+      "whatsapp": "Compartir por WhatsApp",
+      "pdf": "Descargar PDF",
+      "copied": "Enlace copiado",
+      "whatsappMessage": "Informe de prediagnóstico Grieta: {url}"
+    },
+    "reasons": {
+      "typology_base": "Puntaje base del tipo de casa",
+      "floors": "Número de pisos",
+      "age": "Antigüedad aproximada",
+      "context": "Factor de contexto sísmico",
+      "crack_damage": "Daño por grietas"
+    }
+  },
+  "report": {
+    "title": "Informe de prediagnóstico",
+    "disclaimer": "Este informe es una revisión visual rápida. No reemplaza la evaluación de un ingeniero estructural.",
+    "notFound": "Este enlace de informe no es válido o fue revocado.",
+    "downloadPdf": "Descargar PDF",
+    "configVersion": "Versión de configuración",
+    "methodology": "Método: modelo de revisión visual rápida con contexto sísmico público. Solo nombre de zona — sin dirección exacta.",
+    "noPrediction": "No predecimos terremotos. El informe describe preparación, no cuándo temblará.",
+    "dataMethods": "Datos y métodos",
+    "provenance": {
+      "hazard": "Peligro: {source}",
+      "soil": "Suelo: {source}",
+      "config": "Config / reglas: {version}",
+      "ai": "Modelo de IA: {model}",
+      "aiNone": "sin IA",
+      "app": "App: {version}"
+    }
+  },
+  "map": {
+    "title": "Mapa comunitario",
+    "subtitle": "Niveles de revisión por barrio — solo zonas con suficientes casas para proteger la privacidad.",
+    "city": "Ciudad",
+    "filters": {
+      "allLevels": "Todos los niveles",
+      "allTypologies": "Todos los tipos"
+    },
+    "legend": "Proporción amarillo + rojo",
+    "scale": {
+      "step1": "0–20%",
+      "step2": "20–40%",
+      "step3": "40–60%",
+      "step4": "60–80%",
+      "step5": "80–100%"
+    },
+    "topCells": "Mayor proporción elevada",
+    "cellRank": "Zona {rank}",
+    "homes": "{count} casas",
+    "cellDetail": "Detalle de la zona",
+    "topTypologies": "Tipos de construcción más comunes",
+    "privacyNote": "Los centros son aproximados (~100 m). Nunca se muestran direcciones exactas.",
+    "loading": "Cargando datos del mapa…",
+    "empty": "Ninguna zona coincide con estos filtros.",
+    "close": "Cerrar",
+    "attribution": "© Colaboradores de OpenStreetMap"
+  },
+  "pros": {
+    "title": "Profesionales",
+    "subtitle": "Directorio de muestra para ciudades demo. Solo puedes pedir una revisión si ya tienes un resultado.",
+    "city": "Ciudad",
+    "specialty": {
+      "all": "Todas las especialidades",
+      "structural": "Ingeniero estructural",
+      "contractor": "Contratista",
+      "inspector": "Inspector"
+    },
+    "sampleBadge": "Muestra",
+    "requestReview": "Pedir una revisión",
+    "needResult": "Completa una revisión primero para compartir tu informe.",
+    "startCheck": "Empezar una revisión",
+    "consentTitle": "¿Compartir con este profesional?",
+    "consentBody": "Crearemos un enlace al informe y un lead. Solo se comparte lo de abajo — nunca tu dirección exacta.",
+    "share": {
+      "reportLink": "Un enlace a tu informe de prediagnóstico",
+      "city": "Nombre de la ciudad",
+      "level": "Nivel de revisión (verde / amarillo / rojo)",
+      "noAddress": "Sin dirección ni coordenadas exactas"
+    },
+    "consentCheck": "Acepto compartir esta información ahora",
+    "confirmLead": "Enviar solicitud",
+    "leadSent": "Solicitud registrada. El profesional puede abrir tu informe compartido.",
+    "close": "Cerrar"
+  },
+  "home": {
+    "title": "Mis casas",
+    "emptyTitle": "Aún no hay casas",
+    "emptyDescription": "Empieza una revisión para guardar tu primer resultado.",
+    "startCheck": "Empezar una revisión",
+    "recheck": "Revisar de nuevo",
+    "reminder": "Recordatorio {date}",
+    "trend": {
+      "stable": "Estable →",
+      "growing": "Creciendo ↑",
+      "insufficient_data": "Faltan fotos"
+    },
+    "crackNotFound": "No encontramos esa línea de tiempo de grieta.",
+    "backHome": "Volver a mis casas",
+    "growingNotice": "Esta grieta parece más ancha que antes. Recomendamos revisar el resultado con un ingeniero.",
+    "bandChart": "Ancho en el tiempo",
+    "addPhoto": "Añadir un registro",
+    "newWidth": "Banda de ancho",
+    "saveRecord": "Guardar registro",
+    "reminderBannerTitle": "Recordatorios de fotos pendientes",
+    "viewResult": "Ver resultado",
+    "demoBadge": "Demo",
+    "removeDemo": "Quitar demo",
+    "confidence": "Confianza: {band}",
+    "savedLocally": "Guardado en este dispositivo"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Idioma, correo opcional y control de los datos en este dispositivo.",
+    "language": "Idioma",
+    "languageHint": "Cambia entre español e inglés. El resto de la ruta se mantiene.",
+    "emailTitle": "Conservar resultados entre dispositivos",
+    "emailHint": "Opcional. El inicio con magic link llega cuando Supabase Auth esté conectado. Nunca enviamos correo sin una dirección guardada.",
+    "emailLabel": "Correo",
+    "saveEmail": "Guardar correo",
+    "emailSaved": "Correo guardado en este dispositivo (aún sin confirmar).",
+    "dataTitle": "Tus datos",
+    "dataHint": "Borra borradores y resultados de este navegador. Las filas del servidor se eliminan cuando exista sync con Supabase.",
+    "deleteAssessment": "Borrar borradores de la revisión actual",
+    "deleteAll": "Borrar todos mis datos",
+    "deletedAssessment": "Se limpiaron {count} claves de borrador.",
+    "deletedAll": "Se limpiaron {count} claves locales. No queda nada en este dispositivo.",
+    "privacyLink": "Privacidad y qué guardamos"
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "intro": "Grieta está pensada para revisar una casa sin entregar la dirección exacta.",
+    "items": {
+      "area": "Solo un área aproximada (celda ~100 m). Nunca una dirección exacta.",
+      "answers": "Respuestas del cuestionario y hallazgos de grietas confirmados para puntuar.",
+      "photos": "Las fotos de grietas son privadas; se elimina el GPS EXIF antes del análisis.",
+      "share": "Los informes compartidos usan un token firmado con ciudad y nivel — sin coordenadas.",
+      "notStored": "No vendemos datos personales. Los profesionales de muestra son ficticios."
+    },
+    "control": "Puedes borrar borradores y todos los datos locales desde Ajustes en cualquier momento.",
+    "settingsLink": "Abrir ajustes"
+  },
+  "legal": {
+    "terms": {
+      "title": "Términos de uso",
+      "intro": "Al usar Grieta aceptas estos términos. La app ofrece una revisión visual rápida, no un servicio de ingeniería.",
+      "items": {
+        "screening": "El resultado es una pre-revisión visual (semáforo) basada en tus respuestas y fotos.",
+        "noCertificate": "Grieta no emite certificados, aprobaciones ni dictámenes estructurales.",
+        "userResponsibility": "Tú decides si contactar a un ingeniero; la app no reemplaza ese juicio profesional.",
+        "data": "Tratamos datos según la página de Privacidad. Puedes borrar datos locales en Ajustes."
+      },
+      "contact": "Para consultas del hackathon, usa el canal del equipo en Devpost.",
+      "disclaimerLink": "Leer el descargo de responsabilidad",
+      "privacyLink": "Privacidad"
+    },
+    "disclaimer": {
+      "title": "Descargo de responsabilidad",
+      "banner": "Esta es una revisión visual rápida. No reemplaza la evaluación de un ingeniero estructural.",
+      "body": "Grieta ayuda a decidir si conviene llamar a un profesional y con qué urgencia. No afirma que una casa esté libre de riesgo.",
+      "items": {
+        "notCertificate": "No es un certificado ni una aprobación oficial.",
+        "notInspection": "No es una inspección presencial ni un informe pericial.",
+        "notDesign": "No es un diseño de refuerzo ni un cálculo estructural.",
+        "callEngineer": "Si ves daño grave o el resultado es rojo, contacta a un ingeniero y a defensa civil."
+      },
+      "termsLink": "Ver términos de uso"
+    }
+  },
+  "institutions": {
+    "preview": "Vista previa B2G",
+    "title": "Vista institucional",
+    "subtitle": "Celdas de vulnerabilidad agregadas por ciudad. Solo zonas con al menos cinco casas.",
+    "city": "Ciudad",
+    "totals": {
+      "homes": "Casas (agregadas)",
+      "green": "Conteos verdes",
+      "yellow": "Conteos amarillos",
+      "red": "Conteos rojos"
+    },
+    "exportCsv": "Exportar CSV",
+    "openMap": "Abrir mapa",
+    "kNote": "La exportación solo incluye filas agregadas (k ≥ 5). Sin ids de evaluaciones."
+  },
+  "errors": {
+    "notFound": "No encontramos esa página.",
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "syncOffline": "Sin conexión. Tus respuestas están en este dispositivo y se enviarán al reconectar.",
+    "syncRetry": "No pudimos guardar en la nube. Tus respuestas siguen aquí.",
+    "retry": "Reintentar",
+    "storeUnavailable": "El servicio de datos no está disponible. Inténtalo más tarde.",
+    "shareUnavailable": "Compartir requiere una base de datos en vivo. Despliega con Supabase o inténtalo más tarde.",
+    "mapLoadFailed": "No se pudieron cargar las celdas del mapa. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "demo": {
+    "title": "Demo",
+    "banner": "Datos de demo — no es una casa real",
+    "loading": "Preparando el ejemplo de Lima…",
+    "reset": "Reiniciar demo",
+    "error": "No se pudo iniciar la demo. Inténtalo de nuevo."
+  },
+  "dev": {
+    "eyebrow": "Solo desarrollo",
+    "title": "Sistema de diseño"
+  },
+  "action": {
+    "immediate_precautions": "Aléjate de muros dañados y duerme en un ambiente más protegido si puedes. Contacta ya a un ingeniero estructural.",
+    "call_civil_defense": "Si el daño se ve grave o crece rápido, contacta a defensa civil para orientación.",
+    "engineer_review": "Agenda una revisión con un ingeniero estructural este mes.",
+    "monitor_cracks": "Fotografía las mismas grietas una vez al mes para ver si crecen.",
+    "maintenance_tips": "Mantén desagües limpios, repara filtraciones y evita cargas pesados en el techo sin consejo.",
+    "discuss_reinforcement": "Consulta con un ingeniero opciones de refuerzo para tu tipo de casa.",
+    "recheck_reminder": "Repite esta revisión después de un sismo fuerte o una remodelación mayor."
+  },
+  "reason": {
+    "crackForces": {
+      "red": "Grieta grave que exige atención prioritaria",
+      "yellow": "Grieta que recomienda revisión profesional",
+      "green": "Grieta registrada (bajo riesgo relativo)"
+    },
+    "previous_damage_unrepaired": "Daño de un sismo pasado sin reparar",
+    "adobe_multistorey_high_hazard": "Adobe de 2 o más pisos en zona de peligro alto",
+    "combo_previous_damage_unrepaired": "Daño sísmico previo sin reparar",
+    "crack_01_plaster_only_map_pattern_hairline": "Regla de grieta crack_01_plaster_only_map_pattern_hairline",
+    "crack_02_partition_wall_diagonal_fine": "Regla de grieta crack_02_partition_wall_diagonal_fine",
+    "crack_03_partition_wall_diagonal_wide": "Regla de grieta crack_03_partition_wall_diagonal_wide",
+    "crack_04_load_bearing_wall_diagonal_hairline": "Regla de grieta crack_04_load_bearing_wall_diagonal_hairline",
+    "crack_05_load_bearing_wall_diagonal_fine": "Regla de grieta crack_05_load_bearing_wall_diagonal_fine",
+    "crack_06_load_bearing_wall_diagonal_wide": "Regla de grieta crack_06_load_bearing_wall_diagonal_wide",
+    "crack_07_column_horizontal_hairline": "Regla de grieta crack_07_column_horizontal_hairline",
+    "crack_08_column_horizontal_fine": "Regla de grieta crack_08_column_horizontal_fine",
+    "crack_09_column_diagonal_fine": "Regla de grieta crack_09_column_diagonal_fine",
+    "crack_10_beam_diagonal_fine": "Regla de grieta crack_10_beam_diagonal_fine",
+    "crack_11_foundation_base_diagonal_fine": "Regla de grieta crack_11_foundation_base_diagonal_fine",
+    "crack_12_foundation_base_diagonal_wide": "Regla de grieta crack_12_foundation_base_diagonal_wide",
+    "crack_13_load_bearing_wall_diagonal_very_wide": "Regla de grieta crack_13_load_bearing_wall_diagonal_very_wide",
+    "growing_structural_crack": "Grieta estructural que está creciendo",
+    "open_ground_plus_added_floors": "Primer piso abierto y piso agregado",
+    "urm_tall_high_hazard": "Ladrillo sin columnas de 3 pisos o más en zona de peligro alto",
+    "modifier": {
+      "added_floors_no_engineer": "Piso agregado sin ingeniero",
+      "adjacent_different_height": "Pegada a un vecino de distinta altura",
+      "deterioration": "Humedad, corrosión o fierro a la vista",
+      "heavy_roof_or_tank": "Techo pesado o tanque de agua arriba",
+      "irregular_shape": "Forma irregular o con retranqueos",
+      "no_plans_or_permit": "Sin planos o permiso de construcción",
+      "open_ground_floor": "Primer piso abierto (garaje / planta blanda)",
+      "previous_damage_unrepaired": "Daño de un sismo pasado sin reparar",
+      "thin_columns": "Columnas delgadas para los pisos de arriba",
+      "hollow_poor_masonry": "Ladrillo hueco o pandereta en muros que sostienen la casa",
+      "overhanging_upper_floors": "Pisos superiores que sobresalen hacia la calle (volados)",
+      "short_columns": "Primer piso con ventanas altas junto a las columnas (columnas cortas)"
+    },
+    "diagonal_unknown_with_previous_damage": "Grieta diagonal de ancho desconocido y daño sísmico previo sin reparar"
+  }
+}

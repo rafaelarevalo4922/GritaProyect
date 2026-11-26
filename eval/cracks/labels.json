@@ -1,0 +1,26 @@
+{
+  "version": "0.1.0",
+  "note": "Synthetic/open labels for adapter evaluation. Replace with licensed photos when available. Attribution: procedural fixtures + mock analyzer agreement baseline.",
+  "items": [
+    { "id": "01", "file": "fixtures/hairline_plaster.txt", "element": "plaster_only", "pattern": "map_pattern", "width": "hairline" },
+    { "id": "02", "file": "fixtures/diagonal_fine_lbw.txt", "element": "load_bearing_wall", "pattern": "diagonal", "width": "fine" },
+    { "id": "03", "file": "fixtures/x_wide_wall.txt", "element": "load_bearing_wall", "pattern": "x_shape", "width": "wide" },
+    { "id": "04", "file": "fixtures/horizontal_column.txt", "element": "column", "pattern": "horizontal", "width": "fine" },
+    { "id": "05", "file": "fixtures/vertical_beam.txt", "element": "beam", "pattern": "vertical", "width": "hairline" },
+    { "id": "06", "file": "fixtures/no_scale.txt", "element": "load_bearing_wall", "pattern": "diagonal", "width": "fine" },
+    { "id": "07", "file": "fixtures/hairline_plaster.txt", "element": "plaster_only", "pattern": "map_pattern", "width": "hairline" },
+    { "id": "08", "file": "fixtures/diagonal_fine_lbw.txt", "element": "load_bearing_wall", "pattern": "diagonal", "width": "fine" },
+    { "id": "09", "file": "fixtures/x_wide_wall.txt", "element": "load_bearing_wall", "pattern": "x_shape", "width": "wide" },
+    { "id": "10", "file": "fixtures/horizontal_column.txt", "element": "column", "pattern": "horizontal", "width": "fine" },
+    { "id": "11", "file": "fixtures/vertical_beam.txt", "element": "beam", "pattern": "vertical", "width": "hairline" },
+    { "id": "12", "file": "fixtures/stair_step_wall.txt", "element": "load_bearing_wall", "pattern": "stair_step", "width": "fine" },
+    { "id": "13", "file": "fixtures/foundation_wide.txt", "element": "foundation_base", "pattern": "diagonal", "width": "wide" },
+    { "id": "14", "file": "fixtures/partition_diagonal.txt", "element": "partition_wall", "pattern": "diagonal", "width": "fine" },
+    { "id": "15", "file": "fixtures/column_wide.txt", "element": "column", "pattern": "horizontal", "width": "wide" },
+    { "id": "16", "file": "fixtures/slab_map.txt", "element": "slab_ceiling", "pattern": "map_pattern", "width": "hairline" },
+    { "id": "17", "file": "fixtures/beam_diagonal.txt", "element": "beam", "pattern": "diagonal", "width": "fine" },
+    { "id": "18", "file": "fixtures/wall_vertical.txt", "element": "load_bearing_wall", "pattern": "vertical", "width": "fine" },
+    { "id": "19", "file": "fixtures/plaster_fine.txt", "element": "plaster_only", "pattern": "map_pattern", "width": "fine" },
+    { "id": "20", "file": "fixtures/unknown_dark.txt", "element": "unknown", "pattern": "unknown", "width": "unknown" }
+  ]
+}

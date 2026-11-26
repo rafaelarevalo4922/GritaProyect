@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-11-24",
+  "runs": 1000,
+  "items": [
+    {
+      "id": "never_green_with_red_flag",
+      "es": "Nunca sale verde si hay una alerta roja.",
+      "en": "Never green when any red flag is present."
+    },
+    {
+      "id": "wider_structural_never_lowers",
+      "es": "Una grieta estructural más ancha nunca baja el nivel.",
+      "en": "A wider structural crack never lowers the level."
+    },
+    {
+      "id": "unknown_never_improves",
+      "es": "Responder «no sé» nunca mejora el resultado.",
+      "en": "Answering \"I don't know\" never improves the result."
+    }
+  ]
+}

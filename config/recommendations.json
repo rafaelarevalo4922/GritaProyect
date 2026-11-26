@@ -1,0 +1,90 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [],
+  "note": "Placeholder values pending review by a civil engineer",
+  "actions": [
+    {
+      "code": "immediate_precautions",
+      "urgency": "now",
+      "i18nKey": "action.immediate_precautions",
+      "triggers": {
+        "levels": [
+          "red"
+        ]
+      }
+    },
+    {
+      "code": "call_civil_defense_if_unsafe_feeling",
+      "urgency": "now",
+      "i18nKey": "action.call_civil_defense",
+      "triggers": {
+        "levels": [
+          "red"
+        ],
+        "reasonCodes": [
+          "growing_structural_crack"
+        ]
+      }
+    },
+    {
+      "code": "engineer_review",
+      "urgency": "month",
+      "i18nKey": "action.engineer_review",
+      "triggers": {
+        "levels": [
+          "yellow",
+          "red"
+        ]
+      }
+    },
+    {
+      "code": "monitor_cracks_monthly",
+      "urgency": "month",
+      "i18nKey": "action.monitor_cracks",
+      "triggers": {
+        "levels": [
+          "yellow",
+          "red"
+        ],
+        "reasonCodes": [
+          "crack_damage"
+        ]
+      }
+    },
+    {
+      "code": "maintenance_tips",
+      "urgency": "plan",
+      "i18nKey": "action.maintenance_tips",
+      "triggers": {
+        "levels": [
+          "green",
+          "yellow",
+          "red"
+        ]
+      }
+    },
+    {
+      "code": "discuss_reinforcement",
+      "urgency": "plan",
+      "i18nKey": "action.discuss_reinforcement",
+      "triggers": {
+        "levels": [
+          "yellow",
+          "red"
+        ]
+      }
+    },
+    {
+      "code": "recheck_reminder",
+      "urgency": "plan",
+      "i18nKey": "action.recheck_reminder",
+      "triggers": {
+        "levels": [
+          "green"
+        ]
+      }
+    }
+  ]
+}

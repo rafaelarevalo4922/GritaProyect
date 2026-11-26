@@ -1,0 +1,12 @@
+{
+  "name": "domain-pbt",
+  "description": "On domain saves, run property-based tests and summarize failures.",
+  "when": {
+    "event": "fileSaved",
+    "pathGlob": "src/domain/**/*.{ts,tsx}"
+  },
+  "then": {
+    "type": "shell",
+    "command": "npm test -- tests/property --reporter=dot"
+  }
+}

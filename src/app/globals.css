@@ -1,0 +1,120 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Leaflet default panes need a stacking context inside our shell */
+.leaflet-container {
+  font: inherit;
+  z-index: 0;
+}
+
+@keyframes xray-sway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px) rotate(-0.4deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(0.4deg);
+  }
+}
+
+@keyframes motion-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-page-enter {
+  animation: motion-page-in var(--duration-med) var(--ease-out) both;
+}
+
+.motion-stagger-item {
+  list-style: none;
+  animation: motion-stagger-in var(--duration-med) var(--ease-out) both;
+  animation-delay: calc(var(--stagger-i, 0) * var(--stagger));
+}
+
+.motion-press {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.motion-press:active {
+  transform: scale(0.98);
+}
+
+@keyframes motion-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-sheet-enter {
+  animation: motion-sheet-in var(--duration-med) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .motion-page-enter,
+  .motion-stagger-item,
+  .motion-press {
+    animation: none !important;
+    transform: none !important;
+  }
+}

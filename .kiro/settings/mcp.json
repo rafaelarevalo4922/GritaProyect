@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "seismic-mcp": {
+      "command": "npx",
+      "args": ["tsx", "packages/seismic-mcp/src/index.ts"],
+      "cwd": "${workspaceFolder}"
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "disabled": true,
+      "note": "Enable in Kiro when Context7 is available for library docs (Leaflet, react-pdf)."
+    }
+  }
+}

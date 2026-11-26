@@ -1,0 +1,120 @@
+/**
+ * Grieta design tokens v2 — "precisión cívica tranquila"
+ * Level colors are for meaning only — never for primary chrome.
+ */
+:root {
+  /* Surfaces & text */
+  --color-ink: #142033;
+  --color-ink-muted: #3d4a5c;
+  --color-paper: #f6f3ee;
+  --color-paper-raised: #ffffff;
+  --color-paper-sunken: #efeae3;
+  --color-line: #e0dad2;
+  --color-concrete-100: #ebe7e1;
+  --color-concrete-300: #c4bdb3;
+  --color-concrete-500: #8a837a;
+  --color-concrete-700: #5a544c;
+
+  /* Brand accent (primary actions) — deep teal, distinct from levels */
+  --color-brand: #0f6b6b;
+  --color-brand-hover: #0c5656;
+  --color-brand-pressed: #0a4545;
+  --color-brand-soft: #e6f3f3;
+  --color-brand-contrast: #ffffff;
+
+  /* Level colors (icon + word always paired) */
+  --color-level-green: #1f6b3a;
+  --color-level-green-bg: #e6f4ea;
+  --color-level-green-line: #2f8a4e;
+  --color-level-amber: #8a5a00;
+  --color-level-amber-bg: #fff4d6;
+  --color-level-amber-line: #b07a10;
+  --color-level-red: #9b2c2c;
+  --color-level-red-bg: #fde8e8;
+  --color-level-red-line: #c03939;
+
+  /* Feedback */
+  --color-danger: #9b2c2c;
+  --color-focus-ring: #0f6b6b;
+
+  /* Landing hero (night band only) */
+  --color-hero-night: #0b1c33;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Shadows — three quiet depths */
+  --shadow-1: 0 1px 2px rgb(20 32 51 / 0.05);
+  --shadow-2: 0 4px 12px rgb(20 32 51 / 0.07);
+  --shadow-3: 0 12px 28px rgb(20 32 51 / 0.1);
+
+  /* Type — Plus Jakarta Sans (heading) + Inter (body) via next/font vars */
+  --font-heading: var(--font-heading-family), "Segoe UI", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-body: var(--font-body-family), "Segoe UI", ui-sans-serif, system-ui,
+    sans-serif;
+  --text-caption: 0.8125rem;
+  --text-body: 1.0625rem;
+  --text-body-lg: 1.125rem;
+  --text-title: clamp(1.75rem, 4vw, 2.5rem);
+  --text-display: clamp(2rem, 5vw, 3rem);
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-fast: 150ms;
+  --duration-med: 280ms;
+  --duration-slow: 480ms;
+  --stagger: 48ms;
+
+  /* Layout */
+  --content-max: 70rem;
+  --wizard-max: 35rem;
+  --header-h: 3.5rem;
+  --bottom-nav-h: 4rem;
+  --touch-min: 3rem;
+  --sticky-action-h: 4.5rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-raised {
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.surface-panel {
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-med: 1ms;
+    --duration-slow: 1ms;
+    --stagger: 0ms;
+  }
+}

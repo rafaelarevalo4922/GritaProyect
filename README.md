@@ -1,0 +1,112 @@
+# Grieta
+
+Rapid visual seismic screening for self-built homes in Latin America.
+
+> Families answer simple visual questions, photograph cracks, and get a clear traffic-light pre-diagnosis that tells them **whether they should call a structural engineer, and how urgently**.
+
+This is **not** a structural certificate. The app never says a home is "safe", "certified", or "approved".
+
+## Live demo
+
+- **App:** set `APP_BASE_URL` after Vercel deploy (see Deployment).
+- **One-click demo:** `/demo` — Lima red template, no login.
+- **Default locale:** Spanish (`/es`), English at `/en`.
+
+## How it works
+
+1. Pin an approximate area (≈100 m cell — never a street address).
+2. Answer illustrated home questions.
+3. Photograph cracks (coin for scale); confirm AI suggestions.
+4. Read green / yellow / red result with reasons, actions, share link + PDF.
+5. Optional: monitor cracks over time; explore the community map (k ≥ 5).
+
+```mermaid
+flowchart LR
+  A[Location + hazard] --> B[Home questionnaire]
+  B --> C[Crack photos]
+  C --> D[diagnose]
+  D --> E[Result / share / PDF]
+  E --> F[Map + monitoring]
+```
+
+## Stack
+
+- Next.js 15 (App Router) + TypeScript `strict`
+- Tailwind CSS + design tokens
+- Supabase (Postgres + RLS + Auth + Storage) — schema ready
+- Vitest + fast-check + Playwright (+ axe)
+- next-intl (`es` default, `en`)
+- Leaflet / OSM · USGS catalog · `@react-pdf/renderer`
+
+## Getting started
+
+```bash
+cp .env.example .env.local
+npm install
+npm run seed    # validates demo templates + map cells
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) (redirects to `/es`).
+
+## Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Local development |
+| `npm run build` / `start` | Production build |
+| `npm run lint` / `typecheck` | Quality gates |
+| `npm test` | Unit + property tests |
+| `npm run test:e2e` | Playwright (mobile + desktop) |
+| `npm run config:check` | Engine config validation |
+| `npm run i18n:check` / `copy:check` | Locale parity + forbidden words |
+| `npm run seed` | Demo template + map fixture check |
+| `npm run ai:eval` | Crack analyzer agreement report → `docs/ai-eval.md` |
+
+## Deployment (10.1 / Epic 12)
+
+1. Create a Supabase project; run `supabase/migrations/0001_init.sql`, `0002_assessments_updated.sql`, `0003_shared_state.sql`; enable **anonymous** sign-in; confirm the private `photos` bucket.
+2. Create a Vercel project from this repo; set env vars from `.env.example` (`NEXT_PUBLIC_*`, `SUPABASE_SERVICE_ROLE_KEY`, `AI_PROVIDER=mock` for demo, `APP_BASE_URL`).
+3. Keep `AI_PROVIDER=mock` until a spend cap is configured for a live vision provider.
+4. Smoke: private window → `/demo` → red result → Share → PDF; `/map` shows OSM attribution.
+5. `npm run seed` with service-role env writes map cells (k ≥ 5) and sample professionals.
+
+## Operations (uptime until 29 Jan 2027)
+
+Vercel Cron (`vercel.json`) hits `/api/health` daily (14:00 UTC). That endpoint runs a trivial Supabase query so the free-tier project does not idle-pause. Alternative: paid Vercel/Supabase for the judging window. Document the live URL here after deploy.
+
+**Secrets:** never commit `.env.local`. Service role is server-only. Share links use `report_shares` tokens, not HMAC secrets.
+
+## Data sources & licenses
+
+- OpenStreetMap tiles / Nominatim — © OSM contributors; attribution always shown.
+- USGS earthquake catalog — public API via server proxy.
+- **Hazard:** city tables in `config/countries/` (national zoning placeholders, `verified:false`). Optional pre-sampled grids in `config/hazard-grid/` — if a GEM-derived raster is ever added, it is **CC BY-NC-SA (non-commercial)** and must stay flagged in the UI/README. Outside coverage → conservative level 4.
+- Scoring rules: authored as Markdown cards in `.kiro/specs/rules/` → `npm run rules:build` → `config/` (MIT with the app).
+
+## For institutions: connect Grieta to your AI assistant
+
+`packages/seismic-mcp` exposes four MCP tools over stdio (reuse app logic; `area_summary` respects k ≥ 5):
+
+```bash
+npm run mcp:seismic
+# or: npx tsx packages/seismic-mcp/src/index.ts
+```
+
+Register in Kiro via `.kiro/settings/mcp.json`. Sample questions:
+
+- “What hazard level is Lima at -12.046, -77.043?”
+- “Explain rule `crack_08_column_horizontal_fine`.”
+- “Which areas of Cochabamba have the highest share of red homes?” → `area_summary`
+
+## Privacy
+
+Approximate grid cells only. Shared reports carry city + level, not coordinates. Delete local data in **Settings**. Terms `/terms`, disclaimer `/disclaimer`, privacy `/privacy`.
+
+## Specs & Kiro
+
+Spec-driven via [AGENTS.md](./AGENTS.md) and `.kiro/`. Write-up: [docs/KIRO.md](./docs/KIRO.md), video outline [docs/VIDEO.md](./docs/VIDEO.md), Devpost draft [docs/DEVPOST.md](./docs/DEVPOST.md). Dev log: [docs/DEVLOG.md](./docs/DEVLOG.md).
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

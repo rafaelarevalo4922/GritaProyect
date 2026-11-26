@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "properties": {
+        "mag": 8.0,
+        "place": "offshore Lima, Peru",
+        "time": 1104537600000
+      },
+      "geometry": {
+        "coordinates": [-77.5, -12.5, 30]
+      }
+    },
+    {
+      "properties": {
+        "mag": 6.1,
+        "place": "25 km W of Callao",
+        "time": 1577836800000
+      },
+      "geometry": {
+        "coordinates": [-77.3, -12.1, 40]
+      }
+    }
+  ]
+}

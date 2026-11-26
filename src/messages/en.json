@@ -1,0 +1,887 @@
+{
+  "common": {
+    "brand": "Grieta",
+    "nav": {
+      "home": "Home",
+      "check": "Check",
+      "map": "Map",
+      "pros": "Pros",
+      "settings": "Settings",
+      "primary": "Primary"
+    },
+    "language": {
+      "switchTo": "ES",
+      "switchLabel": "Switch to Spanish"
+    },
+    "actions": {
+      "close": "Close",
+      "next": "Next",
+      "back": "Back",
+      "save": "Save",
+      "startCheck": "Start my check",
+      "seeDemo": "See a demo",
+      "undo": "Undo"
+    },
+    "loading": "Loading",
+    "autoAdvanced": "Moved to the next question"
+  },
+  "landing": {
+    "headline": "Is your home ready for the next earthquake?",
+    "sub": "A free 5-minute check for homes built without an engineer. Know if you need one, and how urgently.",
+    "whatItIs": "This is a rapid visual screening. It does not replace a structural engineer assessment.",
+    "easterEgg": "Grietín peeking for Kiroween",
+    "loadingLine": "Loading",
+    "how": {
+      "title": "How it works",
+      "sub": "Three short steps. Honest traffic-light result.",
+      "step1": {
+        "label": "Step 1",
+        "title": "Pin your area",
+        "body": "We keep an approximate neighborhood cell — never a street address."
+      },
+      "step2": {
+        "label": "Step 2",
+        "title": "Describe the house",
+        "body": "Simple cards for walls, floors, and known weak spots."
+      },
+      "step3": {
+        "label": "Step 3",
+        "title": "Photograph cracks",
+        "body": "Use a coin for scale. Confirm what the photo suggests before scoring."
+      }
+    },
+    "means": {
+      "title": "What the result means",
+      "body": "Green, yellow, or red is a rapid visual priority signal: whether to call an engineer, and how soon.",
+      "notTitle": "What it does not mean",
+      "notBody": "It does not replace a structural engineer assessment. It is not a certificate, inspection, or repair design."
+    },
+    "mapTeaser": {
+      "title": "Neighborhood signal",
+      "sub": "Anonymized cells with enough homes to protect privacy. Built from demo screening data.",
+      "cta": "Open the community map",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    "biz": {
+      "title": "For professionals and institutions",
+      "sub": "Indicative pricing — conversation starters, not quotes.",
+      "engineers": {
+        "title": "Engineers and contractors",
+        "body": "Qualified review requests with a shared report link — city and level only.",
+        "price": "From ~$29 / qualified lead (indicative)"
+      },
+      "finance": {
+        "title": "Microfinance and brands",
+        "body": "Know which homes need attention before you finance upgrades.",
+        "price": "Pilot packs from ~$500 / month (indicative)"
+      },
+      "cities": {
+        "title": "Municipalities",
+        "body": "Anonymized vulnerability map for neighborhoods with k ≥ 5 homes.",
+        "price": "City pilots from ~$2,000 (indicative)"
+      },
+      "contact": "Contact us:"
+    },
+    "method": {
+      "title": "Data and methodology",
+      "body": "Inspired by rapid visual screening practice. Hazard layers and catalogs are public sources; the scoring model is open and versioned.",
+      "sources": {
+        "hazard": "National / city seismic hazard tables where available; otherwise a cautious default.",
+        "usgs": "USGS earthquake catalog for nearby strong events (via server proxy).",
+        "osm": "OpenStreetMap tiles and Nominatim geocoding (attribution always shown).",
+        "practice": "Scoring rules live in versioned JSON — not a black box."
+      }
+    },
+    "footer": {
+      "built": "Built with Kiro for Kiroween 2026",
+      "github": "GitHub",
+      "mit": "MIT License",
+      "osm": "© OpenStreetMap",
+      "terms": "Terms",
+      "disclaimer": "Disclaimer",
+      "privacy": "Privacy",
+      "methodology": "Methodology"
+    }
+  },
+  "check": {
+    "title": "Check",
+    "stepLabel": "Step",
+    "estimate": "≈ 5 min",
+    "comingSoon": "The check flow is built in epics 3–5.",
+    "location": {
+      "title": "Where is your home?",
+      "searchLabel": "Search address or neighborhood",
+      "searchPlaceholder": "e.g. Lima, Peru",
+      "useMyLocation": "Use my location",
+      "privacyNote": "We only keep an approximate area (~100 m). Never your exact address.",
+      "soilLegend": "What is the ground like?",
+      "soil": {
+        "firm_flat": {
+          "title": "Firm flat ground",
+          "hint": "Stable soil"
+        },
+        "slope": {
+          "title": "Slope",
+          "hint": "Hillside"
+        },
+        "fill": {
+          "title": "Filled ground",
+          "hint": "Reclaimed fill"
+        },
+        "riverbank": {
+          "title": "Near river or ravine",
+          "hint": "Water edge"
+        },
+        "unknown": {
+          "title": "I don't know",
+          "hint": "We'll use the most cautious option"
+        }
+      },
+      "hazard": {
+        "1": "Low",
+        "2": "Moderate",
+        "3": "High",
+        "4": "Very high",
+        "label": "Area seismic hazard",
+        "attribution": "Source"
+      },
+      "quakes": {
+        "title": "Strong earthquakes recorded nearby",
+        "empty": "No strong nearby earthquakes found in the catalog.",
+        "mag": "M{mag}",
+        "seeMore": "See more"
+      },
+      "geoDenied": "We could not use your location. Search your area or move the pin.",
+      "noResults": "No results. Try a different search.",
+      "outsideCoverage": "We'll use the most cautious setting for your area.",
+      "next": "Next",
+      "mapAttribution": "© OpenStreetMap contributors",
+      "placeCard": {
+        "title": "Detected area",
+        "loading": "Detecting neighbourhood…",
+        "street": "Street",
+        "neighbourhood": "Neighbourhood",
+        "city": "City",
+        "country": "Country",
+        "failed": "We could not name this area. You can search above."
+      }
+    },
+    "home": {
+      "preNotice": "This is a rapid visual check. It does not replace an engineer.",
+      "whatThisIs": "What this check is",
+      "photoHelp": "Help me with a photo",
+      "suggestion": "Looks like: {label}. Is that right?",
+      "suggestionYes": "Yes, use this",
+      "suggestionNo": "No, I'll choose",
+      "floorsLabel": "How many floors?",
+      "next": "Next",
+      "questions": {
+        "typology": {
+          "prompt": "What is the main wall material?",
+          "options": {
+            "adobe": {
+              "title": "Adobe / mud brick",
+              "hint": "Earth blocks"
+            },
+            "unreinforced_masonry": {
+              "title": "Brick without columns",
+              "hint": "Brick or block walls"
+            },
+            "confined_masonry": {
+              "title": "Brick with columns",
+              "hint": "Columns and beams around walls"
+            },
+            "rc_frame_infill": {
+              "title": "Concrete frame",
+              "hint": "Concrete columns, brick fill"
+            },
+            "light_frame": {
+              "title": "Wood or light frame",
+              "hint": "Timber or metal studs"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll treat it carefully"
+            }
+          }
+        },
+        "floors": {
+          "prompt": "How many floors does the house have?",
+          "hint": "Count from the ground up. 5 means five or more."
+        },
+        "added_floors_no_engineer": {
+          "prompt": "Was any floor added later without an engineer?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Floors added later"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Built as one project"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "open_ground_floor": {
+          "prompt": "Is the ground floor open like a garage or shop?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Few walls downstairs"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Solid ground floor"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "thin_columns": {
+          "prompt": "Do the columns look thin for the floors above?",
+          "options": {
+            "yes": {
+              "title": "Yes, thin",
+              "hint": "Slender compared to floors"
+            },
+            "no": {
+              "title": "No, robust",
+              "hint": "Look sturdy"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "irregular_shape": {
+          "prompt": "Is the house irregular or with setbacks?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "L-shape or setbacks"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Simple rectangle"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "heavy_roof_or_tank": {
+          "prompt": "Is there a heavy roof or water tank on top?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Tank or heavy slab"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Light roof"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "adjacent_different_height": {
+          "prompt": "Is it attached to a neighbor of different height?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Shared wall, uneven heights"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Free or same height"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "deterioration": {
+          "prompt": "Do you see humidity, corrosion, or exposed rebar?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Damp or rusted steel"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Looks dry and sound"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "previous_damage_unrepaired": {
+          "prompt": "Is there unrepaired damage from a past earthquake?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Old cracks or repairs pending"
+            },
+            "no": {
+              "title": "No",
+              "hint": "No known quake damage"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "no_plans_or_permit": {
+          "prompt": "Was it built with plans or a permit?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Plans or permit exist"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Built without plans"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "hollow_poor_masonry": {
+          "prompt": "Is there hollow or poor-quality brick in walls that carry the house?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Hollow brick in load-bearing walls"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Solid or properly confined"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "overhanging_upper_floors": {
+          "prompt": "Do upper floors overhang toward the street?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Cantilevered or overhanging floors"
+            },
+            "no": {
+              "title": "No",
+              "hint": "Aligned facade"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "short_columns": {
+          "prompt": "On the ground floor, are there tall windows next to the columns?",
+          "options": {
+            "yes": {
+              "title": "Yes",
+              "hint": "Tall windows beside columns"
+            },
+            "no": {
+              "title": "No",
+              "hint": "No such detail"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume some risk"
+            }
+          }
+        },
+        "ageBand": {
+          "prompt": "About how old is the house?",
+          "skip": "Skip (I don't know)",
+          "options": {
+            "lt10": {
+              "title": "Under 10 years",
+              "hint": "Recent"
+            },
+            "10to25": {
+              "title": "10 to 25 years",
+              "hint": "Middle age"
+            },
+            "25to40": {
+              "title": "25 to 40 years",
+              "hint": "Older"
+            },
+            "gt40": {
+              "title": "Over 40 years",
+              "hint": "Long-lived"
+            },
+            "unknown": {
+              "title": "I don't know",
+              "hint": "We'll assume mid age"
+            }
+          }
+        }
+      }
+    },
+    "cracks": {
+      "title": "Photograph the cracks that worry you",
+      "intro": "Put a bank or ID card next to each crack (preferred over a coin).",
+      "guide1": "Close photo with an ISO card for scale",
+      "guide2": "Another photo from about 2 meters away",
+      "guide3": "Use good outdoor light if you can",
+      "cameraTip": "Frame the crack. Keep a card in view when possible.",
+      "coinDetected": "Scale reference detected ✓",
+      "cardDetected": "Card detected ✓",
+      "measure": {
+        "title": "Measure width with a card",
+        "adjustCorners": "Adjust the 4 corners of the card",
+        "tapEdges": "Tap both edges at the widest point",
+        "loupe": "Loupe",
+        "result": "Estimated width: {mm} ± {sigma} mm",
+        "unknown": "Width unknown",
+        "reject_no_card": "No card visible. Place one next to the crack.",
+        "reject_too_oblique": "Hold the phone straight to the wall.",
+        "reject_card_too_small": "Move closer so the card appears larger.",
+        "markTip": "Mark the crack tips with pencil and date. If it grows past the mark next time, it is widening."
+      },
+      "shutter": "Take or choose a photo",
+      "analyzing": "Reading your photo…",
+      "qualitySharp": "Sharp enough",
+      "qualityBlurry": "Looks blurry — retake if you can",
+      "qualityBright": "Bright enough",
+      "qualityDark": "Looks dark — retake in better light if you can",
+      "crackLabel": "Crack {n}",
+      "deleteCrack": "Remove crack",
+      "analyzeFailed": "We could not read it. You can describe it in the next step.",
+      "noCracks": "I have no cracks",
+      "continue": "Continue"
+    },
+    "confirm": {
+      "title": "Confirm each crack",
+      "none": "No cracks to confirm. You can see your result.",
+      "summary": "Crack {current} of {count}",
+      "elementPrompt": "Where is this crack?",
+      "patternPrompt": "What shape is it?",
+      "widthPrompt": "How wide is it? (use the card measurement if you have one)",
+      "growingPrompt": "Is it growing over time?",
+      "growingYes": "Yes, growing",
+      "growingNo": "No / not sure",
+      "seeResult": "See my result",
+      "element": {
+        "load_bearing_wall": "Load-bearing wall",
+        "partition_wall": "Light divider wall",
+        "column": "Column",
+        "beam": "Beam",
+        "slab_ceiling": "Slab / ceiling",
+        "foundation_base": "Foundation / base",
+        "plaster_only": "Plaster only",
+        "unknown": "I don't know"
+      },
+      "pattern": {
+        "diagonal": "Diagonal",
+        "x_shape": "X shape",
+        "horizontal": "Horizontal",
+        "vertical": "Vertical",
+        "stair_step": "Stair-step",
+        "map_pattern": "Web of fine lines",
+        "unknown": "I don't know"
+      },
+      "width": {
+        "hairline": "Hairline (<1 mm)",
+        "fine": "Fine (1–3 mm)",
+        "wide": "Wide (3–10 mm)",
+        "very_wide": "Very wide (>10 mm)",
+        "unknown": "I don't know"
+      }
+    }
+  },
+  "result": {
+    "title": "Result",
+    "level": {
+      "green": {
+        "word": "Green",
+        "summary": "No priority warning signs found."
+      },
+      "yellow": {
+        "word": "Yellow",
+        "summary": "We recommend a review by a structural engineer."
+      },
+      "red": {
+        "word": "Red",
+        "summary": "Get a professional assessment as soon as possible."
+      }
+    },
+    "disclaimer": "This is a rapid visual screening tool. It does not replace a structural engineer assessment.",
+    "noPrediction": "We do not predict earthquakes. This is a home-readiness check, not a forecast.",
+    "confidence": {
+      "title": "Diagnosis confidence",
+      "band": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "improve": "How to improve",
+      "tips": {
+        "answer_unknowns": "Answer questions marked “I don’t know” when you can.",
+        "add_card_scale": "Re-photograph the crack with a card in view.",
+        "move_pin_coverage": "Move the pin into an area with mapped hazard data.",
+        "hazard_from_zoning": "Area hazard comes from the zoning table (not a PGA grid)."
+      }
+    },
+    "why": "Why",
+    "whyRed": "Why it came out red",
+    "whatToDo": "What to do",
+    "riskIndex": "Home vulnerability index",
+    "riskIndexFootnote": "Not an earthquake probability. High scores show as 90+ to avoid false precision.",
+    "redAlertBadge": "Red alert",
+    "becauseOf": "Because: {reason}",
+    "becauseReasons": {
+      "level_red": "Because the result is red",
+      "level_yellow": "Because the result is yellow",
+      "level_green": "Because the result is green"
+    },
+    "historicalShaking": {
+      "title": "Historical shaking in your area",
+      "line": "At your location, estimated intensity {mmi} in the {event} earthquake ({year}).",
+      "estimate": "Estimate from USGS ShakeMap / catalog",
+      "usgsLink": "View USGS event"
+    },
+    "zoneHistory": {
+      "title": "Seismic history of your area",
+      "radiusTitle": "Within {km} km",
+      "totals": "{since1900} earthquakes M ≥ 5.0 since 1900 ({since1973} since 1973, when global records are more complete).",
+      "bands": "By magnitude: {m5} of M 5.0–5.9, {m6} of M 6.0–6.9, {m7plus} of M ≥ 7.0.",
+      "strongest": "Strongest: M {mag} on {date}, {distanceKm} km away, depth {depthKm} km.",
+      "lastM5": "Most recent M ≥ 5.0: M {mag} on {date} ({years} years {months} months ago).",
+      "lastM6": "Most recent M ≥ 6.0: M {mag} on {date} ({years} years {months} months ago).",
+      "timeline": "Events by decade",
+      "timelineLegend": "Yellow M5 · orange M6 · dark red M7+",
+      "usgsLink": "USGS event",
+      "source": "Source: {name}, catalog built {builtAt}.",
+      "completeness": "Older records are less complete."
+    },
+
+    "startCheck": "Start a check",
+    "showAll": "See all factors",
+    "showLess": "Show less",
+    "context": "Seismic context",
+    "soil": "Soil",
+    "typology": "Building type",
+    "floors": "Floors",
+    "area": "Area",
+    "shareReport": "Share report",
+    "findPro": "Find a professional",
+    "monitor": "Monitor a crack",
+    "storyCrack": "Result reveal",
+    "pendingReview": {
+      "body": "Rules pending professional review.",
+      "link": "See methodology"
+    },
+    "urgency": {
+      "now": "Now",
+      "month": "This month",
+      "plan": "Plan"
+    },
+    "because": "Because: {code}",
+    "redBanner": {
+      "title": "Act soon",
+      "body": "Take immediate precautions and contact a structural engineer as soon as you can.",
+      "civilDefense": "Civil defense guidance"
+    },
+    "guarantees": {
+      "title": "Engine guarantees",
+      "sub": "Checked with property-based tests ({runs} cases in CI)."
+    },
+    "xray": {
+      "title": "X-ray view",
+      "banner": "Illustration, not a structural simulation",
+      "shake": "Shake it",
+      "weakList": "Weak points",
+      "noWeak": "No highlighted weak points",
+      "addedTag": "added later",
+      "weak": {
+        "openGround": "Open ground floor",
+        "addedFloor": "Added floor",
+        "column": "Vulnerable column",
+        "crack": "Structural crack",
+        "tank": "Heavy roof / tank",
+        "slope": "Sloped ground"
+      }
+    },
+    "share": {
+      "title": "Share this report",
+      "copyLink": "Copy link",
+      "whatsapp": "Share on WhatsApp",
+      "pdf": "Download PDF",
+      "copied": "Link copied",
+      "whatsappMessage": "Grieta pre-diagnosis report: {url}"
+    },
+    "reasons": {
+      "typology_base": "Building type base score",
+      "floors": "Number of floors",
+      "age": "Approximate age",
+      "context": "Seismic context factor",
+      "crack_damage": "Crack damage"
+    }
+  },
+  "report": {
+    "title": "Pre-diagnosis report",
+    "disclaimer": "This report is a rapid visual screening. It does not replace a structural engineer assessment.",
+    "notFound": "This report link is invalid or was revoked.",
+    "downloadPdf": "Download PDF",
+    "configVersion": "Config version",
+    "methodology": "Method: rapid visual screening model with public seismic context. Area name only — no exact address.",
+    "noPrediction": "We do not predict earthquakes. This report is about readiness, not when shaking will occur.",
+    "dataMethods": "Data and methods",
+    "provenance": {
+      "hazard": "Hazard: {source}",
+      "soil": "Soil: {source}",
+      "config": "Config / rules: {version}",
+      "ai": "AI model: {model}",
+      "aiNone": "no AI",
+      "app": "App: {version}"
+    }
+  },
+  "map": {
+    "title": "Community map",
+    "subtitle": "Neighborhood screening levels — only areas with enough homes to protect privacy.",
+    "city": "City",
+    "filters": {
+      "allLevels": "All levels",
+      "allTypologies": "All building types"
+    },
+    "legend": "Share yellow + red",
+    "scale": {
+      "step1": "0–20%",
+      "step2": "20–40%",
+      "step3": "40–60%",
+      "step4": "60–80%",
+      "step5": "80–100%"
+    },
+    "topCells": "Highest elevated share",
+    "cellRank": "Area {rank}",
+    "homes": "{count} homes",
+    "cellDetail": "Area detail",
+    "topTypologies": "Most common building types",
+    "privacyNote": "Centers are approximate (~100 m). Exact addresses are never shown.",
+    "loading": "Loading map data…",
+    "empty": "No areas match these filters yet.",
+    "close": "Close",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "pros": {
+    "title": "Professionals",
+    "subtitle": "Sample directory for demo cities. Request a review only after you have a result.",
+    "city": "City",
+    "specialty": {
+      "all": "All specialties",
+      "structural": "Structural engineer",
+      "contractor": "Contractor",
+      "inspector": "Inspector"
+    },
+    "sampleBadge": "Sample",
+    "requestReview": "Request a review",
+    "needResult": "Complete a check first to share your report.",
+    "startCheck": "Start a check",
+    "consentTitle": "Share with this professional?",
+    "consentBody": "We will create a report link and a lead. Only the items below are shared — never your exact address.",
+    "share": {
+      "reportLink": "A link to your pre-diagnosis report",
+      "city": "City name",
+      "level": "Screening level (green / yellow / red)",
+      "noAddress": "No street address or exact coordinates"
+    },
+    "consentCheck": "I agree to share this information now",
+    "confirmLead": "Send request",
+    "leadSent": "Request recorded. The professional can open your shared report.",
+    "close": "Close"
+  },
+  "home": {
+    "title": "My homes",
+    "emptyTitle": "No homes yet",
+    "emptyDescription": "Start a check to save your first result.",
+    "startCheck": "Start a check",
+    "recheck": "Re-check",
+    "reminder": "Reminder {date}",
+    "trend": {
+      "stable": "Stable →",
+      "growing": "Growing ↑",
+      "insufficient_data": "Need more photos"
+    },
+    "crackNotFound": "We could not find that crack timeline.",
+    "backHome": "Back to my homes",
+    "growingNotice": "This crack looks wider than before. We recommend reviewing the result with an engineer.",
+    "bandChart": "Width over time",
+    "addPhoto": "Add a new record",
+    "newWidth": "Width band",
+    "saveRecord": "Save record",
+    "reminderBannerTitle": "Photo reminders due",
+    "viewResult": "View result",
+    "demoBadge": "Demo",
+    "removeDemo": "Remove demo",
+    "confidence": "Confidence: {band}",
+    "savedLocally": "Saved on this device"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Language, optional email, and control over data stored on this device.",
+    "language": "Language",
+    "languageHint": "Switch between Spanish and English. The rest of the path stays the same.",
+    "emailTitle": "Keep results across devices",
+    "emailHint": "Optional. Magic-link sign-in lands when Supabase auth is connected. We never email without a saved address.",
+    "emailLabel": "Email",
+    "saveEmail": "Save email",
+    "emailSaved": "Email saved on this device (not confirmed yet).",
+    "dataTitle": "Your data",
+    "dataHint": "Deletes drafts and results stored in this browser. Server rows are removed once Supabase sync is enabled.",
+    "deleteAssessment": "Delete current check drafts",
+    "deleteAll": "Delete all my data",
+    "deletedAssessment": "Cleared {count} draft keys.",
+    "deletedAll": "Cleared {count} local keys. Nothing remains on this device.",
+    "privacyLink": "Privacy and what we store"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "Grieta is built so families can check a home without giving up a street address.",
+    "items": {
+      "area": "Approximate area only (~100 m grid cell). Never an exact address.",
+      "answers": "Questionnaire answers and confirmed crack findings used for scoring.",
+      "photos": "Crack photos stay private; GPS EXIF is stripped before analysis.",
+      "share": "Shared reports use a signed token with city and level — no coordinates.",
+      "notStored": "We do not sell personal data. Sample professionals are fiction."
+    },
+    "control": "You can delete drafts and all local data from Settings at any time.",
+    "settingsLink": "Open settings"
+  },
+  "legal": {
+    "terms": {
+      "title": "Terms of use",
+      "intro": "By using Grieta you accept these terms. The app offers a rapid visual screening, not an engineering service.",
+      "items": {
+        "screening": "The result is a visual pre-screening (traffic light) based on your answers and photos.",
+        "noCertificate": "Grieta does not issue certificates, approvals, or structural opinions.",
+        "userResponsibility": "You decide whether to contact an engineer; the app does not replace that professional judgment.",
+        "data": "We handle data as described in Privacy. You can delete local data in Settings."
+      },
+      "contact": "For hackathon questions, use the team channel on Devpost.",
+      "disclaimerLink": "Read the disclaimer",
+      "privacyLink": "Privacy"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "banner": "This is a rapid visual screening. It does not replace a structural engineer assessment.",
+      "body": "Grieta helps you decide whether to call a professional and how urgently. It never claims a home is free of risk.",
+      "items": {
+        "notCertificate": "It is not a certificate or official approval.",
+        "notInspection": "It is not an on-site inspection or expert report.",
+        "notDesign": "It is not reinforcement design or structural calculation.",
+        "callEngineer": "If damage looks severe or the result is red, contact an engineer and civil defense."
+      },
+      "termsLink": "See terms of use"
+    }
+  },
+  "institutions": {
+    "preview": "B2G preview",
+    "title": "Institutional view",
+    "subtitle": "Aggregated vulnerability cells for a city. Only areas with at least five homes.",
+    "city": "City",
+    "totals": {
+      "homes": "Homes (aggregated)",
+      "green": "Green counts",
+      "yellow": "Yellow counts",
+      "red": "Red counts"
+    },
+    "exportCsv": "Export CSV",
+    "openMap": "Open map",
+    "kNote": "Export contains only aggregated rows (k ≥ 5). No assessment ids."
+  },
+  "errors": {
+    "notFound": "We could not find that page.",
+    "generic": "Something went wrong. Please try again.",
+    "syncOffline": "You are offline. Answers stay on this device and sync when you reconnect.",
+    "syncRetry": "We could not save to the cloud. Your answers are still on this device.",
+    "retry": "Retry",
+    "storeUnavailable": "Data service is unavailable. Please try again later.",
+    "shareUnavailable": "Sharing needs a live database. Deploy with Supabase or try again later.",
+    "mapLoadFailed": "Could not load map cells. Check your connection and retry."
+  },
+  "demo": {
+    "title": "Demo",
+    "banner": "Demo data — not a real home",
+    "loading": "Preparing the Lima example…",
+    "reset": "Reset demo",
+    "error": "Could not start the demo. Try again."
+  },
+  "dev": {
+    "eyebrow": "Dev only",
+    "title": "Design system"
+  },
+  "action": {
+    "immediate_precautions": "Stay away from damaged walls and sleep in a safer room if you can. Contact a structural engineer urgently.",
+    "call_civil_defense": "If the damage looks severe or is growing fast, contact civil defense for guidance.",
+    "engineer_review": "Book a review with a structural engineer this month.",
+    "monitor_cracks": "Photograph the same cracks once a month to see if they grow.",
+    "maintenance_tips": "Keep gutters clear, fix leaks, and avoid adding heavy loads on the roof without advice.",
+    "discuss_reinforcement": "Ask an engineer about reinforcement options for your building type.",
+    "recheck_reminder": "Repeat this check after any strong earthquake or major remodel."
+  },
+  "reason": {
+    "crackForces": {
+      "red": "Serious crack that needs priority attention",
+      "yellow": "Crack that warrants a professional review",
+      "green": "Recorded crack (relatively lower concern)"
+    },
+    "previous_damage_unrepaired": "Unrepaired damage from a past earthquake",
+    "adobe_multistorey_high_hazard": "Adobe, 2+ storeys, in a high-hazard zone",
+    "combo_previous_damage_unrepaired": "Unrepaired previous earthquake damage",
+    "crack_01_plaster_only_map_pattern_hairline": "Crack rule crack_01_plaster_only_map_pattern_hairline",
+    "crack_02_partition_wall_diagonal_fine": "Crack rule crack_02_partition_wall_diagonal_fine",
+    "crack_03_partition_wall_diagonal_wide": "Crack rule crack_03_partition_wall_diagonal_wide",
+    "crack_04_load_bearing_wall_diagonal_hairline": "Crack rule crack_04_load_bearing_wall_diagonal_hairline",
+    "crack_05_load_bearing_wall_diagonal_fine": "Crack rule crack_05_load_bearing_wall_diagonal_fine",
+    "crack_06_load_bearing_wall_diagonal_wide": "Crack rule crack_06_load_bearing_wall_diagonal_wide",
+    "crack_07_column_horizontal_hairline": "Crack rule crack_07_column_horizontal_hairline",
+    "crack_08_column_horizontal_fine": "Crack rule crack_08_column_horizontal_fine",
+    "crack_09_column_diagonal_fine": "Crack rule crack_09_column_diagonal_fine",
+    "crack_10_beam_diagonal_fine": "Crack rule crack_10_beam_diagonal_fine",
+    "crack_11_foundation_base_diagonal_fine": "Crack rule crack_11_foundation_base_diagonal_fine",
+    "crack_12_foundation_base_diagonal_wide": "Crack rule crack_12_foundation_base_diagonal_wide",
+    "crack_13_load_bearing_wall_diagonal_very_wide": "Crack rule crack_13_load_bearing_wall_diagonal_very_wide",
+    "growing_structural_crack": "Growing structural crack",
+    "open_ground_plus_added_floors": "Open ground floor plus added storey",
+    "urm_tall_high_hazard": "Unreinforced masonry, 3+ storeys, in a high-hazard zone",
+    "modifier": {
+      "added_floors_no_engineer": "Added floor without an engineer",
+      "adjacent_different_height": "Attached to a neighbour of different height",
+      "deterioration": "Damp, corrosion or exposed rebar",
+      "heavy_roof_or_tank": "Heavy roof or water tank on top",
+      "irregular_shape": "Irregular shape or setbacks",
+      "no_plans_or_permit": "Built without plans or a permit",
+      "open_ground_floor": "Open ground floor (garage / soft storey)",
+      "previous_damage_unrepaired": "Unrepaired damage from a past earthquake",
+      "thin_columns": "Columns that look thin for the floors above",
+      "hollow_poor_masonry": "Hollow or poor-quality brick in load-bearing walls",
+      "overhanging_upper_floors": "Upper floors that overhang toward the street",
+      "short_columns": "Tall ground-floor windows next to columns (short-column effect)"
+    },
+    "diagonal_unknown_with_previous_damage": "Diagonal crack of unknown width plus unrepaired previous earthquake damage"
+  }
+}

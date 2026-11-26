@@ -1,0 +1,12 @@
+{
+  "name": "rules-on-save",
+  "description": "When a rule card under .kiro/specs/rules/ is saved, recompile config, i18n, methodology and property tests, then run the generated suite.",
+  "when": {
+    "type": "fileSaved",
+    "glob": ".kiro/specs/rules/**/*.md"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run rules:build && npm run rules:check && npx vitest run tests/property/rules tests/unit/rules-compile.test.ts"
+  }
+}

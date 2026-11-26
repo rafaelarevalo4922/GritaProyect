@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "institutionalView": false,
+  "reminders": true,
+  "prosDirectory": true,
+  "liveOverlay": false,
+  "realAI": false,
+  "countryEC": false,
+  "xrayView": true
+}

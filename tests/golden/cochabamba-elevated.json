@@ -1,0 +1,35 @@
+{
+  "id": "cochabamba-elevated",
+  "expectedLevel": "yellow",
+  "minLevel": "yellow",
+  "reviewedBy": null,
+  "note": "Demo Cochabamba — confined masonry with growing crack, not green",
+  "input": {
+    "hazardLevel": 3,
+    "hazardSource": "city_table",
+    "soil": "slope",
+    "typology": "confined_masonry",
+    "floors": 2,
+    "ageBand": "10to25",
+    "answers": {
+      "added_floors_no_engineer": "no",
+      "open_ground_floor": "no",
+      "thin_columns": "no",
+      "irregular_shape": "no",
+      "heavy_roof_or_tank": "yes",
+      "adjacent_different_height": "no",
+      "deterioration": "no",
+      "previous_damage_unrepaired": "no",
+      "no_plans_or_permit": "unknown"
+    },
+    "cracks": [
+      {
+        "id": "cbba-1",
+        "element": "partition_wall",
+        "pattern": "diagonal",
+        "width": "fine",
+        "growing": true
+      }
+    ]
+  }
+}

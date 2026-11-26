@@ -1,0 +1,41 @@
+{
+  "id": "lima-red",
+  "expectedLevel": "red",
+  "reviewedBy": null,
+  "note": "Demo Lima template — unreinforced masonry with red-flag cracks",
+  "input": {
+    "hazardLevel": 4,
+    "hazardSource": "city_table",
+    "soil": "fill",
+    "typology": "unreinforced_masonry",
+    "floors": 3,
+    "ageBand": "25to40",
+    "answers": {
+      "added_floors_no_engineer": "yes",
+      "open_ground_floor": "yes",
+      "thin_columns": "yes",
+      "irregular_shape": "no",
+      "heavy_roof_or_tank": "no",
+      "adjacent_different_height": "no",
+      "deterioration": "no",
+      "previous_damage_unrepaired": "yes",
+      "no_plans_or_permit": "yes"
+    },
+    "cracks": [
+      {
+        "id": "lima-1",
+        "element": "load_bearing_wall",
+        "pattern": "x_shape",
+        "width": "wide",
+        "growing": true
+      },
+      {
+        "id": "lima-2",
+        "element": "column",
+        "pattern": "horizontal",
+        "width": "wide",
+        "growing": false
+      }
+    ]
+  }
+}

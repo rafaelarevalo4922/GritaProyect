@@ -1,0 +1,145 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [],
+  "note": "Placeholder values pending review by a civil engineer",
+  "modifiers": {
+    "added_floors_no_engineer": {
+      "points": 15,
+      "unknownPoints": 8,
+      "appliesTo": null
+    },
+    "open_ground_floor": {
+      "points": 15,
+      "unknownPoints": 8,
+      "appliesTo": null
+    },
+    "thin_columns": {
+      "points": 10,
+      "unknownPoints": 5,
+      "appliesTo": [
+        "rc_frame_infill",
+        "confined_masonry",
+        "unknown"
+      ]
+    },
+    "irregular_shape": {
+      "points": 8,
+      "unknownPoints": 4,
+      "appliesTo": null
+    },
+    "heavy_roof_or_tank": {
+      "points": 6,
+      "unknownPoints": 3,
+      "appliesTo": null
+    },
+    "adjacent_different_height": {
+      "points": 5,
+      "unknownPoints": 3,
+      "appliesTo": null
+    },
+    "deterioration": {
+      "points": 8,
+      "unknownPoints": 4,
+      "appliesTo": null
+    },
+    "previous_damage_unrepaired": {
+      "points": 10,
+      "unknownPoints": 5,
+      "appliesTo": null
+    },
+    "no_plans_or_permit": {
+      "points": 5,
+      "unknownPoints": 3,
+      "appliesTo": null
+    },
+    "hollow_poor_masonry": {
+      "points": 12,
+      "unknownPoints": 6,
+      "appliesTo": [
+        "adobe",
+        "unreinforced_masonry",
+        "unknown"
+      ]
+    },
+    "overhanging_upper_floors": {
+      "points": 10,
+      "unknownPoints": 5,
+      "appliesTo": null
+    },
+    "short_columns": {
+      "points": 12,
+      "unknownPoints": 6,
+      "appliesTo": [
+        "rc_frame_infill",
+        "confined_masonry",
+        "unknown"
+      ]
+    }
+  },
+  "combinationRedFlags": [
+    {
+      "code": "adobe_multistorey_high_hazard",
+      "minLevel": "red",
+      "when": {
+        "typology": "adobe",
+        "floorsMin": 2,
+        "hazardMin": 3
+      }
+    },
+    {
+      "code": "open_ground_plus_added_floors",
+      "minLevel": "red",
+      "when": {
+        "answersYes": [
+          "open_ground_floor",
+          "added_floors_no_engineer"
+        ]
+      }
+    },
+    {
+      "code": "urm_tall_high_hazard",
+      "minLevel": "yellow",
+      "when": {
+        "typology": "unreinforced_masonry",
+        "floorsMin": 3,
+        "hazardMin": 3
+      }
+    },
+    {
+      "code": "previous_damage_unrepaired",
+      "minLevel": "yellow",
+      "when": {
+        "answersYes": [
+          "previous_damage_unrepaired"
+        ]
+      }
+    },
+    {
+      "code": "growing_structural_crack",
+      "minLevel": "yellow",
+      "when": {
+        "growingStructuralCrack": true
+      }
+    },
+    {
+      "code": "diagonal_unknown_with_previous_damage",
+      "minLevel": "red",
+      "when": {
+        "answersYes": [
+          "previous_damage_unrepaired"
+        ],
+        "crackAny": {
+          "patterns": [
+            "diagonal",
+            "x_shape"
+          ],
+          "widths": [
+            "unknown"
+          ]
+        }
+      }
+    }
+  ]
+}

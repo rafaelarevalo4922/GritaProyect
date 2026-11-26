@@ -1,0 +1,8 @@
+# Minimal Supabase CLI config. Full local stack is optional for the hackathon;
+# production uses a hosted project. Enable Anonymous sign-in in the dashboard:
+# Authentication → Providers → Anonymous → Enable.
+
+project_id = "grieta"
+
+[auth]
+enable_anonymous_sign_ins = true

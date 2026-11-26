@@ -1,0 +1,12 @@
+{
+  "name": "messages-copy",
+  "description": "Keep locale parity and forbid overclaiming words in guarded namespaces.",
+  "when": {
+    "event": "fileSaved",
+    "pathGlob": "src/messages/**/*.json"
+  },
+  "then": {
+    "type": "shell",
+    "command": "npm run i18n:check && npm run copy:check"
+  }
+}

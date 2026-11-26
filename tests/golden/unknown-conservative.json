@@ -1,0 +1,26 @@
+{
+  "id": "unknown-conservative",
+  "minLevel": "yellow",
+  "reviewedBy": null,
+  "note": "All unknown answers must not produce an optimistic green",
+  "input": {
+    "hazardLevel": 4,
+    "hazardSource": "conservative_default",
+    "soil": "unknown",
+    "typology": "unknown",
+    "floors": 2,
+    "ageBand": "unknown",
+    "answers": {
+      "added_floors_no_engineer": "unknown",
+      "open_ground_floor": "unknown",
+      "thin_columns": "unknown",
+      "irregular_shape": "unknown",
+      "heavy_roof_or_tank": "unknown",
+      "adjacent_different_height": "unknown",
+      "deterioration": "unknown",
+      "previous_damage_unrepaired": "unknown",
+      "no_plans_or_permit": "unknown"
+    },
+    "cracks": []
+  }
+}

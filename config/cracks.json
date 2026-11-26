@@ -1,0 +1,237 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [],
+  "note": "Placeholder values pending review by a civil engineer",
+  "unknownMapping": {
+    "element": "load_bearing_wall",
+    "pattern": "diagonal",
+    "width": "fine"
+  },
+  "structuralElements": [
+    "load_bearing_wall",
+    "column",
+    "beam",
+    "slab_ceiling",
+    "foundation_base"
+  ],
+  "defaultRule": {
+    "damageLevel": 1,
+    "minLevel": null
+  },
+  "rules": [
+    {
+      "elements": [
+        "plaster_only",
+        "partition_wall"
+      ],
+      "patterns": [
+        "map_pattern"
+      ],
+      "widths": [
+        "hairline",
+        "fine"
+      ],
+      "damageLevel": 0,
+      "minLevel": null
+    },
+    {
+      "elements": [
+        "partition_wall"
+      ],
+      "patterns": [
+        "diagonal"
+      ],
+      "widths": [
+        "fine"
+      ],
+      "damageLevel": 1,
+      "minLevel": null
+    },
+    {
+      "elements": [
+        "partition_wall"
+      ],
+      "patterns": [
+        "diagonal"
+      ],
+      "widths": [
+        "wide",
+        "very_wide"
+      ],
+      "damageLevel": 2,
+      "minLevel": "yellow"
+    },
+    {
+      "elements": [
+        "load_bearing_wall"
+      ],
+      "patterns": [
+        "diagonal",
+        "x_shape",
+        "horizontal",
+        "vertical",
+        "stair_step",
+        "map_pattern",
+        "unknown"
+      ],
+      "widths": [
+        "hairline"
+      ],
+      "damageLevel": 1,
+      "minLevel": null
+    },
+    {
+      "elements": [
+        "load_bearing_wall"
+      ],
+      "patterns": [
+        "diagonal",
+        "x_shape",
+        "stair_step"
+      ],
+      "widths": [
+        "fine"
+      ],
+      "damageLevel": 2,
+      "minLevel": "yellow"
+    },
+    {
+      "elements": [
+        "load_bearing_wall"
+      ],
+      "patterns": [
+        "diagonal",
+        "x_shape",
+        "stair_step"
+      ],
+      "widths": [
+        "wide",
+        "very_wide"
+      ],
+      "damageLevel": 3,
+      "minLevel": "red"
+    },
+    {
+      "elements": [
+        "column"
+      ],
+      "patterns": [
+        "horizontal"
+      ],
+      "widths": [
+        "hairline"
+      ],
+      "damageLevel": 2,
+      "minLevel": "yellow"
+    },
+    {
+      "elements": [
+        "column"
+      ],
+      "patterns": [
+        "horizontal"
+      ],
+      "widths": [
+        "fine",
+        "wide",
+        "very_wide"
+      ],
+      "damageLevel": 3,
+      "minLevel": "red"
+    },
+    {
+      "elements": [
+        "column"
+      ],
+      "patterns": [
+        "diagonal"
+      ],
+      "widths": [
+        "fine",
+        "wide",
+        "very_wide"
+      ],
+      "damageLevel": 3,
+      "minLevel": "red"
+    },
+    {
+      "elements": [
+        "beam"
+      ],
+      "patterns": [
+        "diagonal"
+      ],
+      "widths": [
+        "fine",
+        "wide",
+        "very_wide"
+      ],
+      "damageLevel": 2,
+      "minLevel": "yellow"
+    },
+    {
+      "elements": [
+        "foundation_base"
+      ],
+      "patterns": [
+        "diagonal",
+        "x_shape",
+        "horizontal",
+        "vertical",
+        "stair_step",
+        "map_pattern",
+        "unknown"
+      ],
+      "widths": [
+        "fine"
+      ],
+      "damageLevel": 2,
+      "minLevel": "yellow"
+    },
+    {
+      "elements": [
+        "foundation_base"
+      ],
+      "patterns": [
+        "diagonal",
+        "x_shape",
+        "horizontal",
+        "vertical",
+        "stair_step",
+        "map_pattern",
+        "unknown"
+      ],
+      "widths": [
+        "wide",
+        "very_wide"
+      ],
+      "damageLevel": 3,
+      "minLevel": "red"
+    },
+    {
+      "elements": [
+        "load_bearing_wall",
+        "column",
+        "beam",
+        "slab_ceiling",
+        "foundation_base"
+      ],
+      "patterns": [
+        "diagonal",
+        "x_shape",
+        "horizontal",
+        "vertical",
+        "stair_step",
+        "map_pattern",
+        "unknown"
+      ],
+      "widths": [
+        "very_wide"
+      ],
+      "damageLevel": 3,
+      "minLevel": "red"
+    }
+  ]
+}

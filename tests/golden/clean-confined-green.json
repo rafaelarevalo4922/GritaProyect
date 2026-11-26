@@ -1,0 +1,26 @@
+{
+  "id": "clean-confined-green",
+  "expectedLevel": "green",
+  "reviewedBy": null,
+  "note": "Low-risk confined masonry, no cracks, firm soil, moderate hazard",
+  "input": {
+    "hazardLevel": 2,
+    "hazardSource": "city_table",
+    "soil": "firm_flat",
+    "typology": "confined_masonry",
+    "floors": 1,
+    "ageBand": "lt10",
+    "answers": {
+      "added_floors_no_engineer": "no",
+      "open_ground_floor": "no",
+      "thin_columns": "no",
+      "irregular_shape": "no",
+      "heavy_roof_or_tank": "no",
+      "adjacent_different_height": "no",
+      "deterioration": "no",
+      "previous_damage_unrepaired": "no",
+      "no_plans_or_permit": "no"
+    },
+    "cracks": []
+  }
+}

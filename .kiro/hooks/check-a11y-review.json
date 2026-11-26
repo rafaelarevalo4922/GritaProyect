@@ -1,0 +1,12 @@
+{
+  "name": "check-a11y-review",
+  "description": "Review check-flow components for accessible names and touch targets.",
+  "when": {
+    "event": "fileSaved",
+    "pathGlob": "src/components/check/**/*.{ts,tsx}"
+  },
+  "then": {
+    "type": "prompt",
+    "prompt": "Review the saved check component for: (1) accessible names on interactive controls, (2) min-height/touch ≥ 48px (var(--touch-min)), (3) no color-only level meaning. List concrete fixes."
+  }
+}

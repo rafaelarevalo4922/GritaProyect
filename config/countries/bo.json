@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [
+    "Bolivia seismic zoning (placeholder mapping — pending engineer review)"
+  ],
+  "note": "Placeholder values pending review by a civil engineer",
+  "countryCode": "BO",
+  "name": "Bolivia",
+  "civilDefenseUrl": "https://www.defensacivil.gob.bo/",
+  "currency": "BOB",
+  "localeDefault": "es",
+  "cities": {
+    "Cochabamba": {
+      "hazardLevel": 3,
+      "lat": -17.414,
+      "lng": -66.165
+    },
+    "La Paz": {
+      "hazardLevel": 3,
+      "lat": -16.5,
+      "lng": -68.15
+    },
+    "Santa Cruz": {
+      "hazardLevel": 2,
+      "lat": -17.783,
+      "lng": -63.182
+    },
+    "Sucre": {
+      "hazardLevel": 3,
+      "lat": -19.033,
+      "lng": -65.263
+    }
+  }
+}

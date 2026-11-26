@@ -1,0 +1,11 @@
+{
+  "name": "methodology-stale-check",
+  "description": "Fail if methodology.generated.md is stale relative to rule cards (run rules:check).",
+  "when": {
+    "type": "preCommit"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run rules:check"
+  }
+}

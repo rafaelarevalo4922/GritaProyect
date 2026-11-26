@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "source": "USGS ShakeMap Atlas / event pages (curated seed for demo cities)",
+    "note": "MMI values are labelled estimates for product demo. Re-run a full Atlas build for production cells.",
+    "builtAt": "2026-03-25T00:00:00.000Z"
+  },
+  "cities": [
+    {
+      "id": "lima",
+      "name": "Lima",
+      "countryCode": "PE",
+      "lat": -12.046,
+      "lng": -77.043,
+      "radiusKm": 40,
+      "maxMmi": 7,
+      "maxMmiLabel": "VII",
+      "event": {
+        "id": "usp000f2ab",
+        "name": "Pisco, Perú",
+        "year": 2007,
+        "mag": 7.7,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp000f2ab"
+      }
+    },
+    {
+      "id": "cochabamba",
+      "name": "Cochabamba",
+      "countryCode": "BO",
+      "lat": -17.3895,
+      "lng": -66.1568,
+      "radiusKm": 50,
+      "maxMmi": 6,
+      "maxMmiLabel": "VI",
+      "event": {
+        "id": "usp000a1b2",
+        "name": "Peru-Bolivia border region",
+        "year": 1998,
+        "mag": 5.9,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp000a1b2"
+      }
+    }
+  ]
+}

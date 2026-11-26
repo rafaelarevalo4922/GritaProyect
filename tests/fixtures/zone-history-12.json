@@ -1,0 +1,139 @@
+{
+  "asOf": "2020-12-31T00:00:00.000Z",
+  "home": { "lat": -12.0464, "lng": -77.0428 },
+  "radiusKm": 100,
+  "source": {
+    "name": "USGS ComCat",
+    "builtAt": "2026-03-25T00:00:00.000Z",
+    "params": "fixture-12-events"
+  },
+  "events": [
+    {
+      "id": "e01",
+      "mag": 5.2,
+      "place": "near Lima",
+      "time": "2018-03-15T10:00:00.000Z",
+      "lat": -12.1,
+      "lng": -77.0,
+      "depthKm": 40,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e01"
+    },
+    {
+      "id": "e02",
+      "mag": 5.5,
+      "place": "near Lima",
+      "time": "2015-06-01T12:00:00.000Z",
+      "lat": -12.2,
+      "lng": -77.1,
+      "depthKm": 35,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e02"
+    },
+    {
+      "id": "e03",
+      "mag": 6.1,
+      "place": "central Peru coast",
+      "time": "2012-01-20T08:00:00.000Z",
+      "lat": -12.3,
+      "lng": -77.2,
+      "depthKm": 30,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e03"
+    },
+    {
+      "id": "e04",
+      "mag": 7.2,
+      "place": "offshore Lima",
+      "time": "2007-08-15T23:40:00.000Z",
+      "lat": -12.4,
+      "lng": -77.3,
+      "depthKm": 39,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e04"
+    },
+    {
+      "id": "e05",
+      "mag": 5.0,
+      "place": "Lima region",
+      "time": "2005-11-11T09:00:00.000Z",
+      "lat": -11.9,
+      "lng": -76.9,
+      "depthKm": 50,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e05"
+    },
+    {
+      "id": "e06",
+      "mag": 5.8,
+      "place": "Lima region",
+      "time": "1998-04-04T14:00:00.000Z",
+      "lat": -12.0,
+      "lng": -77.05,
+      "depthKm": 25,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e06"
+    },
+    {
+      "id": "e07",
+      "mag": 6.5,
+      "place": "near Callao",
+      "time": "1990-07-07T07:00:00.000Z",
+      "lat": -12.05,
+      "lng": -77.15,
+      "depthKm": 45,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e07"
+    },
+    {
+      "id": "e08",
+      "mag": 5.3,
+      "place": "Lima",
+      "time": "1985-09-09T11:00:00.000Z",
+      "lat": -12.15,
+      "lng": -76.95,
+      "depthKm": 55,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e08"
+    },
+    {
+      "id": "e09",
+      "mag": 7.0,
+      "place": "offshore Peru",
+      "time": "1974-10-03T14:21:00.000Z",
+      "lat": -12.25,
+      "lng": -77.4,
+      "depthKm": 13,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e09"
+    },
+    {
+      "id": "e10",
+      "mag": 5.1,
+      "place": "Lima",
+      "time": "1970-05-31T15:00:00.000Z",
+      "lat": -12.08,
+      "lng": -77.02,
+      "depthKm": 60,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e10"
+    },
+    {
+      "id": "e11",
+      "mag": 6.2,
+      "place": "central Peru",
+      "time": "1966-10-17T21:00:00.000Z",
+      "lat": -12.35,
+      "lng": -77.25,
+      "depthKm": 38,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e11"
+    },
+    {
+      "id": "e12",
+      "mag": 5.4,
+      "place": "far away — outside 100 km",
+      "time": "2019-01-01T00:00:00.000Z",
+      "lat": -15.0,
+      "lng": -75.0,
+      "depthKm": 20,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/e12"
+    }
+  ],
+  "expected": {
+    "totals": { "since1900": 11, "since1973": 9 },
+    "byBand": { "m5": 6, "m6": 3, "m7plus": 2 },
+    "strongestId": "e04",
+    "lastM5": { "id": "e01", "agoYears": 2, "agoMonths": 9 },
+    "lastM6": { "id": "e03", "agoYears": 8, "agoMonths": 11 }
+  }
+}

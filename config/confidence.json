@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "version": "1",
+    "verified": false,
+    "reviewedBy": null,
+    "sources": [
+      "Epic 19.2 design: confidence is data-quality honesty, not seismic accuracy"
+    ],
+    "note": "Penalties stack. Score is capped below 1.0. Tips only when a matching penalty fired."
+  },
+  "baseByHazardSource": {
+    "grid": 0.82,
+    "city_table": 0.72,
+    "country_zone": 0.65,
+    "conservative_default": 0.55
+  },
+  "maxScore": 0.95,
+  "penalties": {
+    "unknownAnswersFraction": {
+      "weight": 0.45,
+      "tip": "answer_unknowns"
+    },
+    "unknownCrackWidth": {
+      "delta": 0.18,
+      "tip": "add_card_scale"
+    },
+    "unknownSoil": {
+      "delta": 0.08,
+      "tip": null
+    },
+    "hazardFromZoning": {
+      "sources": ["city_table", "country_zone"],
+      "delta": 0.04,
+      "tip": "hazard_from_zoning"
+    },
+    "hazardConservativeDefault": {
+      "sources": ["conservative_default"],
+      "delta": 0.12,
+      "tip": "move_pin_coverage"
+    },
+    "noCracksPhotographed": {
+      "delta": 0.05,
+      "tip": null
+    }
+  },
+  "bonuses": {
+    "classifiedCracks": {
+      "delta": 0.05
+    }
+  },
+  "bands": {
+    "lowBelow": 0.4,
+    "mediumBelow": 0.7
+  },
+  "borderlineMargin": 5
+}

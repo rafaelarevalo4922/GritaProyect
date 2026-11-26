@@ -1,0 +1,12 @@
+{
+  "name": "tasks-devlog",
+  "description": "When tasks.md changes, remind to append a DEVLOG entry.",
+  "when": {
+    "event": "fileSaved",
+    "pathGlob": ".kiro/specs/grieta/tasks.md"
+  },
+  "then": {
+    "type": "prompt",
+    "prompt": "A task checkbox changed. Append a DEVLOG.md entry using: YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Cursor | other> · summary · decisions · tests. Do not invent passing tests."
+  }
+}

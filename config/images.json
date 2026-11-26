@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [],
+  "note": "Placeholder values pending review by a civil engineer",
+  "maxEdgePx": 2000,
+  "jpegQuality": 0.85,
+  "blurMinVariance": 80,
+  "darkMaxLuminance": 40,
+  "brightMinLuminance": 15
+}

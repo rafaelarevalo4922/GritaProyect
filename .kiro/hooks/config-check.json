@@ -1,0 +1,12 @@
+{
+  "name": "config-check",
+  "description": "Validate engine config JSON when config files change.",
+  "when": {
+    "event": "fileSaved",
+    "pathGlob": "config/**/*.{json,ts}"
+  },
+  "then": {
+    "type": "shell",
+    "command": "npm run config:check"
+  }
+}

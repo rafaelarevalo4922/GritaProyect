@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [],
+  "note": "Placeholder values pending review by a civil engineer",
+  "base": {
+    "adobe": 70,
+    "unreinforced_masonry": 60,
+    "unknown": 60,
+    "rc_frame_infill": 40,
+    "confined_masonry": 30,
+    "light_frame": 25
+  },
+  "floorsPoints": {
+    "default": { "1": 0, "2": 5, "3": 10, "4": 15, "5": 20 },
+    "adobe": { "1": 0, "2": 15, "3": 30, "4": 30, "5": 30 }
+  }
+}

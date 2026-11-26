@@ -1,0 +1,12 @@
+{
+  "name": "country-on-save",
+  "description": "Scaffold reminder: when a country card is saved, regenerate config/countries via rules:build (country cards land in Epic 13.5).",
+  "when": {
+    "type": "fileSaved",
+    "glob": ".kiro/specs/countries/**/*.md"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run rules:build"
+  }
+}

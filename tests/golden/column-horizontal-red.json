@@ -1,0 +1,34 @@
+{
+  "id": "column-horizontal-red",
+  "expectedLevel": "red",
+  "reviewedBy": null,
+  "note": "Wide horizontal crack on column forces red via crack minLevel",
+  "input": {
+    "hazardLevel": 2,
+    "hazardSource": "city_table",
+    "soil": "firm_flat",
+    "typology": "rc_frame_infill",
+    "floors": 2,
+    "ageBand": "10to25",
+    "answers": {
+      "added_floors_no_engineer": "no",
+      "open_ground_floor": "no",
+      "thin_columns": "no",
+      "irregular_shape": "no",
+      "heavy_roof_or_tank": "no",
+      "adjacent_different_height": "no",
+      "deterioration": "no",
+      "previous_damage_unrepaired": "no",
+      "no_plans_or_permit": "no"
+    },
+    "cracks": [
+      {
+        "id": "c1",
+        "element": "column",
+        "pattern": "horizontal",
+        "width": "wide",
+        "growing": false
+      }
+    ]
+  }
+}
