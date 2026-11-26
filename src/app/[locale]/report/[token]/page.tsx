@@ -90,7 +90,7 @@ export default function SharedReportPage() {
         </a>
       </header>
 
-      <section className="mb-6 space-y-2">
+      <section className="mb-6 space-y-2" data-testid="report-summary">
         <LevelBadge
           level={report.level}
           label={tResult(`level.${report.level}.word`)}
@@ -98,10 +98,20 @@ export default function SharedReportPage() {
         <p className="text-lg">{tResult(`level.${report.level}.summary`)}</p>
         <p className="text-sm text-[var(--color-ink-muted)]">
           {tResult("riskIndex")}: {report.riskIndex}
+          <sup className="ml-0.5" title={tResult("riskIndexFootnote")}>
+            *
+          </sup>
         </p>
+        {report.confidence ? (
+          <p className="text-sm">
+            {tResult("confidence.title")}:{" "}
+            {tResult(`confidence.band.${report.confidence.band}`)} (
+            {Math.round(report.confidence.score * 100)}%)
+          </p>
+        ) : null}
       </section>
 
-      <section className="mb-6 space-y-2">
+      <section className="mb-6 space-y-2" data-testid="report-why">
         <h2 className="font-semibold">{tResult("why")}</h2>
         {report.reasons.slice(0, 6).map((r) => (
           <ReasonRow
@@ -119,7 +129,7 @@ export default function SharedReportPage() {
         ))}
       </section>
 
-      <section className="mb-6 space-y-2">
+      <section className="mb-6 space-y-2" data-testid="report-actions">
         <h2 className="font-semibold">{tResult("whatToDo")}</h2>
         {report.recommendations.map((a) => (
           <ActionItem
@@ -142,7 +152,23 @@ export default function SharedReportPage() {
         ))}
       </section>
 
-      <section className="mb-6 space-y-1 text-sm">
+      <section className="mb-6 space-y-1 text-sm" data-testid="report-context">
+        <h2 className="font-semibold">{tResult("context")}</h2>
+        <p>
+          Hazard {report.hazardLevel ?? "—"} · {tResult("soil")}{" "}
+          {report.soil ?? "—"} · {tResult("typology")} {report.typology ?? "—"} ·{" "}
+          {tResult("floors")} {report.floors ?? "—"}
+          {report.city ? ` · ${report.city}` : ""}
+        </p>
+        <p className="text-xs text-[var(--color-ink-muted)]">
+          {t("provenance.hazard", {
+            source: report.provenance?.hazardSource ?? "—",
+          })}
+        </p>
+      </section>
+
+
+      <section className="mb-6 space-y-1 text-sm" data-testid="report-methods">
         <h2 className="font-semibold">{t("dataMethods")}</h2>
         {report.provenance ? (
           <ul className="space-y-1 text-[var(--color-ink-muted)]">

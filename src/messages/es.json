@@ -621,10 +621,19 @@
     "showAll": "Ver todos los factores",
     "showLess": "Ver menos",
     "context": "Contexto sísmico",
+    "dataMethods": "Datos y métodos",
+    "footnotes": {
+      "soil": "Clase de suelo según las respuestas del usuario en la revisión.",
+      "typology": "Tipo de construcción según las respuestas del usuario (tipología de cribado).",
+      "hazard": "Fuente del nivel de amenaza: {source}",
+      "catalog": "Conteos y recurrencia: catálogo local USGS ComCat (ver línea de fuente de historia de zona).",
+      "config": "Versión de reglas/config de cribado: {version}"
+    },
     "soil": "Suelo",
     "typology": "Tipo de construcción",
     "floors": "Pisos",
     "area": "Zona",
+
     "shareReport": "Compartir informe",
     "findPro": "Buscar un profesional",
     "monitor": "Monitorear una grieta",

@@ -4,6 +4,11 @@ Format per entry: `YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI | othe
 
 ## Entries
 
+### 2026-11-26 · 22.6 · Tool: Cursor · Report order and footnotes
+Reordered result / shared report / PDF per R53.1; SourceFootnote tooltips; data-and-methods block; PDF numbered footnotes; `docs/media/epic-22-report-order.md` snapshot.
+
+**Tests:** lint/typecheck/FC_NUM_RUNS=1000/copy/i18n green.
+
 ### 2026-11-26 · 22.3 · Tool: Cursor · Tsunami section (coastal)
 NOAA NCEI curated seed + doi, PE coastline distance check, country `coastalKm`/`tsunamiInfoUrl`, result section only when coastal. Lima shows; Cochabamba does not. Never uses USGS tsunami flag.
 

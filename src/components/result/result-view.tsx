@@ -18,7 +18,9 @@ import { ZoneHistorySection } from "@/components/result/zone-history-section";
 import { RecurrenceSection } from "@/components/result/recurrence-section";
 import { ScenarioImpactSection } from "@/components/result/scenario-impact-section";
 import { TsunamiSectionView } from "@/components/result/tsunami-section";
+import { SourceFootnote } from "@/components/result/source-footnote";
 import { HazardBadge } from "@/components/check/hazard-badge";
+
 
 
 
@@ -205,21 +207,11 @@ export function ResultView({ data }: ResultViewProps) {
           noPrediction={t("noPrediction")}
         />
 
-        {diagnosis.confidence && diagnosis.confidence.tips.length > 0 ? (
+        {diagnosis.confidence ? (
           <ConfidenceChip confidence={diagnosis.confidence} />
         ) : null}
 
-        <HistoricalShakingCard
-          city={data.city}
-          lat={data.lat}
-          lng={data.lng}
-          countryCode={data.countryCode}
-        />
-
-        {getClientFeatures().xrayView ? (
-          <XRayHouse input={input} diagnosis={diagnosis} />
-        ) : null}
-
+        {/* R53.1: why → what to do → your home → seismic context → scenario → methods → disclaimer */}
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="space-y-6">
             {redReasons.length > 0 ? (
@@ -298,7 +290,11 @@ export function ResultView({ data }: ResultViewProps) {
           </section>
         </div>
 
-        <section className="space-y-3">
+        {getClientFeatures().xrayView ? (
+          <XRayHouse input={input} diagnosis={diagnosis} />
+        ) : null}
+
+        <section className="space-y-3" data-testid="seismic-context">
           <h2 className="font-[family-name:var(--font-heading)] text-lg font-semibold">
             {t("context")}
           </h2>
@@ -315,9 +311,11 @@ export function ResultView({ data }: ResultViewProps) {
             <div className="surface-raised p-3 text-sm">
               <p>
                 {t("soil")}: {tLoc(`soil.${input.soil}.title`)}
+                <SourceFootnote mark="[1]" source={t("footnotes.soil")} />
               </p>
               <p className="mt-1">
                 {t("typology")}: {typologyLabel}
+                <SourceFootnote mark="[2]" source={t("footnotes.typology")} />
               </p>
               <p className="mt-1 tabular-nums">
                 {t("floors")}: {input.floors}
@@ -329,6 +327,12 @@ export function ResultView({ data }: ResultViewProps) {
               ) : null}
             </div>
           </div>
+          <HistoricalShakingCard
+            city={data.city}
+            lat={data.lat}
+            lng={data.lng}
+            countryCode={data.countryCode}
+          />
           <ZoneHistorySection lat={data.lat} lng={data.lng} />
           <RecurrenceSection
             lat={data.lat}
@@ -340,14 +344,31 @@ export function ResultView({ data }: ResultViewProps) {
             lng={data.lng}
             countryCode={data.countryCode}
           />
-          <ScenarioImpactSection
-            lat={data.lat}
-            lng={data.lng}
-            level={diagnosis.level}
-            reasonCodes={diagnosis.reasons.map((r) => r.code)}
-            city={data.city}
-            countryCode={data.countryCode}
-          />
+        </section>
+
+        <ScenarioImpactSection
+          lat={data.lat}
+          lng={data.lng}
+          level={diagnosis.level}
+          reasonCodes={diagnosis.reasons.map((r) => r.code)}
+          city={data.city}
+          countryCode={data.countryCode}
+        />
+
+        <section className="space-y-2" data-testid="data-methods">
+          <h2 className="font-[family-name:var(--font-heading)] text-lg font-semibold">
+            {t("dataMethods")}
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--color-ink-muted)]">
+            <li>
+              {t("footnotes.hazard", {
+                source: data.hazardAttribution ?? input.hazardSource,
+              })}
+            </li>
+            <li>{t("footnotes.catalog")}</li>
+            <li>{t("footnotes.config", { version: diagnosis.configVersion })}</li>
+          </ul>
+          <SafetyGuarantees />
         </section>
 
         <div className="hidden flex-wrap gap-3 md:flex">
@@ -370,7 +391,6 @@ export function ResultView({ data }: ResultViewProps) {
           </Link>
         </div>
 
-        <SafetyGuarantees />
         <Disclaimer>{t("disclaimer")}</Disclaimer>
       </PageTransition>
 

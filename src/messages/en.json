@@ -622,10 +622,19 @@
     "showAll": "See all factors",
     "showLess": "Show less",
     "context": "Seismic context",
+    "dataMethods": "Data and methods",
+    "footnotes": {
+      "soil": "Soil class as answered by the user in the check.",
+      "typology": "Building type as answered by the user (screening typology).",
+      "hazard": "Hazard level source: {source}",
+      "catalog": "Earthquake counts and recurrence: USGS ComCat local catalog (see zone history source line).",
+      "config": "Screening rules/config version: {version}"
+    },
     "soil": "Soil",
     "typology": "Building type",
     "floors": "Floors",
     "area": "Area",
+
     "shareReport": "Share report",
     "findPro": "Find a professional",
     "monitor": "Monitor a crack",
