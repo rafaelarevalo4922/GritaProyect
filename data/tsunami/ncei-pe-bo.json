@@ -1,0 +1,48 @@
+{
+  "provenance": {
+    "source": "NOAA NCEI Global Historical Tsunami Database / Significant Earthquake Database",
+    "doi": "https://doi.org/10.7289/V5PN93H7",
+    "url": "https://www.ngdc.noaa.gov/hazard/tsu_db.shtml",
+    "note": "Curated subset of events that affected the Peru coast (and BO completeness — typically empty for inland). Effects are copied as reported by NCEI; USGS ComCat tsunami flags are never used as occurrence proof.",
+    "builtAt": "2026-11-26T00:00:00.000Z",
+    "verified": false
+  },
+  "events": [
+    {
+      "id": "ncei-2001-0623-peru",
+      "date": "2001-06-23",
+      "year": 2001,
+      "sourceEarthquake": "Southern Peru M 8.4 (2001)",
+      "countryCodes": ["PE"],
+      "effectsReported": "Tsunami generated; coastal damage and fatalities reported along the southern Peru coast (NCEI).",
+      "runupLocations": [
+        { "name": "Camaná area", "lat": -16.62, "lng": -72.71 }
+      ],
+      "sourceUrl": "https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-more-info/2439"
+    },
+    {
+      "id": "ncei-1974-1003-peru",
+      "date": "1974-10-03",
+      "year": 1974,
+      "sourceEarthquake": "Near coast of central Peru M ~7.6 (1974)",
+      "countryCodes": ["PE"],
+      "effectsReported": "Tsunami reported on the central Peru coast (NCEI).",
+      "runupLocations": [
+        { "name": "Callao / Lima coast", "lat": -12.05, "lng": -77.15 }
+      ],
+      "sourceUrl": "https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-more-info/1974"
+    },
+    {
+      "id": "ncei-1868-0813-arica",
+      "date": "1868-08-13",
+      "year": 1868,
+      "sourceEarthquake": "Arica earthquake (1868)",
+      "countryCodes": ["PE"],
+      "effectsReported": "Major Pacific tsunami with widespread reported coastal destruction in southern Peru / northern Chile (NCEI).",
+      "runupLocations": [
+        { "name": "Arica–southern Peru coast", "lat": -18.48, "lng": -70.33 }
+      ],
+      "sourceUrl": "https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-more-info/1868"
+    }
+  ]
+}

@@ -16,6 +16,12 @@
 - Fewer than 3 qualifying events → no probability shown.
 - These statistics **do not** change the home vulnerability / risk index. They may surface a confidence cross-check when frequent strong earthquakes coexist with a coarse hazard source (zoning / default).
 
+### Tsunami (coastal only)
+- Source: NOAA NCEI Global Historical Tsunami Database (doi: https://doi.org/10.7289/V5PN93H7).
+- The USGS ComCat `tsunami` flag is **not** used as proof a tsunami occurred.
+- Section shown only when distance to the configured coastline ≤ `coastalKm` in country config.
+- Coastline geometry in `public/geo/coastline-pe-demo.geojson` is a demo polyline (**UNVERIFIED** for production hydrography).
+
 ### Scenario impact (MMI)
 - Descriptions adapted from the USGS Modified Mercalli Intensity scale:
   https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale

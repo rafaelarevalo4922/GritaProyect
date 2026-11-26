@@ -578,8 +578,19 @@
       "estimate": "Estimación a partir de ShakeMap / catálogo USGS",
       "usgsLink": "Ver evento USGS"
     },
+    "tsunami": {
+      "title": "Tsunamis pasados en esta costa",
+      "coastalNote": "Tu pin está a unos {km} km de la costa (dentro de la franja costera de {limit} km).",
+      "reported": "Efectos reportados: {text}",
+      "nceiLink": "Registro NOAA NCEI",
+      "prep": "Si sientes un sismo fuerte cerca de la costa, sube a terreno más alto y sigue la guía oficial.",
+      "evacLink": "Información oficial de tsunami / defensa civil",
+      "source": "Fuente: {name} (doi: {doi}), catálogo construido el {builtAt}.",
+      "notUsgsFlag": "La bandera “tsunami” de USGS ComCat no se usa como prueba de que ocurrió un tsunami."
+    },
     "scenarioImpact": {
       "title": "Si ocurriera un sismo similar",
+
       "label": "Escenario, no un pronóstico",
       "intensityRange": "Intensidad estimada en tu ubicación: Mercalli modificada {low}–{high}.",
       "homeLink": {

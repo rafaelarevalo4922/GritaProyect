@@ -23,7 +23,8 @@
     "countries:check": "tsx scripts/countries-build.ts --check",
     "mcp:seismic": "tsx packages/seismic-mcp/src/index.ts",
     "ai:eval": "tsx scripts/ai-eval.ts",
-    "data:quake-history": "tsx scripts/data/build-quake-history.ts"
+    "data:quake-history": "tsx scripts/data/build-quake-history.ts",
+    "data:tsunami": "tsx scripts/data/build-tsunami.ts"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.1",

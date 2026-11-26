@@ -4,6 +4,11 @@ Format per entry: `YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI | othe
 
 ## Entries
 
+### 2026-11-26 · 22.3 · Tool: Cursor · Tsunami section (coastal)
+NOAA NCEI curated seed + doi, PE coastline distance check, country `coastalKm`/`tsunamiInfoUrl`, result section only when coastal. Lima shows; Cochabamba does not. Never uses USGS tsunami flag.
+
+**Tests:** tsunami unit; lint/typecheck/copy/i18n/config green.
+
 ### 2026-11-26 · 22.4 · Tool: Cursor · Scenario impact section
 `config/mmi-descriptions.json` (USGS MMI IV–X cited), pure `composeScenarioImpact`, API/UI with MMI range + home-level message and “Scenario, not a forecast”. Lima demo returns VI–VIII around VII. No collapse probability.
 

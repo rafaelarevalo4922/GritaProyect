@@ -9,8 +9,11 @@
   "countryCode": "BO",
   "name": "Bolivia",
   "civilDefenseUrl": "https://www.defensacivil.gob.bo/",
+  "coastalKm": 5,
+  "tsunamiInfoUrl": "https://www.defensacivil.gob.bo/",
   "currency": "BOB",
   "localeDefault": "es",
+
   "cities": {
     "Cochabamba": {
       "hazardLevel": 3,

@@ -9,8 +9,12 @@
   "countryCode": "PE",
   "name": "Peru",
   "civilDefenseUrl": "https://www.gob.pe/indeci",
+  "coastalKm": 15,
+
+  "tsunamiInfoUrl": "https://www.gob.pe/indeci",
   "currency": "PEN",
   "localeDefault": "es",
+
   "cities": {
     "Lima": {
       "hazardLevel": 4,

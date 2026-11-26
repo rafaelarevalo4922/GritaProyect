@@ -212,6 +212,10 @@ export const countryConfigSchema = metaSchema.extend({
   civilDefenseUrl: z.string().url(),
   currency: z.string().min(1).optional(),
   localeDefault: z.string().min(2).optional(),
+  /** Distance to coast (km) within which tsunami section may show. */
+  coastalKm: z.number().positive().optional(),
+  /** Official tsunami evacuation / preparedness information URL. */
+  tsunamiInfoUrl: z.string().url().optional(),
   cities: z.record(
     z.string(),
     z.object({
@@ -226,6 +230,7 @@ export const countryConfigSchema = metaSchema.extend({
     }),
   ),
 });
+
 
 export const ELEMENTS = elementSchema.options;
 export const PATTERNS = patternSchema.options;
