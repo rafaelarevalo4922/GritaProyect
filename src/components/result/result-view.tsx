@@ -16,7 +16,9 @@ import { ConfidenceChip } from "@/components/result/confidence-chip";
 import { HistoricalShakingCard } from "@/components/result/historical-shaking-card";
 import { ZoneHistorySection } from "@/components/result/zone-history-section";
 import { RecurrenceSection } from "@/components/result/recurrence-section";
+import { ScenarioImpactSection } from "@/components/result/scenario-impact-section";
 import { HazardBadge } from "@/components/check/hazard-badge";
+
 
 
 import { Toast } from "@/components/ui/toast";
@@ -330,6 +332,14 @@ export function ResultView({ data }: ResultViewProps) {
             lat={data.lat}
             lng={data.lng}
             hazardSource={input.hazardSource}
+          />
+          <ScenarioImpactSection
+            lat={data.lat}
+            lng={data.lng}
+            level={diagnosis.level}
+            reasonCodes={diagnosis.reasons.map((r) => r.code)}
+            city={data.city}
+            countryCode={data.countryCode}
           />
         </section>
 

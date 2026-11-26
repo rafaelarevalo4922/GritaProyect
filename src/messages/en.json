@@ -579,8 +579,21 @@
       "estimate": "Estimate from USGS ShakeMap / catalog",
       "usgsLink": "View USGS event"
     },
+    "scenarioImpact": {
+      "title": "If a similar earthquake happened",
+      "label": "Scenario, not a forecast",
+      "intensityRange": "Estimated intensity at your location: Modified Mercalli {low}–{high}.",
+      "homeLink": {
+        "green": "At this intensity, well-built structures typically show little damage. Your screening did not find priority warning signs — keep monitoring and maintain the home.",
+        "yellow": "At this intensity, poorly built structures typically suffer more damage. Your home shows several of these vulnerability signs — a structural engineer review is recommended.",
+        "red": "At this intensity, poorly built structures typically suffer great damage. Your home shows several of these vulnerability signs — get a professional assessment as soon as possible."
+      },
+      "source": "Intensity descriptions adapted from the USGS Modified Mercalli Intensity scale.",
+      "usgsMmi": "USGS MMI scale"
+    },
     "zoneHistory": {
       "title": "Seismic history of your area",
+
       "radiusTitle": "Within {km} km",
       "totals": "{since1900} earthquakes M ≥ 5.0 since 1900 ({since1973} since 1973, when global records are more complete).",
       "bands": "By magnitude: {m5} of M 5.0–5.9, {m6} of M 6.0–6.9, {m7plus} of M ≥ 7.0.",

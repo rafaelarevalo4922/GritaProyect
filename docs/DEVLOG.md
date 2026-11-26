@@ -4,6 +4,11 @@ Format per entry: `YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI | othe
 
 ## Entries
 
+### 2026-11-26 · 22.4 · Tool: Cursor · Scenario impact section
+`config/mmi-descriptions.json` (USGS MMI IV–X cited), pure `composeScenarioImpact`, API/UI with MMI range + home-level message and “Scenario, not a forecast”. Lima demo returns VI–VIII around VII. No collapse probability.
+
+**Tests:** scenario-impact unit; lint/typecheck/copy/i18n green.
+
 ### 2026-11-26 · 22.5 · Tool: Cursor · Risk heat map layers
 Colorblind 5-step green→red palette; hazard GeoJSON (PE/BO) + vulnerability toggles; fitBounds to city cells; Sample data badge; demo-cell API fallback so landing Lima shows colored cells; smooth circle view; cell panel hazard + zone-history link. No individual homes in payloads.
 

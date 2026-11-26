@@ -16,5 +16,10 @@
 - Fewer than 3 qualifying events → no probability shown.
 - These statistics **do not** change the home vulnerability / risk index. They may surface a confidence cross-check when frequent strong earthquakes coexist with a coarse hazard source (zoning / default).
 
+### Scenario impact (MMI)
+- Descriptions adapted from the USGS Modified Mercalli Intensity scale:
+  https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale
+- Combined with the home screening level into a plain message. Labelled “Scenario, not a forecast”. No collapse probability for the specific home.
+
 ### Honesty
 - Probabilities are long-term statistics, not forecasts. Nobody can predict when an earthquake will occur.

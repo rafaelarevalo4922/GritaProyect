@@ -578,8 +578,21 @@
       "estimate": "Estimación a partir de ShakeMap / catálogo USGS",
       "usgsLink": "Ver evento USGS"
     },
+    "scenarioImpact": {
+      "title": "Si ocurriera un sismo similar",
+      "label": "Escenario, no un pronóstico",
+      "intensityRange": "Intensidad estimada en tu ubicación: Mercalli modificada {low}–{high}.",
+      "homeLink": {
+        "green": "A esta intensidad, las construcciones bien hechas suelen tener poco daño. Tu revisión no encontró señales prioritarias — sigue monitoreando y mantén la casa.",
+        "yellow": "A esta intensidad, las construcciones mal hechas suelen sufrir más daño. Tu casa muestra varias de estas señales de vulnerabilidad — se recomienda revisión de un ingeniero estructural.",
+        "red": "A esta intensidad, las construcciones mal hechas suelen sufrir gran daño. Tu casa muestra varias de estas señales de vulnerabilidad — busca una evaluación profesional lo antes posible."
+      },
+      "source": "Descripciones de intensidad adaptadas de la escala de Mercalli modificada del USGS.",
+      "usgsMmi": "Escala MMI USGS"
+    },
     "zoneHistory": {
       "title": "Historia sísmica de tu zona",
+
       "radiusTitle": "Dentro de {km} km",
       "totals": "{since1900} sismos M ≥ 5.0 desde 1900 ({since1973} desde 1973, cuando el registro global es más completo).",
       "bands": "Por magnitud: {m5} de M 5.0–5.9, {m6} de M 6.0–6.9, {m7plus} de M ≥ 7.0.",

@@ -1,0 +1,47 @@
+{
+  "version": "1",
+  "verified": true,
+  "reviewedBy": "Adapted from USGS Modified Mercalli Intensity descriptions",
+  "sources": [
+    "https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale",
+    "USGS Earthquake Hazards Program — Modified Mercalli Intensity Scale"
+  ],
+  "note": "Wording adapted for plain-language home screening. Not a damage prediction for a specific building.",
+  "levels": {
+    "IV": {
+      "roman": "IV",
+      "es": "Se siente por muchas personas en interiores; vajilla y ventanas pueden vibrar. Daño leve o nulo en construcciones sólidas.",
+      "en": "Felt indoors by many people; dishes and windows may rattle. Little or no damage to well-built structures."
+    },
+    "V": {
+      "roman": "V",
+      "es": "Se siente por casi todos; algunos se asustan. Objetos inestables pueden caer. Daño leve posible en construcciones pobres.",
+      "en": "Felt by nearly everyone; some people are frightened. Unstable objects may tip. Slight damage possible in poorly built structures."
+    },
+    "VI": {
+      "roman": "VI",
+      "es": "Lo sienten todos; muchos salen al exterior. Daño leve en construcciones ordinarias; mayor en las mal construidas.",
+      "en": "Felt by all; many go outdoors. Slight damage in ordinary buildings; more damage in poorly built ones."
+    },
+    "VII": {
+      "roman": "VII",
+      "es": "Daño despreciable en edificios bien diseñados; leve a moderado en ordinarios; considerable en mal construidos. Algunos muros de mampostería fallan.",
+      "en": "Negligible damage in well-designed buildings; slight to moderate in ordinary ones; considerable in poorly built structures. Some masonry walls fail."
+    },
+    "VIII": {
+      "roman": "VIII",
+      "es": "Daño leve en estructuras especiales bien diseñadas; considerable en edificios ordinarios con colapso parcial; grande en mal construidos.",
+      "en": "Slight damage in specially designed structures; considerable damage in ordinary buildings with partial collapse; great damage in poorly built structures."
+    },
+    "IX": {
+      "roman": "IX",
+      "es": "Daño considerable en estructuras bien diseñadas; grandes daños y colapso parcial en edificios sustanciales; edificios desplazados de cimientos.",
+      "en": "Considerable damage in well-designed structures; great damage and partial collapse in substantial buildings; buildings shifted off foundations."
+    },
+    "X": {
+      "roman": "X",
+      "es": "Algunas estructuras de madera bien construidas destruidas; la mayoría de las de mampostería y marco destruidas con cimientos. Rieles doblados.",
+      "en": "Some well-built wooden structures destroyed; most masonry and frame structures destroyed with foundations. Rails bent."
+    }
+  }
+}
