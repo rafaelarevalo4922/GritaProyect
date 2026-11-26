@@ -15,7 +15,9 @@ import { PendingReviewBanner } from "@/components/result/pending-review-banner";
 import { ConfidenceChip } from "@/components/result/confidence-chip";
 import { HistoricalShakingCard } from "@/components/result/historical-shaking-card";
 import { ZoneHistorySection } from "@/components/result/zone-history-section";
+import { RecurrenceSection } from "@/components/result/recurrence-section";
 import { HazardBadge } from "@/components/check/hazard-badge";
+
 
 import { Toast } from "@/components/ui/toast";
 import { PageTransition } from "@/components/motion/page-transition";
@@ -324,6 +326,11 @@ export function ResultView({ data }: ResultViewProps) {
             </div>
           </div>
           <ZoneHistorySection lat={data.lat} lng={data.lng} />
+          <RecurrenceSection
+            lat={data.lat}
+            lng={data.lng}
+            hazardSource={input.hazardSource}
+          />
         </section>
 
         <div className="hidden flex-wrap gap-3 md:flex">

@@ -543,9 +543,22 @@
         "answer_unknowns": "Answer questions marked “I don’t know” when you can.",
         "add_card_scale": "Re-photograph the crack with a card in view.",
         "move_pin_coverage": "Move the pin into an area with mapped hazard data.",
-        "hazard_from_zoning": "Area hazard comes from the zoning table (not a PGA grid)."
+        "hazard_from_zoning": "Area hazard comes from the zoning table (not a PGA grid).",
+        "verify_hazard_vs_recurrence": "Catalog recurrence suggests frequent strong earthquakes, but area hazard is from a coarse zoning or default source. Verify the hazard level with a professional."
       }
     },
+    "recurrence": {
+      "title": "Long-term earthquake statistics",
+      "radius": "Within {km} km (complete catalog period).",
+      "sentence": "Based on the historical record, earthquakes of magnitude {mag} or more occur in this area on average about once every {years} years. Statistically, the chance of at least one in the next 10 years is about {p10}.",
+      "p50": "For the next 50 years, that chance is about {p50}.",
+      "disclaimer": "This is a long-term statistic, not a forecast. Nobody can predict when an earthquake will occur.",
+      "tooShort": "The historical record for magnitude {mag}+ in this area is too short to estimate a reliable rate (fewer than 3 qualifying events in the complete period).",
+      "lessThan": "less than {n}%",
+      "percent": "{n}%",
+      "source": "Source: USGS ComCat local catalog · Poisson model · completeness years in config/seismic.json (unverified placeholders — see /methodology)."
+    },
+
     "why": "Why",
     "whyRed": "Why it came out red",
     "whatToDo": "What to do",

@@ -543,8 +543,20 @@
         "answer_unknowns": "Responde las preguntas marcadas como «No sé» cuando puedas.",
         "add_card_scale": "Vuelve a fotografiar la grieta con una tarjeta a la vista.",
         "move_pin_coverage": "Mueve el pin a una zona con datos de peligro mapeados.",
-        "hazard_from_zoning": "El peligro de zona viene de la tabla de zonificación (no de una grilla PGA)."
+        "hazard_from_zoning": "El peligro de zona viene de la tabla de zonificación (no de una grilla PGA).",
+        "verify_hazard_vs_recurrence": "La recurrencia del catálogo sugiere sismos fuertes frecuentes, pero la amenaza del área viene de zonificación o un valor por defecto. Verifica el nivel de amenaza con un profesional."
       }
+    },
+    "recurrence": {
+      "title": "Estadísticas sísmicas de largo plazo",
+      "radius": "Dentro de {km} km (periodo completo del catálogo).",
+      "sentence": "Según el registro histórico, los sismos de magnitud {mag} o más ocurren en esta zona en promedio aproximadamente una vez cada {years} años. Estadísticamente, la probabilidad de al menos uno en los próximos 10 años es de aproximadamente {p10}.",
+      "p50": "Para los próximos 50 años, esa probabilidad es de aproximadamente {p50}.",
+      "disclaimer": "Esto es una estadística de largo plazo, no un pronóstico. Nadie puede predecir cuándo ocurrirá un terremoto.",
+      "tooShort": "El registro histórico de magnitud {mag}+ en esta zona es demasiado corto para estimar una tasa confiable (menos de 3 eventos calificados en el periodo completo).",
+      "lessThan": "menos del {n}%",
+      "percent": "{n}%",
+      "source": "Fuente: catálogo local USGS ComCat · modelo de Poisson · años de completitud en config/seismic.json (marcadores no verificados — ver /methodology)."
     },
     "why": "Por qué",
     "whyRed": "Por qué salió rojo",

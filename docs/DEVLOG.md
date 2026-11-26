@@ -4,6 +4,11 @@ Format per entry: `YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI | othe
 
 ## Entries
 
+### 2026-11-26 · 22.2 · Tool: Cursor · Recurrence statistics
+Pure Poisson `recurrence.ts` (rate, P=1−e^(−λt), rounding, &lt;3 guard). `config/seismic.json` completeness years verified:false. Result section with required long-term-statistic wording; cross-check tip when frequent M≥6 vs coarse hazard — does not change risk index. Methodology + AUDIT UNVERIFIED for completeness years.
+
+**Tests:** unit + FC_NUM_RUNS=1000 properties (monotonic P/λ; more events never lower λ); lint/typecheck/copy/i18n green.
+
 ### 2026-11-26 · 22.1 · Tool: Cursor · Zone history section
 Pure `computeZoneHistory` / `agoYearsMonths` with civil dates (no `Date` in domain). API `/api/zone/history`, result `ZoneHistorySection` (100/300 km, bands, strongest, last M5/M6 ago, decade bars, USGS links, source+build date). Rebuilt local USGS catalog (3179 events). Fixture of 12 events + Lima/Cochabamba catalog tests; properties: byBand sums, larger radius never lowers counts.
 

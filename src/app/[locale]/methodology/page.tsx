@@ -9,13 +9,23 @@ import { PendingReviewBanner } from "@/components/result/pending-review-banner";
 type PageProps = { params: Promise<{ locale: string }> };
 
 function loadMethodologyMarkdown(): string {
+  let base: string;
   try {
-    return readFileSync(
+    base = readFileSync(
       path.join(process.cwd(), "src/content/methodology.generated.md"),
       "utf8",
     );
   } catch {
-    return "# Methodology\n\nRun `npm run rules:build` to generate this page.\n";
+    base = "# Methodology\n\nRun `npm run rules:build` to generate this page.\n";
+  }
+  try {
+    const seismic = readFileSync(
+      path.join(process.cwd(), "src/content/methodology-seismic.md"),
+      "utf8",
+    );
+    return `${base}\n\n${seismic}`;
+  } catch {
+    return base;
   }
 }
 

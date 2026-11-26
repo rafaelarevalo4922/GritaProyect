@@ -128,7 +128,8 @@ export type ConfidenceTip =
   | "answer_unknowns"
   | "add_card_scale"
   | "move_pin_coverage"
-  | "hazard_from_zoning";
+  | "hazard_from_zoning"
+  | "verify_hazard_vs_recurrence";
 
 export type DiagnosisConfidence = {
   score: number;

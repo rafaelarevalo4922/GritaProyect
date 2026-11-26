@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [
+    "USGS ComCat / FDSN Event — https://earthquake.usgs.gov/fdsnws/event/1/",
+    "Design placeholder completeness years (Epic 22.2): M≥6 from 1973 (WWSSN/modern instrumental era commonly treated as more complete for moderate events); M≥7 from 1900 (large events more likely recorded earlier). Exact catalog completeness varies by region — mark UNVERIFIED until cited against a published completeness study for PE/BO."
+  ],
+  "note": "Completeness start years are placeholders pending a cited regional completeness study. Do not treat as verified engineering inputs.",
+  "completenessStartYear": {
+    "6.0": 1973,
+    "7.0": 1900
+  },
+  "recurrence": {
+    "horizonsYears": [10, 50],
+    "minQualifyingEvents": 3,
+    "radiusKm": 300,
+    "frequentMeanRecurrenceYears": 50,
+    "crossCheckHazardSources": [
+      "conservative_default",
+      "city_table",
+      "country_zone"
+    ]
+  }
+}

@@ -95,6 +95,13 @@ From `docs/submission/FINAL_CHECKLIST.md` + `grieta-entrega/fuera-del-repo/`:
 
 ---
 
+## Epic 22 — UNVERIFIED inputs
+
+| Item | Status | Notes |
+| --- | --- | --- |
+| Catalog completeness years (`config/seismic.json` M6=1973, M7=1900) | **UNVERIFIED** | Placeholders; cite a PE/BO completeness study before `verified:true` |
+| Recurrence Poisson model | **PASS** (method) | Standard; display rounding + &lt;3 guard; does not change risk index |
+
 ## Top blockers
 
 1. Zero git commits / no public GitHub  
