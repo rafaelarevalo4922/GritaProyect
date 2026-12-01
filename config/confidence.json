@@ -12,6 +12,7 @@
     "grid": 0.82,
     "city_table": 0.72,
     "country_zone": 0.65,
+    "world_seismicity": 0.62,
     "conservative_default": 0.55
   },
   "maxScore": 0.95,
@@ -29,7 +30,7 @@
       "tip": null
     },
     "hazardFromZoning": {
-      "sources": ["city_table", "country_zone"],
+      "sources": ["city_table", "country_zone", "world_seismicity"],
       "delta": 0.04,
       "tip": "hazard_from_zoning"
     },

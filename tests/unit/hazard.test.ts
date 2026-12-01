@@ -49,9 +49,10 @@ describe("HazardProvider", () => {
     expect(zone?.level).toBe(2);
   });
 
-  it("outside mapped LatAm → conservative default level 4", () => {
+  it("deep ocean far from any country → conservative default level 4", () => {
     const chained = getHazardProvider();
-    const hit = chained.resolve(0, 0);
+    // South Atlantic mid-ocean — outside LatAm bboxes and >1200 km from centroids.
+    const hit = chained.resolve(-30, -15);
     expect(hit.source).toBe("conservative_default");
     expect(hit.level).toBe(4);
     expect(hit.attribution.toLowerCase()).toContain("cauteloso");
@@ -77,6 +78,14 @@ describe("HazardProvider", () => {
     const hit = chained.resolve(19.43, -99.13);
     expect(["city_table", "country_zone"]).toContain(hit.source);
     expect(hit.countryCode).toBe("MX");
+  });
+
+  it("resolves Tokyo from worldwide USGS country history", () => {
+    const chained = getHazardProvider();
+    const hit = chained.resolve(35.68, 139.69);
+    expect(hit.source).toBe("world_seismicity");
+    expect(hit.level).toBeGreaterThanOrEqual(3);
+    expect(hit.attribution.toLowerCase()).toMatch(/japan|usgs/);
   });
 
   it("ConservativeDefault always returns level 4", () => {

@@ -10,6 +10,7 @@ export type HazardSource =
   | "grid"
   | "city_table"
   | "country_zone"
+  | "world_seismicity"
   | "conservative_default";
 
 export type HazardResult = {
@@ -317,6 +318,57 @@ export class CountryZoneHazardProvider implements HazardProvider {
   }
 }
 
+type WorldCountryRow = {
+  iso: string;
+  name: string;
+  eventCount: number;
+  hazardLevel: 1 | 2 | 3 | 4;
+  lat?: number;
+  lng?: number;
+};
+
+function loadWorldCountrySeismicity(): WorldCountryRow[] {
+  const file = path.join(process.cwd(), "config", "seismicity-countries.json");
+  if (!existsSync(file)) return [];
+  try {
+    const raw = JSON.parse(readFileSync(file, "utf8")) as {
+      countries?: WorldCountryRow[];
+    };
+    return raw.countries ?? [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Worldwide relative risk from USGS M≥6 country history (1990–2025).
+ * Matches the nearest country centroid within ~1200 km.
+ */
+export class WorldCountrySeismicityProvider implements HazardProvider {
+  constructor(private readonly rows: WorldCountryRow[]) {}
+
+  resolve(lat: number, lng: number): HazardResult | null {
+    if (this.rows.length === 0) return null;
+    let best: { row: WorldCountryRow; dist: number } | null = null;
+    for (const row of this.rows) {
+      if (row.lat == null || row.lng == null) continue;
+      const dist = approxDistanceMeters(
+        { lat, lng },
+        { lat: row.lat, lng: row.lng },
+      );
+      if (!best || dist < best.dist) best = { row, dist };
+    }
+    if (!best || best.dist > 1_200_000) return null;
+    return {
+      level: best.row.hazardLevel,
+      source: "world_seismicity",
+      attribution: `USGS ComCat M≥6 history — ${best.row.name} (${best.row.eventCount} eventos 1990–2025)`,
+      countryCode: best.row.iso,
+      licenseNote: "USGS public domain; relative country history, not PGA zoning",
+    };
+  }
+}
+
 /** Last resort outside mapped LatAm countries. */
 export class ConservativeDefaultHazardProvider implements HazardProvider {
   resolve(lat: number, lng: number): HazardResult {
@@ -326,13 +378,13 @@ export class ConservativeDefaultHazardProvider implements HazardProvider {
       level: 4,
       source: "conservative_default",
       attribution:
-        "Fuera de la cobertura mapeada (PE/BO/EC/CL/CO/MX) — usamos el ajuste más cauteloso",
+        "Fuera de la cobertura mapeada — usamos el ajuste más cauteloso",
       licenseNote: "Sin raster comercial en este fallback",
     };
   }
 }
 
-/** Chain: Grid → CityTable → CountryZone → ConservativeDefault. */
+/** Chain: Grid → CityTable → CountryZone → WorldSeismicity → ConservativeDefault. */
 export class ChainedHazardProvider implements HazardProvider {
   constructor(private readonly providers: HazardProvider[]) {}
 
@@ -366,6 +418,7 @@ export function getHazardProvider(): ChainedHazardProvider {
     new GridHazardProvider(grids),
     new CityTableHazardProvider(countries),
     new CountryZoneHazardProvider(),
+    new WorldCountrySeismicityProvider(loadWorldCountrySeismicity()),
     new ConservativeDefaultHazardProvider(),
   ]);
   return cached;

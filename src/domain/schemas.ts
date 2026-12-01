@@ -81,6 +81,7 @@ export const hazardSourceSchema = z.enum([
   "grid",
   "city_table",
   "country_zone",
+  "world_seismicity",
   "conservative_default",
 ]);
 

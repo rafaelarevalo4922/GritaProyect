@@ -1,0 +1,1423 @@
+{
+  "version": "1.0.0",
+  "source": "USGS ComCat M≥6 by country (1990–2025), Natural Earth 110m",
+  "builtAt": "2026-12-01T18:04:01.426Z",
+  "countries": [
+    {
+      "iso": "PNG",
+      "name": "Papua New Guinea",
+      "eventCount": 288,
+      "hazardLevel": 4,
+      "lat": -6.135773456790123,
+      "lng": 149.64810313580247
+    },
+    {
+      "iso": "VUT",
+      "name": "Vanuatu",
+      "eventCount": 200,
+      "hazardLevel": 4,
+      "lat": -15.721103,
+      "lng": 167.10149391666667
+    },
+    {
+      "iso": "IDN",
+      "name": "Indonesia",
+      "eventCount": 122,
+      "hazardLevel": 4,
+      "lat": -3.1920125080000004,
+      "lng": 119.66340444799997
+    },
+    {
+      "iso": "JPN",
+      "name": "Japan",
+      "eventCount": 120,
+      "hazardLevel": 4,
+      "lat": 37.21981550769232,
+      "lng": 137.15591315384614
+    },
+    {
+      "iso": "CHL",
+      "name": "Chile",
+      "eventCount": 101,
+      "hazardLevel": 4,
+      "lat": -40.93168621929826,
+      "lng": -71.21621661403512
+    },
+    {
+      "iso": "SLB",
+      "name": "Solomon Islands",
+      "eventCount": 88,
+      "hazardLevel": 4,
+      "lat": -8.775086567567568,
+      "lng": 159.8302671621622
+    },
+    {
+      "iso": "TWN",
+      "name": "Taiwan",
+      "eventCount": 86,
+      "hazardLevel": 4,
+      "lat": 23.86140066666667,
+      "lng": 121.10506533333331
+    },
+    {
+      "iso": "PHL",
+      "name": "Philippines",
+      "eventCount": 85,
+      "hazardLevel": 4,
+      "lat": 11.49099071818182,
+      "lng": 122.80196064545454
+    },
+    {
+      "iso": "NCL",
+      "name": "New Caledonia",
+      "eventCount": 80,
+      "hazardLevel": 4,
+      "lat": -21.17765761538462,
+      "lng": 165.51165784615387
+    },
+    {
+      "iso": "CHN",
+      "name": "People's Republic of China",
+      "eventCount": 74,
+      "hazardLevel": 3,
+      "lat": 36.552124266666674,
+      "lng": 105.84168287916663
+    },
+    {
+      "iso": "TLS",
+      "name": "East Timor",
+      "eventCount": 68,
+      "hazardLevel": 3,
+      "lat": -8.74553581818182,
+      "lng": 125.90554309090908
+    },
+    {
+      "iso": "ARG",
+      "name": "Argentina",
+      "eventCount": 60,
+      "hazardLevel": 3,
+      "lat": -38.58101990082643,
+      "lng": -65.28300122314047
+    },
+    {
+      "iso": "PER",
+      "name": "Peru",
+      "eventCount": 58,
+      "hazardLevel": 3,
+      "lat": -7.753107973684208,
+      "lng": -74.08178505263159
+    },
+    {
+      "iso": "MEX",
+      "name": "Mexico",
+      "eventCount": 57,
+      "hazardLevel": 3,
+      "lat": 23.874573264705884,
+      "lng": -103.13076272352943
+    },
+    {
+      "iso": "AFG",
+      "name": "Afghanistan",
+      "eventCount": 55,
+      "hazardLevel": 3,
+      "lat": 34.82847544927535,
+      "lng": 67.76801111594203
+    },
+    {
+      "iso": "PAN",
+      "name": "Panama",
+      "eventCount": 46,
+      "hazardLevel": 3,
+      "lat": 8.495830826923076,
+      "lng": -80.31720192307694
+    },
+    {
+      "iso": "GTM",
+      "name": "Guatemala",
+      "eventCount": 42,
+      "hazardLevel": 3,
+      "lat": 15.531142428571428,
+      "lng": -90.26977582857144
+    },
+    {
+      "iso": "IRN",
+      "name": "Iran",
+      "eventCount": 41,
+      "hazardLevel": 3,
+      "lat": 33.35402038157895,
+      "lng": 53.23184946052631
+    },
+    {
+      "iso": "USA",
+      "name": "United States of America",
+      "eventCount": 39,
+      "hazardLevel": 3,
+      "lat": 45.1699506935123,
+      "lng": -121.51800288590603
+    },
+    {
+      "iso": "RUS",
+      "name": "Russia",
+      "eventCount": 36,
+      "hazardLevel": 3,
+      "lat": 61.160230139199946,
+      "lng": 76.91548398080006
+    },
+    {
+      "iso": "SLV",
+      "name": "El Salvador",
+      "eventCount": 36,
+      "hazardLevel": 3,
+      "lat": 13.854635300000002,
+      "lng": -88.91992229999997
+    },
+    {
+      "iso": "CRI",
+      "name": "Costa Rica",
+      "eventCount": 32,
+      "hazardLevel": 2,
+      "lat": 9.822146222222221,
+      "lng": -84.16182833333332
+    },
+    {
+      "iso": "ECU",
+      "name": "Ecuador",
+      "eventCount": 32,
+      "hazardLevel": 2,
+      "lat": -1.637014393939394,
+      "lng": -78.7045224848485
+    },
+    {
+      "iso": "GRC",
+      "name": "Greece",
+      "eventCount": 32,
+      "hazardLevel": 2,
+      "lat": 38.873397611111095,
+      "lng": 23.53971566666668
+    },
+    {
+      "iso": "NZL",
+      "name": "New Zealand",
+      "eventCount": 28,
+      "hazardLevel": 2,
+      "lat": -40.62537837878788,
+      "lng": 173.4352786060606
+    },
+    {
+      "iso": "TUR",
+      "name": "Turkey",
+      "eventCount": 26,
+      "hazardLevel": 2,
+      "lat": 38.97033538235296,
+      "lng": 34.88401897058822
+    },
+    {
+      "iso": "MMR",
+      "name": "Myanmar",
+      "eventCount": 24,
+      "hazardLevel": 2,
+      "lat": 20.000520042857147,
+      "lng": 97.15338884285714
+    },
+    {
+      "iso": "COL",
+      "name": "Colombia",
+      "eventCount": 21,
+      "hazardLevel": 2,
+      "lat": 4.490703469999999,
+      "lng": -72.65296166000003
+    },
+    {
+      "iso": "NIC",
+      "name": "Nicaragua",
+      "eventCount": 18,
+      "hazardLevel": 2,
+      "lat": 13.078829249999997,
+      "lng": -84.97791375
+    },
+    {
+      "iso": "BOL",
+      "name": "Bolivia",
+      "eventCount": 17,
+      "hazardLevel": 2,
+      "lat": -16.336588166666665,
+      "lng": -64.13008903333333
+    },
+    {
+      "iso": "PAK",
+      "name": "Pakistan",
+      "eventCount": 15,
+      "hazardLevel": 2,
+      "lat": 30.790385772727266,
+      "lng": 69.44356336363637
+    },
+    {
+      "iso": "BRA",
+      "name": "Brazil",
+      "eventCount": 13,
+      "hazardLevel": 2,
+      "lat": -9.656487300492616,
+      "lng": -56.92618139901478
+    },
+    {
+      "iso": "IND",
+      "name": "India",
+      "eventCount": 8,
+      "hazardLevel": 1,
+      "lat": 23.96568654411765,
+      "lng": 83.58820521323528
+    },
+    {
+      "iso": "KGZ",
+      "name": "Kyrgyzstan",
+      "eventCount": 8,
+      "hazardLevel": 1,
+      "lat": 41.36375079999999,
+      "lng": 73.9767592
+    },
+    {
+      "iso": "ITA",
+      "name": "Italy",
+      "eventCount": 7,
+      "hazardLevel": 1,
+      "lat": 42.05340951724138,
+      "lng": 12.413561574712647
+    },
+    {
+      "iso": "TTO",
+      "name": "Trinidad and Tobago",
+      "eventCount": 7,
+      "hazardLevel": 1,
+      "lat": 10.47875,
+      "lng": -61.459375
+    },
+    {
+      "iso": "VEN",
+      "name": "Venezuela",
+      "eventCount": 6,
+      "hazardLevel": 1,
+      "lat": 7.213489043478258,
+      "lng": -66.85159614130438
+    },
+    {
+      "iso": "NPL",
+      "name": "Nepal",
+      "eventCount": 6,
+      "hazardLevel": 1,
+      "lat": 28.209141304347828,
+      "lng": 84.55865391304347
+    },
+    {
+      "iso": "PRI",
+      "name": "Puerto Rico",
+      "eventCount": 5,
+      "hazardLevel": 1,
+      "lat": 18.275953444444443,
+      "lng": -66.43350466666668
+    },
+    {
+      "iso": "JAM",
+      "name": "Jamaica",
+      "eventCount": 5,
+      "hazardLevel": 1,
+      "lat": 18.187741363636363,
+      "lng": -77.34805227272727
+    },
+    {
+      "iso": "CAN",
+      "name": "Canada",
+      "eventCount": 4,
+      "hazardLevel": 1,
+      "lat": 65.23026106297223,
+      "lng": -91.05575609445836
+    },
+    {
+      "iso": "KAZ",
+      "name": "Kazakhstan",
+      "eventCount": 4,
+      "hazardLevel": 1,
+      "lat": 47.26379638392856,
+      "lng": 65.25235867857143
+    },
+    {
+      "iso": "HND",
+      "name": "Honduras",
+      "eventCount": 4,
+      "hazardLevel": 1,
+      "lat": 14.746302210526313,
+      "lng": -86.30799807017542
+    },
+    {
+      "iso": "ISL",
+      "name": "Iceland",
+      "eventCount": 4,
+      "hazardLevel": 1,
+      "lat": 65.27802869999998,
+      "lng": -19.265977400000004
+    },
+    {
+      "iso": "GEO",
+      "name": "Georgia",
+      "eventCount": 4,
+      "hazardLevel": 1,
+      "lat": 42.25845429166667,
+      "lng": 43.36364137500001
+    },
+    {
+      "iso": "SDS",
+      "name": "South Sudan",
+      "eventCount": 4,
+      "hazardLevel": 1,
+      "lat": 8.00977250793651,
+      "lng": 30.092555126984134
+    },
+    {
+      "iso": "HTI",
+      "name": "Haiti",
+      "eventCount": 3,
+      "hazardLevel": 1,
+      "lat": 18.839613285714286,
+      "lng": -72.70254709523809
+    },
+    {
+      "iso": "CUB",
+      "name": "Cuba",
+      "eventCount": 3,
+      "hazardLevel": 1,
+      "lat": 21.722816714285717,
+      "lng": -79.73309490476191
+    },
+    {
+      "iso": "PRK",
+      "name": "North Korea",
+      "eventCount": 3,
+      "hazardLevel": 1,
+      "lat": 40.13273158333333,
+      "lng": 127.68564589583332
+    },
+    {
+      "iso": "TJK",
+      "name": "Tajikistan",
+      "eventCount": 3,
+      "hazardLevel": 1,
+      "lat": 38.51287858536585,
+      "lng": 70.78717973170733
+    },
+    {
+      "iso": "AZE",
+      "name": "Azerbaijan",
+      "eventCount": 3,
+      "hazardLevel": 1,
+      "lat": 40.147274931818195,
+      "lng": 47.01059147727273
+    },
+    {
+      "iso": "CYP",
+      "name": "Cyprus",
+      "eventCount": 3,
+      "hazardLevel": 1,
+      "lat": 35.024599800000004,
+      "lng": 33.24416573333334
+    },
+    {
+      "iso": "MAR",
+      "name": "Morocco",
+      "eventCount": 3,
+      "hazardLevel": 1,
+      "lat": 28.76984336507937,
+      "lng": -9.425936349206346
+    },
+    {
+      "iso": "TZA",
+      "name": "Tanzania",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": -6.544286499999998,
+      "lng": 34.31407998076923
+    },
+    {
+      "iso": "COD",
+      "name": "Democratic Republic of the Congo",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": -3.813813258064521,
+      "lng": 23.126932951612904
+    },
+    {
+      "iso": "FLK",
+      "name": "Falkland Islands",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": -51.735,
+      "lng": -59.585
+    },
+    {
+      "iso": "BLZ",
+      "name": "Belize",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": 17.4171646,
+      "lng": -88.63038305
+    },
+    {
+      "iso": "LAO",
+      "name": "Laos",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": 18.283627675675678,
+      "lng": 103.6929562162162
+    },
+    {
+      "iso": "MNG",
+      "name": "Mongolia",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": 47.20451453333333,
+      "lng": 104.58542652
+    },
+    {
+      "iso": "ROU",
+      "name": "Romania",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": 45.85676193181819,
+      "lng": 25.188283613636358
+    },
+    {
+      "iso": "HRV",
+      "name": "Croatia",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": 44.84539930232559,
+      "lng": 16.431294511627904
+    },
+    {
+      "iso": "AUS",
+      "name": "Australia",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": -25.08504792116183,
+      "lng": 134.1952317468879
+    },
+    {
+      "iso": "BRN",
+      "name": "Brunei",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": 4.743645,
+      "lng": 114.998464
+    },
+    {
+      "iso": "EGY",
+      "name": "Egypt",
+      "eventCount": 2,
+      "hazardLevel": 1,
+      "lat": 28.17505597727273,
+      "lng": 31.69790109090909
+    },
+    {
+      "iso": "FJI",
+      "name": "Fiji",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": -16.945802454545458,
+      "lng": 97.17534954545458
+    },
+    {
+      "iso": "UZB",
+      "name": "Uzbekistan",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 41.1526467962963,
+      "lng": 65.28922640740741
+    },
+    {
+      "iso": "DOM",
+      "name": "Dominican Republic",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 18.72598707692308,
+      "lng": -70.4934206923077
+    },
+    {
+      "iso": "FRA",
+      "name": "France",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 35.39537947297298,
+      "lng": -10.711519256756764
+    },
+    {
+      "iso": "BWA",
+      "name": "Botswana",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": -22.476658800000006,
+      "lng": 24.471325775
+    },
+    {
+      "iso": "MWI",
+      "name": "Malawi",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": -12.91403807142857,
+      "lng": 34.062624285714286
+    },
+    {
+      "iso": "MOZ",
+      "name": "Mozambique",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": -17.720302240506335,
+      "lng": 35.00352353164558
+    },
+    {
+      "iso": "ARE",
+      "name": "United Arab Emirates",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 24.195379136363634,
+      "lng": 54.243401318181824
+    },
+    {
+      "iso": "THA",
+      "name": "Thailand",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 13.180763140624995,
+      "lng": 100.66150990624999
+    },
+    {
+      "iso": "KOR",
+      "name": "South Korea",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 36.71650668421053,
+      "lng": 127.46743384210525
+    },
+    {
+      "iso": "BGD",
+      "name": "Bangladesh",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 23.398933861111107,
+      "lng": 90.6113208611111
+    },
+    {
+      "iso": "BTN",
+      "name": "Bhutan",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 27.467787,
+      "lng": 90.61513261538462
+    },
+    {
+      "iso": "TKM",
+      "name": "Turkmenistan",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 39.330051999999995,
+      "lng": 58.45692161111109
+    },
+    {
+      "iso": "BGR",
+      "name": "Bulgaria",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 42.89366121428571,
+      "lng": 24.687321107142854
+    },
+    {
+      "iso": "ALB",
+      "name": "Albania",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 41.28046204166666,
+      "lng": 20.116781083333326
+    },
+    {
+      "iso": "ESP",
+      "name": "Spain",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 40.17528431372549,
+      "lng": -4.450721470588236
+    },
+    {
+      "iso": "MYS",
+      "name": "Malaysia",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 3.9504085,
+      "lng": 109.64985419354839
+    },
+    {
+      "iso": "DJI",
+      "name": "Djibouti",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 11.800378733333332,
+      "lng": 42.52214946666666
+    },
+    {
+      "iso": "UGA",
+      "name": "Uganda",
+      "eventCount": 1,
+      "hazardLevel": 1,
+      "lat": 1.3389631785714282,
+      "lng": 31.951231821428564
+    },
+    {
+      "iso": "SAH",
+      "name": "Western Sahara",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 24.777708071428574,
+      "lng": -12.027395285714286
+    },
+    {
+      "iso": "SOM",
+      "name": "Somalia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 6.553593081081082,
+      "lng": 46.897339945945966
+    },
+    {
+      "iso": "KEN",
+      "name": "Kenya",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 1.1144695945945948,
+      "lng": 37.823721432432436
+    },
+    {
+      "iso": "SDN",
+      "name": "Sudan",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 12.80797675308642,
+      "lng": 29.33744083950616
+    },
+    {
+      "iso": "TCD",
+      "name": "Chad",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 12.995734793103448,
+      "lng": 17.99555681034483
+    },
+    {
+      "iso": "BHS",
+      "name": "The Bahamas",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 25.836372857142855,
+      "lng": -77.94551952380951
+    },
+    {
+      "iso": "NOR",
+      "name": "Norway",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 71.73634607954544,
+      "lng": 18.597150363636366
+    },
+    {
+      "iso": "GRL",
+      "name": "Greenland",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 74.14763175757577,
+      "lng": -41.03145590909091
+    },
+    {
+      "iso": "ATF",
+      "name": "French Southern and Antarctic Lands",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -49.11861111111111,
+      "lng": 69.46083333333334
+    },
+    {
+      "iso": "ZAF",
+      "name": "South Africa",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -28.603900060975615,
+      "lng": 24.719575000000003
+    },
+    {
+      "iso": "LSO",
+      "name": "Lesotho",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -29.584757416666665,
+      "lng": 28.370332416666667
+    },
+    {
+      "iso": "URY",
+      "name": "Uruguay",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -32.69753633333333,
+      "lng": -56.138627666666665
+    },
+    {
+      "iso": "GUY",
+      "name": "Guyana",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 4.481521374999999,
+      "lng": -58.89834125000001
+    },
+    {
+      "iso": "SUR",
+      "name": "Suriname",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 3.697415307692307,
+      "lng": -55.87038857692308
+    },
+    {
+      "iso": "ZWE",
+      "name": "Zimbabwe",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -18.870223000000003,
+      "lng": 29.658726567567566
+    },
+    {
+      "iso": "NAM",
+      "name": "Namibia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -21.560888227272724,
+      "lng": 17.928476545454547
+    },
+    {
+      "iso": "SEN",
+      "name": "Senegal",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 13.87752190909091,
+      "lng": -14.591478727272731
+    },
+    {
+      "iso": "MLI",
+      "name": "Mali",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 14.079544513157888,
+      "lng": -5.802088328947367
+    },
+    {
+      "iso": "MRT",
+      "name": "Mauritania",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 18.831379179487183,
+      "lng": -12.424930051282052
+    },
+    {
+      "iso": "BEN",
+      "name": "Benin",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 9.80839996,
+      "lng": 2.32725276
+    },
+    {
+      "iso": "NER",
+      "name": "Niger",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 15.478241672413795,
+      "lng": 8.737445810344827
+    },
+    {
+      "iso": "NGA",
+      "name": "Nigeria",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 9.731548293103447,
+      "lng": 8.348453448275862
+    },
+    {
+      "iso": "CMR",
+      "name": "Cameroon",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 6.906295852459016,
+      "lng": 13.168611672131147
+    },
+    {
+      "iso": "TGO",
+      "name": "Togo",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 8.884753789473686,
+      "lng": 0.8697444736842103
+    },
+    {
+      "iso": "GHA",
+      "name": "Ghana",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 8.29033988,
+      "lng": -0.9706184400000001
+    },
+    {
+      "iso": "CIV",
+      "name": "Ivory Coast",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 7.944610956521738,
+      "lng": -6.345531760869566
+    },
+    {
+      "iso": "GIN",
+      "name": "Guinea",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 10.418830257142854,
+      "lng": -10.984555471428571
+    },
+    {
+      "iso": "GNB",
+      "name": "Guinea-Bissau",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 11.979001315789471,
+      "lng": -15.213983526315792
+    },
+    {
+      "iso": "LBR",
+      "name": "Liberia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 6.753908111111111,
+      "lng": -9.142703740740743
+    },
+    {
+      "iso": "SLE",
+      "name": "Sierra Leone",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 8.603354681818182,
+      "lng": -11.702238772727272
+    },
+    {
+      "iso": "BFA",
+      "name": "Burkina Faso",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 12.111433641025643,
+      "lng": -1.9164334871794875
+    },
+    {
+      "iso": "CAF",
+      "name": "Central African Republic",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 6.294242322580646,
+      "lng": 20.703062838709677
+    },
+    {
+      "iso": "COG",
+      "name": "Republic of the Congo",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -0.9202092244897959,
+      "lng": 14.927109489795917
+    },
+    {
+      "iso": "GAB",
+      "name": "Gabon",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -0.33748006451612894,
+      "lng": 11.891373580645162
+    },
+    {
+      "iso": "GNQ",
+      "name": "Equatorial Guinea",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 1.5893385714285715,
+      "lng": 10.069804285714286
+    },
+    {
+      "iso": "ZMB",
+      "name": "Zambia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -12.834840639344261,
+      "lng": 27.977996114754106
+    },
+    {
+      "iso": "SWZ",
+      "name": "Eswatini",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -26.42025209090909,
+      "lng": 31.437017818181815
+    },
+    {
+      "iso": "AGO",
+      "name": "Angola",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -10.230633093333335,
+      "lng": 16.794555573333334
+    },
+    {
+      "iso": "BDI",
+      "name": "Burundi",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -3.233810153846154,
+      "lng": 30.042267153846158
+    },
+    {
+      "iso": "ISR",
+      "name": "Israel",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 31.995640076923078,
+      "lng": 35.11451180769231
+    },
+    {
+      "iso": "LBN",
+      "name": "Lebanon",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 33.798193181818185,
+      "lng": 35.85166972727273
+    },
+    {
+      "iso": "MDG",
+      "name": "Madagascar",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -17.97148510204082,
+      "lng": 46.989215081632636
+    },
+    {
+      "iso": "PSX",
+      "name": "Palestine",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 31.808701777777774,
+      "lng": 35.24093522222222
+    },
+    {
+      "iso": "GMB",
+      "name": "The Gambia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 13.501526125,
+      "lng": -15.28718475
+    },
+    {
+      "iso": "TUN",
+      "name": "Tunisia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 34.01676032258065,
+      "lng": 9.841517870967742
+    },
+    {
+      "iso": "DZA",
+      "name": "Algeria",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 29.66578019354839,
+      "lng": 3.0162638870967737
+    },
+    {
+      "iso": "JOR",
+      "name": "Jordan",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 31.132471052631583,
+      "lng": 36.65072505263158
+    },
+    {
+      "iso": "QAT",
+      "name": "Qatar",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 25.257109333333332,
+      "lng": 51.151304777777774
+    },
+    {
+      "iso": "KWT",
+      "name": "Kuwait",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 29.33678833333333,
+      "lng": 47.742474666666666
+    },
+    {
+      "iso": "IRQ",
+      "name": "Iraq",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 33.43860503333334,
+      "lng": 44.398741733333324
+    },
+    {
+      "iso": "OMN",
+      "name": "Oman",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 21.518016106382984,
+      "lng": 56.53304331914893
+    },
+    {
+      "iso": "KHM",
+      "name": "Cambodia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 12.641262529411765,
+      "lng": 104.89517594117648
+    },
+    {
+      "iso": "VNM",
+      "name": "Vietnam",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 16.705324340909097,
+      "lng": 105.93873177272725
+    },
+    {
+      "iso": "SYR",
+      "name": "Syria",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 35.14620692592593,
+      "lng": 37.95019829629629
+    },
+    {
+      "iso": "ARM",
+      "name": "Armenia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 39.9454859,
+      "lng": 45.31039224999999
+    },
+    {
+      "iso": "SWE",
+      "name": "Sweden",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 62.739388450000014,
+      "lng": 16.563280100000007
+    },
+    {
+      "iso": "BLR",
+      "name": "Belarus",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 53.34756866666665,
+      "lng": 28.30033811111112
+    },
+    {
+      "iso": "UKR",
+      "name": "Ukraine",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 48.68698113978493,
+      "lng": 30.450890344086016
+    },
+    {
+      "iso": "POL",
+      "name": "Poland",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 51.74479997777778,
+      "lng": 19.475697044444434
+    },
+    {
+      "iso": "AUT",
+      "name": "Austria",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 47.64469881081084,
+      "lng": 13.484573189189193
+    },
+    {
+      "iso": "HUN",
+      "name": "Hungary",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 47.4161563125,
+      "lng": 19.231928718749995
+    },
+    {
+      "iso": "MDA",
+      "name": "Moldova",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 47.046639555555565,
+      "lng": 28.47035211111111
+    },
+    {
+      "iso": "LTU",
+      "name": "Lithuania",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 55.20095163157895,
+      "lng": 24.016552684210524
+    },
+    {
+      "iso": "LVA",
+      "name": "Latvia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 56.857665545454545,
+      "lng": 24.940212136363638
+    },
+    {
+      "iso": "EST",
+      "name": "Estonia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 58.69707121052632,
+      "lng": 26.14205405263158
+    },
+    {
+      "iso": "DEU",
+      "name": "Germany",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 51.04436703448275,
+      "lng": 10.691126017241384
+    },
+    {
+      "iso": "CHE",
+      "name": "Switzerland",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 46.796854291666655,
+      "lng": 8.306507541666665
+    },
+    {
+      "iso": "LUX",
+      "name": "Luxembourg",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 49.81208742857143,
+      "lng": 5.981349285714286
+    },
+    {
+      "iso": "BEL",
+      "name": "Belgium",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 50.715869352941176,
+      "lng": 4.432619117647058
+    },
+    {
+      "iso": "NLD",
+      "name": "Netherlands",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 52.10253546666667,
+      "lng": 5.489893666666666
+    },
+    {
+      "iso": "PRT",
+      "name": "Portugal",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 39.76407854545455,
+      "lng": -8.038668363636363
+    },
+    {
+      "iso": "IRL",
+      "name": "Ireland",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 53.53152307692308,
+      "lng": -7.723323615384617
+    },
+    {
+      "iso": "LKA",
+      "name": "Sri Lanka",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 7.6314413000000005,
+      "lng": 80.86381909999999
+    },
+    {
+      "iso": "DNK",
+      "name": "Denmark",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 56.115872,
+      "lng": 10.194906541666667
+    },
+    {
+      "iso": "GBR",
+      "name": "United Kingdom",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 53.970845196428556,
+      "lng": -3.6127955892857138
+    },
+    {
+      "iso": "SVN",
+      "name": "Slovenia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 46.10708266666668,
+      "lng": 14.99537788888889
+    },
+    {
+      "iso": "FIN",
+      "name": "Finland",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 65.228398075,
+      "lng": 25.886752049999995
+    },
+    {
+      "iso": "SVK",
+      "name": "Slovakia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 48.76384075757575,
+      "lng": 19.351837454545453
+    },
+    {
+      "iso": "CZE",
+      "name": "Czech Republic",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 49.77865917142857,
+      "lng": 15.848031199999998
+    },
+    {
+      "iso": "ERI",
+      "name": "Eritrea",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 14.712020642857139,
+      "lng": 39.588338178571426
+    },
+    {
+      "iso": "PRY",
+      "name": "Paraguay",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -23.30197578787879,
+      "lng": -57.56991790909091
+    },
+    {
+      "iso": "YEM",
+      "name": "Yemen",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 15.511892840909091,
+      "lng": 46.4715041818182
+    },
+    {
+      "iso": "SAU",
+      "name": "Saudi Arabia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 24.04020402631579,
+      "lng": 43.59399496052632
+    },
+    {
+      "iso": "ATA",
+      "name": "Antarctica",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -73.40760337972776,
+      "lng": -16.337642384266243
+    },
+    {
+      "iso": "CYN",
+      "name": "Turkish Republic of Northern Cyprus",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 35.177307375,
+      "lng": 33.42654718749999
+    },
+    {
+      "iso": "LBY",
+      "name": "Libya",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 28.476834160714283,
+      "lng": 16.638207714285716
+    },
+    {
+      "iso": "ETH",
+      "name": "Ethiopia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 8.98341698305085,
+      "lng": 39.209157610169484
+    },
+    {
+      "iso": "SOL",
+      "name": "Somaliland",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 10.47035746153846,
+      "lng": 46.35218169230769
+    },
+    {
+      "iso": "RWA",
+      "name": "Rwanda",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": -2.0071987142857144,
+      "lng": 29.929474642857144
+    },
+    {
+      "iso": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 44.18504017391304,
+      "lng": 17.921356565217394
+    },
+    {
+      "iso": "MKD",
+      "name": "North Macedonia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 41.683540444444446,
+      "lng": 21.6265665
+    },
+    {
+      "iso": "SRB",
+      "name": "Serbia",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 43.89467185416667,
+      "lng": 20.855446520833333
+    },
+    {
+      "iso": "MNE",
+      "name": "Montenegro",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 42.74140433333333,
+      "lng": 19.44657916666667
+    },
+    {
+      "iso": "KOS",
+      "name": "Kosovo",
+      "eventCount": 0,
+      "hazardLevel": 1,
+      "lat": 42.54599414285715,
+      "lng": 20.957034285714286
+    }
+  ]
+}

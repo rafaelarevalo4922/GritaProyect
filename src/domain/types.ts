@@ -81,6 +81,7 @@ export type HazardSource =
   | "grid"
   | "city_table"
   | "country_zone"
+  | "world_seismicity"
   | "conservative_default";
 
 /** Confirmed crack finding (AI suggestions are not trusted until confirmed). */

@@ -495,9 +495,9 @@ export function getDemoCells(opts: {
 }
 
 export function hazardGeoForCity(cityId: string, countryCode: string): string {
-  // World view: USGS worldwide seismicity density (not home-screening samples).
+  // World view: country choropleth from USGS significant quakes (M≥6, 1990–2025).
   if (cityId === "all" || countryCode === "LATAM" || countryCode === "WORLD") {
-    return "/geo/seismicity-world.geojson";
+    return "/geo/seismicity-countries.geojson";
   }
   switch (countryCode) {
     case "PE":

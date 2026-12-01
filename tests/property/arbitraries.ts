@@ -95,6 +95,7 @@ export const arbAssessmentInput: fc.Arbitrary<AssessmentInput> = fc.record({
     "grid",
     "city_table",
     "country_zone",
+    "world_seismicity",
     "conservative_default",
   ),
   soil: arbSoil,
