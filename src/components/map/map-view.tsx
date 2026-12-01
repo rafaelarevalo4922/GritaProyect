@@ -19,7 +19,6 @@ import {
 } from "@/lib/map/layer-prefs";
 import { CITY_HAZARD_LEVEL } from "@/lib/map/demo-cells";
 import type { MapCell, MapCity } from "@/lib/map/types";
-import type { Level, Typology } from "@/domain/types";
 import { Link } from "@/i18n/navigation";
 
 const VulnerabilityMap = dynamic(
@@ -29,15 +28,6 @@ const VulnerabilityMap = dynamic(
     ),
   { ssr: false, loading: () => <div className="h-[60vh] bg-[var(--color-concrete-100)]" /> },
 );
-
-const LEVEL_FILTERS: Array<Level | "all"> = ["all", "yellow", "red"];
-const TYPOLOGY_FILTERS: Typology[] = [
-  "adobe",
-  "unreinforced_masonry",
-  "confined_masonry",
-  "rc_frame_infill",
-  "light_frame",
-];
 
 type ApiResponse = {
   ok: boolean;
@@ -51,14 +41,10 @@ type ApiResponse = {
 
 export function MapView() {
   const t = useTranslations("map");
-  const tTypo = useTranslations("check.home.questions.typology.options");
-  const tResult = useTranslations("result.level");
   const tErrors = useTranslations("errors");
 
   const [cities, setCities] = useState<MapCity[]>([]);
   const [cityId, setCityId] = useState("all");
-  const [level, setLevel] = useState<Level | "all">("all");
-  const [typology, setTypology] = useState<Typology | "all">("all");
   const [cells, setCells] = useState<MapCell[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -106,8 +92,6 @@ export function MapView() {
     setLoading(true);
     setLoadError(false);
     const params = new URLSearchParams({ city: cityId });
-    if (level !== "all") params.set("level", level);
-    if (typology !== "all") params.set("typology", typology);
     try {
       const res = await fetch(`/api/map/cells?${params.toString()}`);
       const data = (await res.json()) as ApiResponse;
@@ -129,7 +113,7 @@ export function MapView() {
     } finally {
       setLoading(false);
     }
-  }, [cityId, level, typology]);
+  }, [cityId]);
 
   useEffect(() => {
     void load();
@@ -194,7 +178,7 @@ export function MapView() {
           </p>
         </div>
 
-        <div className="mb-2 flex flex-wrap items-center gap-2 px-4 pb-1">
+        <div className="mb-3 flex flex-wrap items-center gap-2 px-4 pb-1">
           <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
           <button
             type="button"
@@ -208,50 +192,6 @@ export function MapView() {
           >
             {t("smoothView")}
           </button>
-        </div>
-
-        <div className="mb-2 flex gap-2 overflow-x-auto px-4 pb-1">
-          {LEVEL_FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              className={`min-h-[2.5rem] shrink-0 rounded-[var(--radius-md)] border px-3 text-sm ${
-                level === f
-                  ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
-                  : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
-              }`}
-              onClick={() => setLevel(f)}
-            >
-              {f === "all" ? t("filters.allLevels") : tResult(`${f}.word`)}
-            </button>
-          ))}
-        </div>
-        <div className="mb-3 flex gap-2 overflow-x-auto px-4 pb-1">
-          <button
-            type="button"
-            className={`min-h-[2.5rem] shrink-0 rounded-[var(--radius-md)] border px-3 text-sm ${
-              typology === "all"
-                ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
-                : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
-            }`}
-            onClick={() => setTypology("all")}
-          >
-            {t("filters.allTypologies")}
-          </button>
-          {TYPOLOGY_FILTERS.map((ty) => (
-            <button
-              key={ty}
-              type="button"
-              className={`min-h-[2.5rem] shrink-0 rounded-[var(--radius-md)] border px-3 text-sm ${
-                typology === ty
-                  ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-brand-contrast)]"
-                  : "border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
-              }`}
-              onClick={() => setTypology(ty)}
-            >
-              {tTypo(`${ty}.title`)}
-            </button>
-          ))}
         </div>
 
         <VulnerabilityMap
