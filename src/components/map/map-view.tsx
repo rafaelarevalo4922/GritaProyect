@@ -41,6 +41,8 @@ type ApiResponse = {
 
 export function MapView() {
   const t = useTranslations("map");
+  const tTypo = useTranslations("check.home.questions.typology.options");
+  const tResult = useTranslations("result.level");
   const tErrors = useTranslations("errors");
 
   const [cities, setCities] = useState<MapCity[]>([]);
