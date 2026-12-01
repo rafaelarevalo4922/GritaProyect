@@ -93,8 +93,9 @@ export function MapView() {
     setLayerPrefs((prev) => {
       const next = {
         ...prev,
+        // Keep homes samples on; always show seismicity/hazard wash.
         showHomes: true,
-        showHazard: id === "all" ? prev.showHazard : true,
+        showHazard: true,
       };
       saveMapLayerPrefs(next);
       return next;
@@ -265,7 +266,7 @@ export function MapView() {
           showHazard={layerPrefs.showHazard}
           hazardUrl={hazardUrl}
           smoothView={smoothView}
-          fitToCells
+          fitToCells={cityId !== "all"}
         />
 
         <MapLegend

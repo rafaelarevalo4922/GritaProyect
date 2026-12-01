@@ -25,6 +25,7 @@
     "mcp:seismic": "tsx packages/seismic-mcp/src/index.ts",
     "ai:eval": "tsx scripts/ai-eval.ts",
     "data:quake-history": "tsx scripts/data/build-quake-history.ts",
+    "data:world-seismicity": "tsx scripts/data/build-world-seismicity-grid.ts",
     "data:tsunami": "tsx scripts/data/build-tsunami.ts"
   },
   "dependencies": {

@@ -67,7 +67,7 @@ export function MapLegend({
             <span key={step.level} className="inline-flex items-center gap-1">
               <span
                 className="inline-block h-3 w-5 border border-[var(--color-concrete-300)]"
-                style={{ background: step.fill, opacity: 0.55 }}
+                style={{ background: step.fill }}
                 aria-hidden
               />
               {t("hazardLevel", { level: step.level })}

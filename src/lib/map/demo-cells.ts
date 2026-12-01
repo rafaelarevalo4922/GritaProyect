@@ -495,8 +495,9 @@ export function getDemoCells(opts: {
 }
 
 export function hazardGeoForCity(cityId: string, countryCode: string): string {
+  // World view: USGS worldwide seismicity density (not home-screening samples).
   if (cityId === "all" || countryCode === "LATAM" || countryCode === "WORLD") {
-    return "/geo/hazard-latam.geojson";
+    return "/geo/seismicity-world.geojson";
   }
   switch (countryCode) {
     case "PE":
