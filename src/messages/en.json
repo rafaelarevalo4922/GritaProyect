@@ -731,15 +731,16 @@
   },
   "map": {
     "title": "Community map",
-    "subtitle": "Neighborhood screening levels — only areas with enough homes to protect privacy.",
+    "subtitle": "World basemap view. Home bubbles are LatAm pilot samples — there is no worldwide home screening layer yet.",
+    "coverageNote": "Pilot coverage: PE, BO, EC, CL, CO, MX. Report seismic history can be computed anywhere via USGS.",
     "city": "City or region",
-    "allCities": "All sample cities (LatAm+)",
-    "allCitiesShort": "Show all",
+    "allCities": "World view (LatAm samples)",
+    "allCitiesShort": "World",
     "cityChips": "Quick city picks",
     "searchCity": "Find a city",
     "searchCityPlaceholder": "Search Lima, Bogotá, Santiago…",
     "searchCityEmpty": "No city matches that search.",
-    "multiCityHint": "Starts on all sample cities at once. Use search or chips only to zoom into one place. Real coverage grows with completed checks (k ≥ 5).",
+    "multiCityHint": "Starts on a world view. Home cells are LatAm. Zoom into a city for detail. Report hazard/history uses USGS and country tables.",
     "filters": {
       "allLevels": "All levels",
       "allTypologies": "All building types"
@@ -806,7 +807,7 @@
   },
   "home": {
     "title": "My homes",
-    "subtitle": "Screening results saved on this device — open one to review level, confidence, and cracks.",
+    "subtitle": "Your checks are saved in this browser. Cloud sync (Supabase) only works with a real project configured — the .env still has placeholders, so there is no database history yet.",
     "emptyTitle": "No homes yet",
     "emptyDescription": "Start a check to save your first result.",
     "startCheck": "Start a check",
@@ -830,7 +831,9 @@
     "removeDemo": "Remove demo",
     "confidence": "Confidence: {band}",
     "index": "Index {value}",
-    "savedLocally": "Saved on this device"
+    "savedLocally": "Saved on this device (not in the database)",
+    "savedCloud": "Synced to the cloud",
+    "cloudMissing": "No cloud: set a real Supabase project on Vercel for cross-device history."
   },
   "settings": {
     "title": "Settings",

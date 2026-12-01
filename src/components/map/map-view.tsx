@@ -174,10 +174,10 @@ export function MapView() {
                 : [
                     {
                       id: "all",
-                      name: "All sample cities",
-                      countryCode: "LATAM",
-                      center: { lat: -12, lng: -75 },
-                      zoom: 4,
+                      name: "World view (LatAm samples)",
+                      countryCode: "WORLD",
+                      center: { lat: 5, lng: -40 },
+                      zoom: 2,
                     },
                   ]
             }
@@ -185,6 +185,12 @@ export function MapView() {
             onChange={selectCity}
           />
           <p className="text-xs text-[var(--color-ink-muted)]">{t("multiCityHint")}</p>
+          <p
+            className="rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)] px-3 py-2 text-xs text-[var(--color-ink-muted)]"
+            role="note"
+          >
+            {t("coverageNote")}
+          </p>
         </div>
 
         <div className="mb-2 flex flex-wrap items-center gap-2 px-4 pb-1">

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { zoneHistoryAt } from "@/lib/seismic/zone-history";
+import { zoneHistoryAtWithLiveFallback } from "@/lib/seismic/zone-history";
 
 export const runtime = "nodejs";
 
@@ -15,10 +15,14 @@ export async function GET(request: Request) {
     );
   }
 
-  const bundle = zoneHistoryAt(lat, lng);
+  const bundle = await zoneHistoryAtWithLiveFallback(lat, lng);
   if (!bundle) {
     return NextResponse.json(
-      { ok: false, code: "NO_CATALOG", message: "Local quake catalog unavailable" },
+      {
+        ok: false,
+        code: "NO_CATALOG",
+        message: "Quake catalog unavailable (local and live USGS)",
+      },
       { status: 503 },
     );
   }

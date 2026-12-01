@@ -10,6 +10,7 @@ describe("zone history from local catalog (22.1)", () => {
   it("Lima shows real counts with source and build date", () => {
     const bundle = zoneHistoryAt(-12.0464, -77.0428);
     expect(bundle).not.toBeNull();
+    expect(bundle!.mode).toBe("local_catalog");
     expect(bundle!.source.name).toBe("USGS ComCat");
     expect(bundle!.source.builtAt.length).toBeGreaterThan(0);
     const r300 = bundle!.radii.find((r) => r.radiusKm === 300);

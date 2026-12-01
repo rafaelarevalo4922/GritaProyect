@@ -730,15 +730,16 @@
   },
   "map": {
     "title": "Mapa comunitario",
-    "subtitle": "Niveles de revisión por barrio — solo zonas con suficientes casas para proteger la privacidad.",
+    "subtitle": "Vista mundial del basemap. Las burbujas de viviendas son muestras del piloto LatAm (no hay aún cribado mundial de casas).",
+    "coverageNote": "Cobertura piloto: PE, BO, EC, CL, CO, MX. El historial sísmico del informe puede calcularse en cualquier punto del mundo vía USGS.",
     "city": "Ciudad o región",
-    "allCities": "Todas las ciudades muestra (LatAm+)",
-    "allCitiesShort": "Ver todas",
+    "allCities": "Vista mundial (muestras LatAm)",
+    "allCitiesShort": "Ver mundo",
     "cityChips": "Accesos rápidos a ciudades",
     "searchCity": "Buscar ciudad",
     "searchCityPlaceholder": "Busca Lima, Bogotá, Santiago…",
     "searchCityEmpty": "Ninguna ciudad coincide con esa búsqueda.",
-    "multiCityHint": "Empieza con todas las ciudades muestra a la vez. Usa el buscador o los chips solo para acercarte a un lugar. La cobertura real crece con revisiones completadas (k ≥ 5).",
+    "multiCityHint": "Empieza en vista mundial. Las celdas de viviendas están en LatAm. Acércate a una ciudad para ver detalle. El peligro/historial del reporte usa USGS y tablas por país.",
     "filters": {
       "allLevels": "Todos los niveles",
       "allTypologies": "Todos los tipos"
@@ -806,7 +807,7 @@
   },
   "home": {
     "title": "Mis casas",
-    "subtitle": "Resultados de cribado guardados en este dispositivo — abre uno para ver nivel, confianza y grietas.",
+    "subtitle": "Tus revisiones se guardan en este navegador. La nube (Supabase) solo entra cuando hay un proyecto real configurado — hoy el .env usa placeholders, así que no hay historial en base de datos.",
     "emptyTitle": "Aún no hay casas",
     "emptyDescription": "Empieza una revisión para guardar tu primer resultado.",
     "startCheck": "Empezar una revisión",
@@ -830,7 +831,9 @@
     "removeDemo": "Quitar demo",
     "confidence": "Confianza: {band}",
     "index": "Índice {value}",
-    "savedLocally": "Guardado en este dispositivo"
+    "savedLocally": "Guardado en este dispositivo (no en la base de datos)",
+    "savedCloud": "Sincronizado con la nube",
+    "cloudMissing": "Sin nube: configura un proyecto Supabase real en Vercel para historial entre dispositivos."
   },
   "settings": {
     "title": "Ajustes",

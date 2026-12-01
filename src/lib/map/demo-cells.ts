@@ -115,13 +115,16 @@ export const EXTENDED_MAP_CITIES: MapCity[] = [
   },
 ];
 
-/** Regional view: all demo cells at once. */
+/**
+ * World framing for "all" — vulnerability sample cells remain LatAm pilot.
+ * Zoomed out so the basemap reads as global; markers stay where we have data.
+ */
 export const ALL_CITIES_META: MapCity = {
   id: "all",
-  name: "All sample cities",
-  countryCode: "LATAM",
-  center: { lat: -12.0, lng: -75.0 },
-  zoom: 4,
+  name: "World view (LatAm samples)",
+  countryCode: "WORLD",
+  center: { lat: 5.0, lng: -40.0 },
+  zoom: 2,
 };
 
 type SeedCell = {
@@ -435,7 +438,7 @@ export function listMapCities(opts?: {
 export function citiesGroupedByCountry(
   cities: MapCity[],
 ): { countryCode: string; cities: MapCity[] }[] {
-  const order = ["LATAM", "PE", "BO", "EC", "CL", "CO", "MX"];
+  const order = ["WORLD", "LATAM", "PE", "BO", "EC", "CL", "CO", "MX"];
   const map = new Map<string, MapCity[]>();
   for (const c of cities) {
     if (c.id === "all") continue;
@@ -492,7 +495,7 @@ export function getDemoCells(opts: {
 }
 
 export function hazardGeoForCity(cityId: string, countryCode: string): string {
-  if (cityId === "all" || countryCode === "LATAM") {
+  if (cityId === "all" || countryCode === "LATAM" || countryCode === "WORLD") {
     return "/geo/hazard-latam.geojson";
   }
   switch (countryCode) {

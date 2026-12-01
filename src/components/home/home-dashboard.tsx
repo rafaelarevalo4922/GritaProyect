@@ -21,6 +21,7 @@ import {
   removeSavedResult,
 } from "@/lib/home/result-history";
 import { getClientFeatures } from "@/lib/features-client";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 import type { Level } from "@/domain/levels";
 
 const LEVEL_STRIPE: Record<Level, string> = {
@@ -128,7 +129,11 @@ export function HomeDashboard() {
         <DashboardHero
           title={t("title")}
           subtitle={t("subtitle")}
-          meta={t("savedLocally")}
+          meta={
+            isSupabaseConfigured()
+              ? t("savedCloud")
+              : `${t("savedLocally")} · ${t("cloudMissing")}`
+          }
           action={
             <Link href="/check/location">
               <Button type="button">{t("startCheck")}</Button>

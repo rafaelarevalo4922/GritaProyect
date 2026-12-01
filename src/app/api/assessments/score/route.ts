@@ -3,6 +3,7 @@ import { assessmentInputSchema } from "@/domain/schemas";
 import { diagnose } from "@/domain/scoring/diagnose";
 import type { AssessmentInput } from "@/domain/types";
 import { loadEngineConfig } from "@/lib/config/load";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const runtime = "nodejs";
 
@@ -28,7 +29,8 @@ export async function POST(request: Request) {
       typeof body === "object" && body && "assessmentId" in body
         ? String((body as { assessmentId?: string }).assessmentId ?? "")
         : "";
-    if (assessmentId) {
+    let persistedToCloud = false;
+    if (assessmentId && isSupabaseConfigured()) {
       try {
         const { completeAssessment } = await import("@/lib/data/assessments");
         await completeAssessment(assessmentId, {
@@ -37,12 +39,20 @@ export async function POST(request: Request) {
           riskIndex: diagnosis.riskIndex,
           configVersion: diagnosis.configVersion,
         });
+        persistedToCloud = true;
       } catch {
         // Offline / unauthenticated scoring still returns the diagnosis.
+        persistedToCloud = false;
       }
     }
 
-    return NextResponse.json({ ok: true, diagnosis, assessmentId: assessmentId || null });
+    return NextResponse.json({
+      ok: true,
+      diagnosis,
+      assessmentId: assessmentId || null,
+      persistedToCloud,
+      cloudConfigured: isSupabaseConfigured(),
+    });
   } catch (err) {
     return NextResponse.json(
       {
