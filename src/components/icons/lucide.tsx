@@ -1,5 +1,5 @@
 /**
- * Local Lucide-compatible icons (MIT) — same stroke weight as lucide-react.
+ * Local Lucide-compatible icons (ISC; see THIRD_PARTY_NOTICES.md) — same stroke weight as lucide-react.
  * Prefer `lucide-react` once `npm install lucide-react` succeeds on this machine.
  */
 import type { ReactNode, SVGProps } from "react";

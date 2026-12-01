@@ -3,9 +3,11 @@ import { cellCenter, gridCellId } from "@/lib/geo/grid";
 import type { MapCell, MapCity } from "./types";
 
 /**
- * Synthetic vulnerability cells for PE / BO demo cities (Epic 22 / R52).
- * Every cell has ≥ 5 homes so k-anonymity holds without a live DB.
- * Ecuador cities are listed only when the caller opts in (FEATURE_COUNTRY_EC).
+ * Synthetic vulnerability cells for the community / landing map.
+ * Every cell has ≥ 5 homes (k-anonymity). All seeds are Sample data.
+ *
+ * Core PE/BO follow country cards. Extra LatAm cities are demo-only
+ * screening cells (UNVERIFIED hazard / pending country cards).
  */
 
 export const MAP_CITIES: MapCity[] = [
@@ -21,6 +23,20 @@ export const MAP_CITIES: MapCity[] = [
     name: "Arequipa",
     countryCode: "PE",
     center: { lat: -16.41, lng: -71.54 },
+    zoom: 12,
+  },
+  {
+    id: "trujillo",
+    name: "Trujillo",
+    countryCode: "PE",
+    center: { lat: -8.12, lng: -79.03 },
+    zoom: 12,
+  },
+  {
+    id: "cusco",
+    name: "Cusco",
+    countryCode: "PE",
+    center: { lat: -13.53, lng: -71.97 },
     zoom: 12,
   },
   {
@@ -46,6 +62,7 @@ export const MAP_CITIES: MapCity[] = [
   },
 ];
 
+/** Always shown on the map as Sample data (product check may still gate EC). */
 export const EC_MAP_CITIES: MapCity[] = [
   {
     id: "quito",
@@ -63,13 +80,48 @@ export const EC_MAP_CITIES: MapCity[] = [
   },
 ];
 
-/** Regional view: all PE+BO demo cells at once. */
+/**
+ * Extra LatAm metro samples so the map is not PE/BO-only.
+ * Hazard for these is not claimed as official zoning.
+ */
+export const EXTENDED_MAP_CITIES: MapCity[] = [
+  {
+    id: "santiago",
+    name: "Santiago",
+    countryCode: "CL",
+    center: { lat: -33.45, lng: -70.67 },
+    zoom: 12,
+  },
+  {
+    id: "bogota",
+    name: "Bogotá",
+    countryCode: "CO",
+    center: { lat: 4.71, lng: -74.07 },
+    zoom: 12,
+  },
+  {
+    id: "medellin",
+    name: "Medellín",
+    countryCode: "CO",
+    center: { lat: 6.25, lng: -75.56 },
+    zoom: 12,
+  },
+  {
+    id: "mexico_city",
+    name: "Mexico City",
+    countryCode: "MX",
+    center: { lat: 19.43, lng: -99.13 },
+    zoom: 11,
+  },
+];
+
+/** Regional view: all demo cells at once. */
 export const ALL_CITIES_META: MapCity = {
   id: "all",
-  name: "LatAm (PE + BO)",
+  name: "All sample cities",
   countryCode: "LATAM",
-  center: { lat: -15.0, lng: -70.0 },
-  zoom: 5,
+  center: { lat: -12.0, lng: -75.0 },
+  zoom: 4,
 };
 
 type SeedCell = {
@@ -86,15 +138,16 @@ function seedCluster(
   baseLng: number,
   profiles: Array<[number, number, number]>,
 ): SeedCell[] {
+  // Spaced ≥ 0.02° so each seed lands in a distinct 0.01° privacy grid cell.
   const offsets: Array<[number, number]> = [
     [0, 0],
-    [0.01, 0.012],
-    [-0.012, 0.008],
-    [0.008, -0.014],
-    [-0.008, -0.01],
-    [0.015, -0.005],
-    [-0.015, 0.015],
-    [0.005, 0.02],
+    [0.025, 0.03],
+    [-0.03, 0.02],
+    [0.02, -0.035],
+    [-0.025, -0.025],
+    [0.04, -0.015],
+    [-0.04, 0.035],
+    [0.015, 0.05],
   ];
   const typoSets: SeedCell["typologies"][] = [
     [
@@ -154,10 +207,9 @@ const LIMA_SEEDS: SeedCell[] = [
     [2, 4, 1],
     [1, 1, 5],
   ]),
-  // Extra Lima cells farther out so the metro has clear green→red variety
   {
-    lat: -12.02,
-    lng: -77.0,
+    lat: -12.12,
+    lng: -76.98,
     green: 6,
     yellow: 0,
     red: 0,
@@ -167,8 +219,8 @@ const LIMA_SEEDS: SeedCell[] = [
     ],
   },
   {
-    lat: -12.08,
-    lng: -77.06,
+    lat: -11.98,
+    lng: -77.1,
     green: 2,
     yellow: 2,
     red: 2,
@@ -179,62 +231,6 @@ const LIMA_SEEDS: SeedCell[] = [
     ],
   },
 ];
-
-const AREQUIPA_SEEDS = seedCluster(-16.409, -71.537, [
-  [3, 2, 1],
-  [1, 3, 2],
-  [4, 1, 1],
-  [2, 2, 3],
-  [0, 4, 2],
-  [5, 1, 0],
-]);
-
-const COCHABAMBA_SEEDS = seedCluster(-17.39, -66.16, [
-  [3, 3, 0],
-  [1, 2, 3],
-  [4, 2, 0],
-  [2, 1, 2],
-  [0, 4, 2],
-  [5, 1, 0],
-  [2, 3, 1],
-  [1, 2, 4],
-]);
-
-const LA_PAZ_SEEDS = seedCluster(-16.5, -68.15, [
-  [2, 3, 1],
-  [4, 1, 1],
-  [1, 2, 3],
-  [3, 2, 2],
-  [0, 3, 3],
-  [5, 0, 1],
-]);
-
-const SANTA_CRUZ_SEEDS = seedCluster(-17.783, -63.182, [
-  [4, 2, 0],
-  [3, 2, 1],
-  [5, 1, 0],
-  [2, 3, 1],
-  [1, 2, 2],
-  [3, 1, 2],
-]);
-
-const QUITO_SEEDS = seedCluster(-0.18, -78.467, [
-  [2, 2, 2],
-  [1, 3, 2],
-  [4, 1, 1],
-  [0, 3, 3],
-  [3, 2, 1],
-  [5, 1, 0],
-]);
-
-const GUAYAQUIL_SEEDS = seedCluster(-2.17, -79.922, [
-  [1, 2, 3],
-  [2, 3, 1],
-  [0, 4, 2],
-  [3, 2, 2],
-  [4, 1, 1],
-  [2, 2, 2],
-]);
 
 function toMapCell(seed: SeedCell): MapCell {
   const id = gridCellId(seed.lat, seed.lng);
@@ -253,35 +249,209 @@ function toMapCell(seed: SeedCell): MapCell {
   };
 }
 
+/** Merge same-grid seeds so React keys stay unique (k still summed). */
+export function mergeCellsByGridId(cells: MapCell[]): MapCell[] {
+  const map = new Map<string, MapCell>();
+  for (const cell of cells) {
+    const existing = map.get(cell.gridCellId);
+    if (!existing) {
+      map.set(cell.gridCellId, { ...cell, topTypologies: [...cell.topTypologies] });
+      continue;
+    }
+    const greenCount = existing.greenCount + cell.greenCount;
+    const yellowCount = existing.yellowCount + cell.yellowCount;
+    const redCount = existing.redCount + cell.redCount;
+    const totalCount = greenCount + yellowCount + redCount;
+    const typoMap = new Map<Typology, number>();
+    for (const row of [...existing.topTypologies, ...cell.topTypologies]) {
+      typoMap.set(row.typology, (typoMap.get(row.typology) ?? 0) + row.count);
+    }
+    map.set(cell.gridCellId, {
+      gridCellId: existing.gridCellId,
+      centerLat: existing.centerLat,
+      centerLng: existing.centerLng,
+      greenCount,
+      yellowCount,
+      redCount,
+      totalCount,
+      topTypologies: [...typoMap.entries()]
+        .map(([typology, count]) => ({ typology, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5),
+      elevatedShare:
+        totalCount === 0 ? 0 : (yellowCount + redCount) / totalCount,
+    });
+  }
+  return [...map.values()].filter((c) => c.totalCount >= 5);
+}
+
+function cellsFor(
+  lat: number,
+  lng: number,
+  profiles: Array<[number, number, number]>,
+): MapCell[] {
+  return mergeCellsByGridId(
+    seedCluster(lat, lng, profiles).map(toMapCell),
+  );
+}
+
 const BY_CITY: Record<string, MapCell[]> = {
-  lima: LIMA_SEEDS.map(toMapCell).filter((c) => c.totalCount >= 5),
-  arequipa: AREQUIPA_SEEDS.map(toMapCell).filter((c) => c.totalCount >= 5),
-  cochabamba: COCHABAMBA_SEEDS.map(toMapCell).filter((c) => c.totalCount >= 5),
-  la_paz: LA_PAZ_SEEDS.map(toMapCell).filter((c) => c.totalCount >= 5),
-  santa_cruz: SANTA_CRUZ_SEEDS.map(toMapCell).filter((c) => c.totalCount >= 5),
-  quito: QUITO_SEEDS.map(toMapCell).filter((c) => c.totalCount >= 5),
-  guayaquil: GUAYAQUIL_SEEDS.map(toMapCell).filter((c) => c.totalCount >= 5),
+  lima: mergeCellsByGridId(LIMA_SEEDS.map(toMapCell)),
+  arequipa: cellsFor(-16.409, -71.537, [
+    [3, 2, 1],
+    [1, 3, 2],
+    [4, 1, 1],
+    [2, 2, 3],
+    [0, 4, 2],
+    [5, 1, 0],
+  ]),
+  trujillo: cellsFor(-8.112, -79.029, [
+    [2, 3, 1],
+    [4, 1, 1],
+    [1, 2, 3],
+    [3, 2, 2],
+    [0, 3, 3],
+    [5, 1, 0],
+  ]),
+  cusco: cellsFor(-13.532, -71.967, [
+    [3, 2, 1],
+    [2, 3, 1],
+    [1, 2, 3],
+    [4, 1, 1],
+    [0, 4, 2],
+    [5, 0, 1],
+  ]),
+  cochabamba: cellsFor(-17.39, -66.16, [
+    [3, 3, 0],
+    [1, 2, 3],
+    [4, 2, 0],
+    [2, 1, 2],
+    [0, 4, 2],
+    [5, 1, 0],
+    [2, 3, 1],
+    [1, 2, 4],
+  ]),
+  la_paz: cellsFor(-16.5, -68.15, [
+    [2, 3, 1],
+    [4, 1, 1],
+    [1, 2, 3],
+    [3, 2, 2],
+    [0, 3, 3],
+    [5, 0, 1],
+  ]),
+  santa_cruz: cellsFor(-17.783, -63.182, [
+    [4, 2, 0],
+    [3, 2, 1],
+    [5, 1, 0],
+    [2, 3, 1],
+    [1, 2, 2],
+    [3, 1, 2],
+  ]),
+  quito: cellsFor(-0.18, -78.467, [
+    [2, 2, 2],
+    [1, 3, 2],
+    [4, 1, 1],
+    [0, 3, 3],
+    [3, 2, 1],
+    [5, 1, 0],
+  ]),
+  guayaquil: cellsFor(-2.17, -79.922, [
+    [1, 2, 3],
+    [2, 3, 1],
+    [0, 4, 2],
+    [3, 2, 2],
+    [4, 1, 1],
+    [2, 2, 2],
+  ]),
+  santiago: cellsFor(-33.45, -70.67, [
+    [4, 1, 1],
+    [3, 2, 1],
+    [2, 2, 2],
+    [1, 3, 2],
+    [5, 1, 0],
+    [0, 3, 3],
+  ]),
+  bogota: cellsFor(4.71, -74.07, [
+    [3, 2, 1],
+    [2, 3, 1],
+    [1, 2, 3],
+    [4, 1, 1],
+    [0, 4, 2],
+    [5, 1, 0],
+  ]),
+  medellin: cellsFor(6.25, -75.56, [
+    [4, 2, 0],
+    [3, 2, 1],
+    [2, 2, 2],
+    [1, 3, 2],
+    [5, 0, 1],
+    [0, 3, 3],
+  ]),
+  mexico_city: cellsFor(19.43, -99.13, [
+    [2, 2, 2],
+    [1, 3, 2],
+    [0, 3, 3],
+    [3, 2, 1],
+    [4, 1, 1],
+    [5, 1, 0],
+    [2, 3, 1],
+    [1, 2, 3],
+  ]),
 };
 
-/** City id → hazard level for cell panel (from country cards / E.030 table). */
+/** City id → hazard level hint for cell panel (country card or placeholder). */
 export const CITY_HAZARD_LEVEL: Record<string, number> = {
   lima: 4,
   arequipa: 4,
+  trujillo: 4,
+  cusco: 3,
   cochabamba: 3,
   la_paz: 3,
   santa_cruz: 2,
   quito: 4,
   guayaquil: 4,
+  santiago: 3,
+  bogota: 3,
+  medellin: 3,
+  mexico_city: 3,
 };
 
 export function listMapCities(opts?: {
+  /** @deprecated Map always includes EC sample cities; kept for callers. */
   includeEC?: boolean;
   includeAll?: boolean;
+  includeExtended?: boolean;
 }): MapCity[] {
-  const base = [...MAP_CITIES];
-  if (opts?.includeEC) base.push(...EC_MAP_CITIES);
+  const includeExtended = opts?.includeExtended !== false;
+  const base = [
+    ...MAP_CITIES,
+    ...EC_MAP_CITIES,
+    ...(includeExtended ? EXTENDED_MAP_CITIES : []),
+  ];
   if (opts?.includeAll) return [ALL_CITIES_META, ...base];
   return base;
+}
+
+export function citiesGroupedByCountry(
+  cities: MapCity[],
+): { countryCode: string; cities: MapCity[] }[] {
+  const order = ["LATAM", "PE", "BO", "EC", "CL", "CO", "MX"];
+  const map = new Map<string, MapCity[]>();
+  for (const c of cities) {
+    if (c.id === "all") continue;
+    const list = map.get(c.countryCode) ?? [];
+    list.push(c);
+    map.set(c.countryCode, list);
+  }
+  const groups: { countryCode: string; cities: MapCity[] }[] = [];
+  for (const code of order) {
+    const list = map.get(code);
+    if (list?.length) groups.push({ countryCode: code, cities: list });
+  }
+  for (const [code, list] of map) {
+    if (!order.includes(code)) groups.push({ countryCode: code, cities: list });
+  }
+  return groups;
 }
 
 export function getDemoCells(opts: {
@@ -289,15 +459,19 @@ export function getDemoCells(opts: {
   level?: Level;
   typology?: Typology;
   includeEC?: boolean;
+  includeExtended?: boolean;
 }): MapCell[] {
   const key = opts.city.toLowerCase();
   let cells: MapCell[];
 
   if (key === "all") {
-    const ids = listMapCities({ includeEC: opts.includeEC }).map((c) => c.id);
-    cells = ids.flatMap((id) => BY_CITY[id] ?? []);
+    const ids = listMapCities({
+      includeEC: true,
+      includeExtended: opts.includeExtended !== false,
+    }).map((c) => c.id);
+    cells = mergeCellsByGridId(ids.flatMap((id) => BY_CITY[id] ?? []));
   } else {
-    cells = BY_CITY[key] ?? [];
+    cells = mergeCellsByGridId(BY_CITY[key] ?? []);
   }
 
   if (opts.level) {
@@ -321,7 +495,20 @@ export function hazardGeoForCity(cityId: string, countryCode: string): string {
   if (cityId === "all" || countryCode === "LATAM") {
     return "/geo/hazard-latam.geojson";
   }
-  if (countryCode === "BO") return "/geo/hazard-bo.geojson";
-  if (countryCode === "EC") return "/geo/hazard-latam.geojson";
-  return "/geo/hazard-pe.geojson";
+  switch (countryCode) {
+    case "PE":
+      return "/geo/hazard-pe.geojson";
+    case "BO":
+      return "/geo/hazard-bo.geojson";
+    case "EC":
+      return "/geo/hazard-ec.geojson";
+    case "CL":
+      return "/geo/hazard-cl.geojson";
+    case "CO":
+      return "/geo/hazard-co.geojson";
+    case "MX":
+      return "/geo/hazard-mx.geojson";
+    default:
+      return "/geo/hazard-latam.geojson";
+  }
 }

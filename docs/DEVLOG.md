@@ -4,6 +4,16 @@ Format per entry: `YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI | othe
 
 ## Entries
 
+### 2026-11-26 · check-flow · Tool: Cursor · Skip defaults + perf on check wizard
+Location/home no longer block Next: missing soil → `unknown` + alert; unanswered home Qs → cautious defaults + amber alert; “Skip remaining” fills all and continues. Navigation watchdog avoids stuck `navigating`. Image quality Laplacian runs on ≤480px sample. Unit/perf tests for defaults + laplacian budget.
+
+**Tests:** home-defaults, home-flow, flow-v2, image-pipeline; lint/typecheck/i18n green.
+
+### 2026-11-26 · ui-header · Tool: Cursor · Sticky adaptive header + landing dashboard
+Fixed `AppHeader` with dark→light tone via IntersectionObserver (`darkZoneId`); landing wraps hero + `LandingDashboard` in `#landing-dark` so menu stays night-toned through the dashboard strip, then switches on paper sections. Home dashboard gets matching night hero band + same header. i18n `landing.dashboard.*` / `ctaDashboard`.
+
+**Tests:** lint/typecheck/i18n green.
+
 ### 2026-11-26 · 22.5-fix · Tool: Cursor · Risk map layers polish (R52)
 Land-clipped PE/BO/LatAm hazard bands (no sea boxes, non-overlapping, opacity ~0.22, pane below homes); layer controls Clean / Hazard / Homes with localStorage (default Homes ON, Hazard OFF); city switcher + `all` LatAm view; Arequipa / La Paz / Santa Cruz demo cells (k≥5); zoom aggregation; result location map with pin + cell/hazard colors; Sample data + UNVERIFIED legend; Playwright screenshots at 390/1280.
 

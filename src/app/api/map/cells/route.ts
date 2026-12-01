@@ -7,7 +7,6 @@ import {
   listMapCities,
 } from "@/lib/map/demo-cells";
 import { filterRpcCells, mapRpcCell, type RpcCell } from "@/lib/map/from-rpc";
-import { getFeatures } from "@/lib/features";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -29,12 +28,15 @@ const TYPOLOGIES = new Set<Typology>([
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const cityParam = (url.searchParams.get("city") ?? "lima").toLowerCase();
+  const cityParam = (url.searchParams.get("city") ?? "all").toLowerCase();
   const levelRaw = url.searchParams.get("level");
   const typologyRaw = url.searchParams.get("typology");
-  const includeEC = getFeatures().countryEC;
-
-  const cities = listMapCities({ includeEC, includeAll: true });
+  // Map demo always includes EC + extended LatAm sample cities (Sample data).
+  const cities = listMapCities({
+    includeEC: true,
+    includeExtended: true,
+    includeAll: true,
+  });
   const cityMeta = cities.find((c) => c.id === cityParam);
   if (!cityMeta) {
     return NextResponse.json(
@@ -89,7 +91,8 @@ export async function GET(request: Request) {
       city: cityParam,
       level,
       typology,
-      includeEC,
+      includeEC: true,
+      includeExtended: true,
     });
   }
 

@@ -4,6 +4,7 @@ import {
   aggregateCellsForZoom,
 } from "@/lib/map/aggregate-cells";
 import {
+  citiesGroupedByCountry,
   getDemoCells,
   hazardGeoForCity,
   listMapCities,
@@ -11,21 +12,30 @@ import {
 import { elevatedFill, elevatedStepIndex } from "@/lib/map/scale";
 
 describe("map demo cells", () => {
-  it("lists PE and BO cities plus optional LatAm aggregate", () => {
+  it("lists PE, BO, EC and extended LatAm cities plus regional aggregate", () => {
     const ids = listMapCities({ includeAll: true }).map((c) => c.id);
+    expect(ids).toContain("all");
     expect(ids).toContain("lima");
     expect(ids).toContain("arequipa");
+    expect(ids).toContain("trujillo");
+    expect(ids).toContain("cusco");
     expect(ids).toContain("cochabamba");
     expect(ids).toContain("la_paz");
     expect(ids).toContain("santa_cruz");
-    expect(ids).toContain("all");
-    expect(ids).not.toContain("quito");
-  });
-
-  it("includes Ecuador cities only when opted in", () => {
-    const ids = listMapCities({ includeEC: true }).map((c) => c.id);
     expect(ids).toContain("quito");
     expect(ids).toContain("guayaquil");
+    expect(ids).toContain("santiago");
+    expect(ids).toContain("bogota");
+    expect(ids).toContain("medellin");
+    expect(ids).toContain("mexico_city");
+  });
+
+  it("groups cities by country for the switcher", () => {
+    const groups = citiesGroupedByCountry(listMapCities({ includeAll: true }));
+    const codes = groups.map((g) => g.countryCode);
+    expect(codes).toEqual(
+      expect.arrayContaining(["PE", "BO", "EC", "CL", "CO", "MX"]),
+    );
   });
 
   it("never returns cells with fewer than 5 homes", () => {
@@ -38,12 +48,20 @@ describe("map demo cells", () => {
     }
   });
 
-  it("all-cities view returns cells in more than one country", () => {
+  it("all-cities view spans multiple latitudes (several countries)", () => {
     const cells = getDemoCells({ city: "all" });
-    expect(cells.length).toBeGreaterThan(20);
+    expect(cells.length).toBeGreaterThan(40);
     const lats = cells.map((c) => c.centerLat);
     expect(Math.min(...lats)).toBeLessThan(-16);
-    expect(Math.max(...lats)).toBeGreaterThan(-13);
+    expect(Math.max(...lats)).toBeGreaterThan(4);
+  });
+
+  it("never emits duplicate gridCellId keys (React list safety)", () => {
+    for (const city of ["all", "lima", "cochabamba", "mexico_city"]) {
+      const cells = getDemoCells({ city });
+      const ids = cells.map((c) => c.gridCellId);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
   });
 
   it("payload has no assessment ids or exact address fields", () => {
@@ -72,6 +90,10 @@ describe("map demo cells", () => {
     expect(hazardGeoForCity("lima", "PE")).toBe("/geo/hazard-pe.geojson");
     expect(hazardGeoForCity("cochabamba", "BO")).toBe("/geo/hazard-bo.geojson");
     expect(hazardGeoForCity("all", "LATAM")).toBe("/geo/hazard-latam.geojson");
+    expect(hazardGeoForCity("medellin", "CO")).toBe("/geo/hazard-co.geojson");
+    expect(hazardGeoForCity("mexico_city", "MX")).toBe("/geo/hazard-mx.geojson");
+    expect(hazardGeoForCity("santiago", "CL")).toBe("/geo/hazard-cl.geojson");
+    expect(hazardGeoForCity("quito", "EC")).toBe("/geo/hazard-ec.geojson");
   });
 });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,10 @@ import { Toast } from "@/components/ui/toast";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   HOME_QUESTIONS,
+  applyQuestionDefault,
+  fillHomeDefaults,
   isHomeComplete,
+  missingRequiredQuestions,
   visibleQuestions,
   type HomeAnswers,
   type QuestionDef,
@@ -21,6 +24,7 @@ import {
 import {
   createDebouncedHomeSaver,
   loadHomeDraft,
+  saveHomeDraft,
 } from "@/lib/check/home-draft";
 import {
   createDebouncedRemoteSaver,
@@ -76,15 +80,17 @@ function fromModifierAnswer(
   return "unknown";
 }
 
-const AUTO_ADVANCE_MS = 420;
+const AUTO_ADVANCE_MS = 280;
+const NAV_WATCHDOG_MS = 8000;
 
 export function HomeWizard() {
   const t = useTranslations("check");
   const tHome = useTranslations("check.home");
   const tCommon = useTranslations("common");
   const router = useRouter();
-  const saveDebounced = useMemo(() => createDebouncedHomeSaver(400), []);
-  const saveRemote = useMemo(() => createDebouncedRemoteSaver(400), []);
+  const [, startTransition] = useTransition();
+  const saveDebounced = useMemo(() => createDebouncedHomeSaver(500), []);
+  const saveRemote = useMemo(() => createDebouncedRemoteSaver(800), []);
 
   const [answers, setAnswers] = useState<HomeAnswers>(emptyAnswers);
   const [questionId, setQuestionId] = useState<QuestionId>("typology");
@@ -94,8 +100,10 @@ export function HomeWizard() {
   const [undoQuestionId, setUndoQuestionId] = useState<QuestionId | null>(
     null,
   );
+  const [alertMsg, setAlertMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const advanceTimer = useRef<number | null>(null);
+  const navWatchdog = useRef<number | null>(null);
   /** Avoid stale closures when advancing right after a selection. */
   const answersRef = useRef(answers);
   answersRef.current = answers;
@@ -103,6 +111,7 @@ export function HomeWizard() {
   useEffect(() => {
     return () => {
       if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+      if (navWatchdog.current) window.clearTimeout(navWatchdog.current);
     };
   }, []);
 
@@ -149,6 +158,19 @@ export function HomeWizard() {
     setQuestionId(id);
   }
 
+  function beginNavigate(path: "/check/cracks" | "/check/location") {
+    if (navigating) return;
+    setNavigating(true);
+    if (navWatchdog.current) window.clearTimeout(navWatchdog.current);
+    navWatchdog.current = window.setTimeout(() => {
+      setNavigating(false);
+      navWatchdog.current = null;
+    }, NAV_WATCHDOG_MS);
+    startTransition(() => {
+      router.push(path);
+    });
+  }
+
   function goNext(fromAnswers?: HomeAnswers) {
     if (navigating) return;
     const snapshot = fromAnswers ?? answersRef.current;
@@ -158,10 +180,21 @@ export function HomeWizard() {
       goTo(list[i + 1].id);
       return;
     }
-    if (isHomeComplete(snapshot)) {
-      setNavigating(true);
-      router.push("/check/cracks");
+    // Last visible question — never stall: fill defaults then leave.
+    const complete = isHomeComplete(snapshot)
+      ? snapshot
+      : fillHomeDefaults(snapshot);
+    if (complete !== snapshot) {
+      setAnswers(complete);
+      answersRef.current = complete;
+      setAlertMsg(tHome("filledDefaultsAlert"));
     }
+    saveHomeDraft({
+      answers: complete,
+      currentQuestionId: "ageBand",
+      updatedAt: new Date().toISOString(),
+    });
+    beginNavigate("/check/cracks");
   }
 
   function scheduleAdvance(from: HomeAnswers, fromQuestion: QuestionId) {
@@ -185,6 +218,7 @@ export function HomeWizard() {
   }
 
   function applyChoiceAndMaybeAdvance(value: string) {
+    setAlertMsg(null);
     if (current.id === "typology") {
       const typology = value as Typology;
       const next: HomeAnswers = { ...answersRef.current, typology };
@@ -228,16 +262,18 @@ export function HomeWizard() {
   }
 
   function goBack() {
+    if (navigating) return;
     const list = visibleQuestions(answers);
     const i = list.findIndex((q) => q.id === current.id);
     if (i > 0) {
       goTo(list[i - 1].id);
       return;
     }
-    router.push("/check/location");
+    beginNavigate("/check/location");
   }
 
   function setFloorsAndClear(value: number) {
+    setAlertMsg(null);
     setAnswers((prev) => {
       const floors = Math.min(5, Math.max(1, value)) as 1 | 2 | 3 | 4 | 5;
       const rest = { ...prev.modifiers };
@@ -261,6 +297,55 @@ export function HomeWizard() {
       answersRef.current = next;
       return next;
     });
+  }
+
+  function advanceFromNextButton() {
+    if (navigating) return;
+    if (advanceTimer.current) {
+      window.clearTimeout(advanceTimer.current);
+      advanceTimer.current = null;
+    }
+    setUndoOpen(false);
+
+    let snapshot = answersRef.current;
+    const answered =
+      current.id === "typology"
+        ? Boolean(snapshot.typology)
+        : current.id === "floors"
+          ? Boolean(snapshot.floors)
+          : current.id === "ageBand"
+            ? Boolean(snapshot.ageBand)
+            : current.modifierId
+              ? Boolean(snapshot.modifiers[current.modifierId])
+              : true;
+
+    if (!answered) {
+      snapshot = applyQuestionDefault(snapshot, current);
+      setAnswers(snapshot);
+      answersRef.current = snapshot;
+      setAlertMsg(tHome("skippedDefaultAlert"));
+    }
+
+    goNext(snapshot);
+  }
+
+  function skipRemaining() {
+    if (navigating) return;
+    if (advanceTimer.current) {
+      window.clearTimeout(advanceTimer.current);
+      advanceTimer.current = null;
+    }
+    setUndoOpen(false);
+    const filled = fillHomeDefaults(answersRef.current);
+    setAnswers(filled);
+    answersRef.current = filled;
+    setAlertMsg(tHome("filledDefaultsAlert"));
+    saveHomeDraft({
+      answers: filled,
+      currentQuestionId: "ageBand",
+      updatedAt: new Date().toISOString(),
+    });
+    beginNavigate("/check/cracks");
   }
 
   const options: ChoiceOption[] = useMemo(() => {
@@ -344,15 +429,7 @@ export function HomeWizard() {
     return undefined;
   })();
 
-  const canAdvance = (() => {
-    if (current.id === "typology") return Boolean(answers.typology);
-    if (current.id === "floors") return Boolean(answers.floors);
-    if (current.id === "ageBand") return Boolean(answers.ageBand);
-    if (current.modifierId) {
-      return Boolean(answers.modifiers[current.modifierId]);
-    }
-    return false;
-  })();
+  const remainingMissing = missingRequiredQuestions(answers).length;
 
   return (
     <AppShell showNav={false}>
@@ -370,6 +447,15 @@ export function HomeWizard() {
             {tHome("whatThisIs")}
           </Link>
         </Disclaimer>
+
+        {alertMsg ? (
+          <p
+            className="rounded-[var(--radius-md)] border border-[var(--color-level-amber)]/40 bg-[var(--color-level-amber-bg)] px-3 py-2 text-sm text-[var(--color-level-amber)]"
+            role="alert"
+          >
+            {alertMsg}
+          </p>
+        ) : null}
 
         <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[var(--color-ink)]">
           {tHome(`questions.${current.copyKey}.prompt`)}
@@ -418,6 +504,17 @@ export function HomeWizard() {
           </Button>
         ) : null}
 
+        {remainingMissing > 0 ? (
+          <Button
+            type="button"
+            variant="tertiary"
+            disabled={navigating}
+            onClick={skipRemaining}
+          >
+            {tHome("skipRest")}
+          </Button>
+        ) : null}
+
         {current.photoHelp ? (
           <HomePhotoHelp
             questionId={current.id}
@@ -445,27 +542,8 @@ export function HomeWizard() {
           <Button
             type="button"
             className="flex-1"
-            disabled={
-              navigating || (!canAdvance && current.id !== "ageBand")
-            }
-            onClick={() => {
-              if (advanceTimer.current) {
-                window.clearTimeout(advanceTimer.current);
-                advanceTimer.current = null;
-              }
-              setUndoOpen(false);
-              if (current.id === "ageBand" && !answersRef.current.ageBand) {
-                const next: HomeAnswers = {
-                  ...answersRef.current,
-                  ageBand: "unknown",
-                };
-                setAnswers(next);
-                answersRef.current = next;
-                goNext(next);
-                return;
-              }
-              goNext();
-            }}
+            disabled={navigating}
+            onClick={advanceFromNextButton}
           >
             {tHome("next")}
           </Button>

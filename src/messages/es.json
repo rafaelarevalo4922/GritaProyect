@@ -31,6 +31,13 @@
     "whatItIs": "Es una revisión visual rápida. No reemplaza la evaluación de un ingeniero estructural.",
     "easterEgg": "Grietín asomándose por Kiroween",
     "loadingLine": "Cargando",
+    "ctaDashboard": "Mis casas",
+    "dashboard": {
+      "eyebrow": "Panel",
+      "title": "Tus casas de un vistazo",
+      "sub": "Resultados guardados en este dispositivo — abre uno o ve al panel completo.",
+      "openFull": "Abrir panel"
+    },
     "how": {
       "title": "Cómo funciona",
       "sub": "Tres pasos cortos. Resultado honesto en semáforo.",
@@ -47,7 +54,7 @@
       "step3": {
         "label": "Paso 3",
         "title": "Fotografía grietas",
-        "body": "Usa una moneda de escala. Confirma lo que sugiere la foto antes de puntuar."
+        "body": "Usa una tarjeta bancaria o de identidad como escala (una moneda también sirve). Confirma lo que sugiere la foto antes de puntuar."
       }
     },
     "means": {
@@ -58,11 +65,12 @@
     },
     "mapTeaser": {
       "title": "Señal del barrio",
-      "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Datos de demostración en ciudades de Perú y Bolivia.",
+      "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Datos de muestra en varias ciudades de LatAm — cambia de ciudad o elige Todas.",
       "cta": "Abrir el mapa comunitario",
       "attribution": "© Colaboradores de OpenStreetMap",
       "sampleData": "Datos de muestra",
-      "changeCity": "Cambiar ciudad"
+      "changeCity": "Cambiar ciudad",
+      "multiCityHint": "Muestra todas las ciudades muestra de una vez. Busca o toca un chip solo si quieres acercarte a un lugar. La cobertura real crece con revisiones completadas (k ≥ 5)."
     },
 
     "biz": {
@@ -158,6 +166,7 @@
       "noResults": "Sin resultados. Prueba con otra búsqueda.",
       "outsideCoverage": "Usaremos el ajuste más cauteloso para tu zona.",
       "next": "Siguiente",
+      "missingSoilAlert": "No elegiste el terreno — lo dejamos en “No lo sé” para que puedas seguir.",
       "mapAttribution": "© OpenStreetMap contributors",
       "placeCard": {
         "title": "Zona detectada",
@@ -178,6 +187,9 @@
       "suggestionNo": "No, yo elijo",
       "floorsLabel": "¿Cuántos pisos?",
       "next": "Siguiente",
+      "skipRest": "Omitir el resto (usar valores por defecto)",
+      "skippedDefaultAlert": "Usamos un valor cauteloso en este paso para que puedas continuar.",
+      "filledDefaultsAlert": "Las respuestas en blanco se completaron con valores cautelosos para que puedas seguir.",
       "questions": {
         "typology": {
           "prompt": "¿Cuál es el material principal de los muros?",
@@ -718,7 +730,14 @@
   "map": {
     "title": "Mapa comunitario",
     "subtitle": "Niveles de revisión por barrio — solo zonas con suficientes casas para proteger la privacidad.",
-    "city": "Ciudad",
+    "city": "Ciudad o región",
+    "allCities": "Todas las ciudades muestra (LatAm+)",
+    "allCitiesShort": "Ver todas",
+    "cityChips": "Accesos rápidos a ciudades",
+    "searchCity": "Buscar ciudad",
+    "searchCityPlaceholder": "Busca Lima, Bogotá, Santiago…",
+    "searchCityEmpty": "Ninguna ciudad coincide con esa búsqueda.",
+    "multiCityHint": "Empieza con todas las ciudades muestra a la vez. Usa el buscador o los chips solo para acercarte a un lugar. La cobertura real crece con revisiones completadas (k ≥ 5).",
     "filters": {
       "allLevels": "Todos los niveles",
       "allTypologies": "Todos los tipos"
@@ -786,6 +805,7 @@
   },
   "home": {
     "title": "Mis casas",
+    "subtitle": "Resultados de cribado guardados en este dispositivo — abre uno para ver nivel, confianza y grietas.",
     "emptyTitle": "Aún no hay casas",
     "emptyDescription": "Empieza una revisión para guardar tu primer resultado.",
     "startCheck": "Empezar una revisión",
@@ -808,6 +828,7 @@
     "demoBadge": "Demo",
     "removeDemo": "Quitar demo",
     "confidence": "Confianza: {band}",
+    "index": "Índice {value}",
     "savedLocally": "Guardado en este dispositivo"
   },
   "settings": {

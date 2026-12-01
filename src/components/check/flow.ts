@@ -192,11 +192,56 @@ export function questionIndex(
 
 /** True when every required visible question has an answer (age is skippable). */
 export function isHomeComplete(answers: HomeAnswers): boolean {
+  return missingRequiredQuestions(answers).length === 0;
+}
+
+/** Visible questions still unanswered (ageBand omitted — skippable). */
+export function missingRequiredQuestions(answers: HomeAnswers): QuestionId[] {
+  const missing: QuestionId[] = [];
   for (const q of visibleQuestions(answers)) {
-    if (q.id === "typology" && !answers.typology) return false;
-    if (q.id === "floors" && !answers.floors) return false;
-    if (q.id === "ageBand") continue; // skippable → unknown later
-    if (q.modifierId && !answers.modifiers[q.modifierId]) return false;
+    if (q.id === "ageBand") continue;
+    if (q.id === "typology" && !answers.typology) missing.push("typology");
+    else if (q.id === "floors" && !answers.floors) missing.push("floors");
+    else if (q.modifierId && !answers.modifiers[q.modifierId]) {
+      missing.push(q.id);
+    }
   }
-  return Boolean(answers.typology && answers.floors);
+  return missing;
+}
+
+/** Conservative default for a single question so the user can keep moving. */
+export function applyQuestionDefault(
+  answers: HomeAnswers,
+  question: QuestionDef,
+): HomeAnswers {
+  const next: HomeAnswers = {
+    ...answers,
+    modifiers: { ...answers.modifiers },
+  };
+  if (question.id === "typology" && !next.typology) {
+    next.typology = "unknown";
+  } else if (question.id === "floors" && !next.floors) {
+    next.floors = 1;
+  } else if (question.id === "ageBand" && !next.ageBand) {
+    next.ageBand = "unknown";
+  } else if (question.modifierId && !next.modifiers[question.modifierId]) {
+    next.modifiers[question.modifierId] = "unknown";
+  }
+  return next;
+}
+
+/**
+ * Fill every unanswered visible question with cautious defaults
+ * (unknown / 1 floor) so scoring and navigation never stall.
+ */
+export function fillHomeDefaults(answers: HomeAnswers): HomeAnswers {
+  let next: HomeAnswers = {
+    ...answers,
+    modifiers: { ...answers.modifiers },
+  };
+  for (const q of visibleQuestions(next)) {
+    next = applyQuestionDefault(next, q);
+  }
+  if (!next.ageBand) next.ageBand = "unknown";
+  return next;
 }

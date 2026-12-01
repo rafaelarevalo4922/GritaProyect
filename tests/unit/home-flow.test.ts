@@ -50,6 +50,8 @@ describe("isHomeComplete", () => {
         deterioration: "no",
         previous_damage_unrepaired: "no",
         no_plans_or_permit: "yes",
+        hollow_poor_masonry: "no",
+        overhanging_upper_floors: "no",
       },
     };
     expect(isHomeComplete(complete)).toBe(true);

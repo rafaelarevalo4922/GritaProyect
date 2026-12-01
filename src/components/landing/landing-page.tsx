@@ -6,8 +6,11 @@ import { useTranslations } from "next-intl";
 import { CrackLine } from "@/components/brand/crack-line";
 import { Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
+import { AppHeader } from "@/components/layout/app-header";
+import { LandingDashboard } from "@/components/landing/landing-dashboard";
 import { MapLayerControls } from "@/components/map/map-layer-controls";
 import { MapLegend } from "@/components/map/map-legend";
+import { CitySwitcher } from "@/components/map/city-switcher";
 import { Link } from "@/i18n/navigation";
 import {
   DEFAULT_MAP_LAYER_PREFS,
@@ -37,24 +40,24 @@ export function LandingPage() {
   const [cells, setCells] = useState<MapCell[]>([]);
   const [cities, setCities] = useState<MapCity[]>([
     {
-      id: "lima",
-      name: "Lima",
-      countryCode: "PE",
-      center: { lat: -12.05, lng: -77.04 },
-      zoom: 12,
+      id: "all",
+      name: "All sample cities",
+      countryCode: "LATAM",
+      center: { lat: -12, lng: -75 },
+      zoom: 4,
     },
   ]);
-  const [cityId, setCityId] = useState("lima");
+  const [cityId, setCityId] = useState("all");
   const [city, setCity] = useState<MapCity | null>({
-    id: "lima",
-    name: "Lima",
-    countryCode: "PE",
-    center: { lat: -12.05, lng: -77.04 },
-    zoom: 12,
+    id: "all",
+    name: "All sample cities",
+    countryCode: "LATAM",
+    center: { lat: -12, lng: -75 },
+    zoom: 4,
   });
   const [isDemo, setIsDemo] = useState(true);
   const [hazardUrl, setHazardUrl] = useState<string | null>(
-    "/geo/hazard-pe.geojson",
+    "/geo/hazard-latam.geojson",
   );
   const [layerPrefs, setLayerPrefs] = useState<MapLayerPrefs>(
     DEFAULT_MAP_LAYER_PREFS,
@@ -68,6 +71,24 @@ export function LandingPage() {
     setLayerPrefs(next);
     saveMapLayerPrefs(next);
   }, []);
+
+  const selectCity = useCallback(
+    (id: string) => {
+      setCityId(id);
+      // Exploring a city must show homes cells — hazard alone can look empty
+      // when the previous prefs had Homes off.
+      setLayerPrefs((prev) => {
+        const next = {
+          ...prev,
+          showHomes: true,
+          showHazard: id === "all" ? prev.showHazard : true,
+        };
+        saveMapLayerPrefs(next);
+        return next;
+      });
+    },
+    [],
+  );
 
   useEffect(() => {
     void fetch(`/api/map/cells?city=${cityId}`)
@@ -87,7 +108,7 @@ export function LandingPage() {
           setCities(data.cities);
           setCity(
             data.cities.find((c) => c.id === cityId) ??
-              data.cities.find((c) => c.id === "lima") ??
+              data.cities.find((c) => c.id === "all") ??
               null,
           );
         },
@@ -98,66 +119,70 @@ export function LandingPage() {
 
   return (
     <div className="overflow-x-hidden bg-[var(--color-paper)] text-[var(--color-ink)]">
-      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-4 md:px-8">
-        <span className="font-[family-name:var(--font-heading)] text-lg font-bold tracking-tight text-[var(--color-paper)]">
-          {tCommon("brand")}
-        </span>
-        <Link
-          href="/check/location"
-          className="text-sm font-medium text-[var(--color-paper)]/90 underline-offset-4 hover:underline"
-        >
-          {tCommon("actions.startCheck")}
-        </Link>
-      </header>
+      <AppHeader darkZoneId="landing-dark" initialTone="dark" />
 
-      <section className="relative isolate min-h-[100svh] overflow-hidden bg-[var(--color-hero-night)] text-[var(--color-paper)]">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 70% 40%, #1a3a5c 0%, transparent 55%), linear-gradient(180deg, transparent 55%, #0b1c33 100%)",
-          }}
-          aria-hidden
-        />
-        <div className="relative mx-auto flex min-h-[100svh] max-w-[70rem] flex-col justify-end px-4 pb-16 pt-24 md:px-8 md:pb-20">
-          <p className="mb-3 font-[family-name:var(--font-heading)] text-sm uppercase tracking-[0.2em] text-[var(--color-paper)]/70">
-            {tCommon("brand")}
-          </p>
-          <h1 className="max-w-[18ch] font-[family-name:var(--font-heading)] text-[clamp(2.25rem,6vw,3.75rem)] font-bold leading-[1.05] tracking-tight">
-            {t("headline")}
-          </h1>
-          <p className="mt-4 max-w-[36ch] text-lg text-[var(--color-paper)]/85">
-            {t("sub")}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/check/location">
-              <Button type="button" className="min-w-[10rem]">
-                {tCommon("actions.startCheck")}
-              </Button>
-            </Link>
-            <Link href="/demo">
-              <Button
-                type="button"
-                variant="secondary"
-                className="min-w-[10rem] border-[var(--color-paper)]/30 bg-transparent text-[var(--color-paper)] hover:bg-[var(--color-paper)]/10"
-              >
-                {tCommon("actions.seeDemo")}
-              </Button>
-            </Link>
-          </div>
-          <div className="pointer-events-none absolute bottom-8 right-4 hidden opacity-80 md:block md:right-8">
-            <Mascot
-              className="h-16 w-16 text-[var(--color-paper)]/50"
-              title={t("easterEgg")}
+      {/* Dark band: hero + dashboard — sticky header stays night-toned while this is on screen */}
+      <div id="landing-dark" className="bg-[var(--color-hero-night)] text-[var(--color-paper)]">
+        <section className="relative isolate min-h-[100svh] overflow-hidden">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              background:
+                "radial-gradient(ellipse 80% 60% at 70% 40%, #1a3a5c 0%, transparent 55%), linear-gradient(180deg, transparent 55%, #0b1c33 100%)",
+            }}
+            aria-hidden
+          />
+          <div className="relative mx-auto flex min-h-[100svh] max-w-[70rem] flex-col justify-end px-4 pb-16 pt-[calc(var(--header-h)+4rem)] md:px-8 md:pb-20">
+            <p className="mb-3 font-[family-name:var(--font-heading)] text-sm uppercase tracking-[0.2em] text-[var(--color-paper)]/70">
+              {tCommon("brand")}
+            </p>
+            <h1 className="max-w-[18ch] font-[family-name:var(--font-heading)] text-[clamp(2.25rem,6vw,3.75rem)] font-bold leading-[1.05] tracking-tight">
+              {t("headline")}
+            </h1>
+            <p className="mt-4 max-w-[36ch] text-lg text-[var(--color-paper)]/85">
+              {t("sub")}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/check/location">
+                <Button type="button" className="min-w-[10rem]">
+                  {tCommon("actions.startCheck")}
+                </Button>
+              </Link>
+              <Link href="/demo">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="min-w-[10rem] border-[var(--color-paper)]/30 bg-transparent text-[var(--color-paper)] hover:bg-[var(--color-paper)]/10"
+                >
+                  {tCommon("actions.seeDemo")}
+                </Button>
+              </Link>
+              <Link href="/home">
+                <Button
+                  type="button"
+                  variant="tertiary"
+                  className="min-w-[10rem] text-[var(--color-paper)] hover:bg-white/10"
+                >
+                  {t("ctaDashboard")}
+                </Button>
+              </Link>
+            </div>
+            <div className="pointer-events-none absolute bottom-8 right-4 hidden opacity-80 md:block md:right-8">
+              <Mascot
+                className="h-16 w-16 text-[var(--color-paper)]/50"
+                title={t("easterEgg")}
+              />
+            </div>
+            <CrackLine
+              className="mt-10 max-w-xs text-[var(--color-paper)]/40"
+              animated
+              label={t("loadingLine")}
             />
           </div>
-          <CrackLine
-            className="mt-10 max-w-xs text-[var(--color-paper)]/40"
-            animated
-            label={t("loadingLine")}
-          />
-        </div>
-      </section>
+        </section>
+
+        <LandingDashboard />
+      </div>
 
       <section className="mx-auto max-w-[70rem] px-4 py-16 md:px-8 md:py-24">
         <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
@@ -216,25 +241,19 @@ export function LandingPage() {
             {t("mapTeaser.cta")}
           </Link>
         </div>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
-          <label className="text-sm">
-            <span className="sr-only">{t("mapTeaser.changeCity")}</span>
-            <select
-              className="min-h-[var(--touch-min)] rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)] px-3"
-              value={cityId}
-              data-testid="landing-city-switcher"
-              onChange={(e) => setCityId(e.target.value)}
-            >
-              {(cities.length ? cities : [{ id: "lima", name: "Lima" }]).map(
-                (c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ),
-              )}
-            </select>
-          </label>
+        <div className="mb-3 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
+          </div>
+          <CitySwitcher
+            cities={cities}
+            value={cityId}
+            onChange={selectCity}
+            testId="landing-city-switcher"
+          />
+          <p className="text-xs text-[var(--color-ink-muted)]">
+            {t("mapTeaser.multiCityHint")}
+          </p>
         </div>
         {city ? (
           <div>

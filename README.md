@@ -12,11 +12,15 @@ This is **not** a structural certificate. The app never says a home is "safe", "
 - **One-click demo:** `/demo` — Lima red template, no login.
 - **Default locale:** Spanish (`/es`), English at `/en`.
 
+## The problem
+
+Many families in seismic cities live in homes built without an engineer, often with floors added later. They see cracks and cannot tell a cosmetic crack from a dangerous one. An engineer's visit costs money, so they pay only if they know it is needed.
+
 ## How it works
 
 1. Pin an approximate area (≈100 m cell — never a street address).
 2. Answer illustrated home questions.
-3. Photograph cracks (coin for scale); confirm AI suggestions.
+3. Photograph cracks (bank or ID card for scale); confirm AI suggestions.
 4. Read green / yellow / red result with reasons, actions, share link + PDF.
 5. Optional: monitor cracks over time; explore the community map (k ≥ 5).
 
@@ -28,6 +32,23 @@ flowchart LR
   D --> E[Result / share / PDF]
   E --> F[Map + monitoring]
 ```
+
+## What Grieta is and is not
+
+| Is | Is not |
+| --- | --- |
+| A visual pre-diagnosis | A structural certificate |
+| A way to decide whether and how soon to call an engineer | A prediction of earthquakes |
+| Conservative: unknown answers never help | A replacement for a professional visit |
+
+All rule configs are `verified: false` until a civil engineer reviews them. The result screen shows a "pending review" banner.
+
+## Methodology
+
+- A pure scoring engine in `src/domain/` (no I/O, no dates, no randomness).
+- Screening rules are plain-language cards in `.kiro/specs/rules/` (38 cards). `npm run rules:build` compiles them into config, property tests, es/en strings and `src/content/methodology.generated.md`.
+- Red flags set a minimum level. The final level is the maximum of the base level and every minimum.
+- Public page: `/methodology`. Specs: `.kiro/specs/`.
 
 ## Stack
 
@@ -98,6 +119,10 @@ Register in Kiro via `.kiro/settings/mcp.json`. Sample questions:
 - “What hazard level is Lima at -12.046, -77.043?”
 - “Explain rule `crack_08_column_horizontal_fine`.”
 - “Which areas of Cochabamba have the highest share of red homes?” → `area_summary`
+
+## Third-party notices
+
+See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) (Lucide ISC, fonts OFL, data sources).
 
 ## Privacy
 

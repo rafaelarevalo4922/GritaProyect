@@ -31,6 +31,13 @@
     "whatItIs": "This is a rapid visual screening. It does not replace a structural engineer assessment.",
     "easterEgg": "Grietín peeking for Kiroween",
     "loadingLine": "Loading",
+    "ctaDashboard": "My homes",
+    "dashboard": {
+      "eyebrow": "Dashboard",
+      "title": "Your homes at a glance",
+      "sub": "Saved screening results on this device — open one or go to the full dashboard.",
+      "openFull": "Open dashboard"
+    },
     "how": {
       "title": "How it works",
       "sub": "Three short steps. Honest traffic-light result.",
@@ -47,7 +54,7 @@
       "step3": {
         "label": "Step 3",
         "title": "Photograph cracks",
-        "body": "Use a coin for scale. Confirm what the photo suggests before scoring."
+        "body": "Use a bank or ID card for scale (a coin also works). Confirm what the photo suggests before scoring."
       }
     },
     "means": {
@@ -58,11 +65,12 @@
     },
     "mapTeaser": {
       "title": "Neighborhood signal",
-      "sub": "Anonymized cells with enough homes to protect privacy. Built from demo screening data across Peru and Bolivia cities.",
+      "sub": "Anonymized cells with enough homes to protect privacy. Sample screening data across several LatAm cities — switch city or open All.",
       "cta": "Open the community map",
       "attribution": "© OpenStreetMap contributors",
       "sampleData": "Sample data",
-      "changeCity": "Change city"
+      "changeCity": "Change city",
+      "multiCityHint": "Shows every sample city at once. Search or tap a chip only if you want to zoom into one place. Real coverage grows with completed checks (k ≥ 5)."
     },
 
     "biz": {
@@ -158,6 +166,7 @@
       "noResults": "No results. Try a different search.",
       "outsideCoverage": "We'll use the most cautious setting for your area.",
       "next": "Next",
+      "missingSoilAlert": "Ground type was left blank — we set it to “I don't know” so you can continue.",
       "mapAttribution": "© OpenStreetMap contributors",
       "placeCard": {
         "title": "Detected area",
@@ -178,6 +187,9 @@
       "suggestionNo": "No, I'll choose",
       "floorsLabel": "How many floors?",
       "next": "Next",
+      "skipRest": "Skip remaining (use defaults)",
+      "skippedDefaultAlert": "We used a cautious default for this step so you can continue.",
+      "filledDefaultsAlert": "Blank answers were filled with cautious defaults so you can keep going.",
       "questions": {
         "typology": {
           "prompt": "What is the main wall material?",
@@ -719,7 +731,14 @@
   "map": {
     "title": "Community map",
     "subtitle": "Neighborhood screening levels — only areas with enough homes to protect privacy.",
-    "city": "City",
+    "city": "City or region",
+    "allCities": "All sample cities (LatAm+)",
+    "allCitiesShort": "Show all",
+    "cityChips": "Quick city picks",
+    "searchCity": "Find a city",
+    "searchCityPlaceholder": "Search Lima, Bogotá, Santiago…",
+    "searchCityEmpty": "No city matches that search.",
+    "multiCityHint": "Starts on all sample cities at once. Use search or chips only to zoom into one place. Real coverage grows with completed checks (k ≥ 5).",
     "filters": {
       "allLevels": "All levels",
       "allTypologies": "All building types"
@@ -786,6 +805,7 @@
   },
   "home": {
     "title": "My homes",
+    "subtitle": "Screening results saved on this device — open one to review level, confidence, and cracks.",
     "emptyTitle": "No homes yet",
     "emptyDescription": "Start a check to save your first result.",
     "startCheck": "Start a check",
@@ -808,6 +828,7 @@
     "demoBadge": "Demo",
     "removeDemo": "Remove demo",
     "confidence": "Confidence: {band}",
+    "index": "Index {value}",
     "savedLocally": "Saved on this device"
   },
   "settings": {

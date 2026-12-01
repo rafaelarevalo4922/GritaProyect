@@ -48,6 +48,26 @@ describe("EXIF GPS strip", () => {
   });
 });
 
+describe("image quality performance", () => {
+  it("laplacian on ~480px frame stays under 40ms", () => {
+    const w = 480;
+    const h = 360;
+    const data = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0; i < data.length; i += 4) {
+      const v = (i / 4) % 255;
+      data[i] = v;
+      data[i + 1] = v;
+      data[i + 2] = v;
+      data[i + 3] = 255;
+    }
+    const start = performance.now();
+    const variance = laplacianVariance(data, w, h);
+    const elapsed = performance.now() - start;
+    expect(variance).toBeGreaterThanOrEqual(0);
+    expect(elapsed).toBeLessThan(40);
+  });
+});
+
 describe("image quality", () => {
   it("flags a flat (blurry) image", () => {
     const w = 32;

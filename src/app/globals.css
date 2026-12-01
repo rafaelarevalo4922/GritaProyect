@@ -8,10 +8,14 @@
   color-scheme: light;
 }
 
-html,
+html {
+  max-width: 100vw;
+}
+
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip avoids sticky/fixed breakage that overflow-x:hidden can cause */
+  overflow-x: clip;
 }
 
 body {

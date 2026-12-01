@@ -102,6 +102,8 @@ From `docs/submission/FINAL_CHECKLIST.md` + `grieta-entrega/fuera-del-repo/`:
 | Catalog completeness years (`config/seismic.json` M6=1973, M7=1900) | **UNVERIFIED** | Placeholders; cite a PE/BO completeness study before `verified:true` |
 | Recurrence Poisson model | **PASS** (method) | Standard; display rounding + &lt;3 guard; does not change risk index |
 | Hazard GeoJSON (`public/geo/hazard-{pe,bo,latam}.geojson`) | **UNVERIFIED** | Land-clipped PE E.030-style bands + BO placeholder; not official annex / cadastral boundaries; built by `scripts/build-hazard-geo.ts` |
+| Extended map demo cities (EC/CL/CO/MX seeds) | **UNVERIFIED** | Sample vulnerability cells for map teaser; real signal still requires live k≥5 assessments |
+| Hazard GeoJSON EC/CL/CO/MX (`public/geo/hazard-{ec,cl,co,mx}.geojson`) | **UNVERIFIED** | Demo country bands + metro washes so city zoom is never blank; not official annex geometries |
 | Coastline demo (`public/geo/coastline-pe-demo.geojson`) | **UNVERIFIED** | Simplified PE coastline for coastal-km checks |
 | Tsunami event seed (`data/tsunami/ncei-pe-bo.json`) | **UNVERIFIED** | Curated NCEI-cited subset; not a full database export |
 

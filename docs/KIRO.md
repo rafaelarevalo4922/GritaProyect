@@ -4,15 +4,15 @@ Honest write-up for Kiroween 2026. Claims below map to `docs/DEVLOG.md` and file
 
 ## Surfaces used
 
-- **Specs** in `.kiro/specs/grieta/` and `.kiro/specs/grieta-launch/` (`requirements.md`, `design.md`, `tasks.md`) plus epic docs under `docs/epics/`.
+- **Specs** in `.kiro/specs/` (`grieta`, `grieta-accuracy`, `grieta-evidence`, `grieta-zone-report`, plus `rules/` and `countries/` cards) and epic docs under `docs/epics/`.
 - **Steering** in `.kiro/steering/` (`product`, `tech`, `structure`, `hackathon-rules`).
-- **Hooks** in `.kiro/hooks/` (domain PBT, config check, i18n/copy guard, rules-on-save, country-on-save, methodology-check, tasks→DEVLOG).
+- **Hooks** in `.kiro/hooks/` (8 files: `domain-pbt`, `config-check`, `messages-copy`, `check-a11y-review`, `rules-on-save`, `country-on-save`, `methodology-stale-check`, `tasks-devlog`).
 - **Rule / country cards** in `.kiro/specs/rules/*.md` and `.kiro/specs/countries/*.md` → `npm run rules:build` / `countries:build`.
 - **Custom agent**: Safety reviewer (`.kiro/agents/safety-reviewer.md`) — audits overclaiming before epic close.
 - **Property-based tests** under `tests/property/` (diagnose invariants, geo rounding, monitoring, generated rule props).
-- **MCP**: `packages/seismic-mcp` (stdio) registered in `.kiro/settings/mcp.json` with Context7 for library docs.
+- **MCP**: `packages/seismic-mcp` (stdio) registered in `.kiro/settings/mcp.json`. Context7 is listed there but disabled, and we did not use it.
 
-Implementation also used **Cursor** agents while keeping `.kiro/` as the source of truth (see DEVLOG tool column). Phase 1 epics 1–10 were largely built outside a live Kiro session; phase 2 multiplier work (13–15) is documented here so judges are not misled.
+Implementation was done with **Cursor** agents. `docs/DEVLOG.md` lists Cursor as the tool for every story so far, and no story is logged as built in Kiro IDE yet. We kept `.kiro/` (specs, steering, hooks, agent, MCP) as the source of truth. This write-up says so plainly so judges are not misled.
 
 ## Specs vs vibe coding (examples)
 
@@ -39,6 +39,10 @@ Four tools reuse app logic: `nearby_earthquakes`, `hazard_level`, `explain_rule`
 ## Property-based testing
 
 PBT covers design invariants (level monotonicity, growing never lowers level, grid rounding) plus generated rule props. Findings: none that unit tests missed yet at 1000 runs (see DEVLOG).
+
+## Live Kiro run
+
+PENDING: record the `rules-on-save` hook and a `seismic-mcp` call in Kiro IDE, then describe it here with the date and screenshots in `docs/media/`. Do not claim it before it happens.
 
 ## What was *not* built only in Kiro
 

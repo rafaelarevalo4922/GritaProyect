@@ -227,6 +227,101 @@ const BO_EAST = feature(
 const PE_FEATURES = [PE_Z4, PE_Z3, PE_Z2, PE_Z1];
 const BO_FEATURES = [BO_WEST, BO_EAST];
 
+/** Soft land blob around a metro so city zoom always has a visible hazard wash. */
+function metroZone(
+  level: number,
+  name: string,
+  source: string,
+  lat: number,
+  lng: number,
+  radiusDeg = 0.35,
+): Feature {
+  const ring: Ring = [];
+  const steps = 16;
+  for (let i = 0; i < steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    // Slightly oval, north-south stretched — stays near land for these inland/coast metros
+    ring.push([
+      lng + Math.cos(a) * radiusDeg * 0.85,
+      lat + Math.sin(a) * radiusDeg,
+    ]);
+  }
+  return feature(level, name, source, ring);
+}
+
+const EC_FEATURES: Feature[] = [
+  feature(4, "Ecuador costa / sierra (demo)", "config/countries/ec.json (unverified)", [
+    [-81.0, -1.5],
+    [-79.8, 0.8],
+    [-78.2, 1.2],
+    [-77.5, -0.5],
+    [-78.0, -2.5],
+    [-79.5, -3.5],
+    [-80.8, -2.8],
+    [-81.0, -1.5],
+  ]),
+  feature(3, "Ecuador oriente (demo)", "config/countries/ec.json (unverified)", [
+    [-77.5, -0.5],
+    [-78.2, 1.2],
+    [-76.5, 0.5],
+    [-75.5, -1.5],
+    [-76.2, -3.0],
+    [-78.0, -2.5],
+    [-77.5, -0.5],
+  ]),
+  metroZone(4, "Quito metro (demo)", "config/countries/ec.json (unverified)", -0.18, -78.47, 0.28),
+  metroZone(4, "Guayaquil metro (demo)", "config/countries/ec.json (unverified)", -2.17, -79.92, 0.3),
+];
+
+const CL_FEATURES: Feature[] = [
+  feature(3, "Chile centro-norte (demo)", "Demo zoning placeholder — UNVERIFIED", [
+    [-71.8, -32.5],
+    [-70.2, -32.8],
+    [-69.8, -34.5],
+    [-70.5, -35.2],
+    [-72.0, -34.8],
+    [-72.2, -33.2],
+    [-71.8, -32.5],
+  ]),
+  metroZone(3, "Santiago metro (demo)", "Demo zoning placeholder — UNVERIFIED", -33.45, -70.67, 0.4),
+];
+
+const CO_FEATURES: Feature[] = [
+  feature(3, "Colombia Andes / pacífico (demo)", "Demo zoning placeholder — UNVERIFIED", [
+    [-77.5, 1.0],
+    [-76.0, 6.5],
+    [-74.5, 8.0],
+    [-73.5, 5.5],
+    [-74.0, 2.5],
+    [-75.5, 0.5],
+    [-77.5, 1.0],
+  ]),
+  feature(2, "Colombia oriente (demo)", "Demo zoning placeholder — UNVERIFIED", [
+    [-73.5, 5.5],
+    [-74.5, 8.0],
+    [-72.0, 7.0],
+    [-70.5, 4.0],
+    [-71.5, 1.5],
+    [-74.0, 2.5],
+    [-73.5, 5.5],
+  ]),
+  metroZone(3, "Bogotá metro (demo)", "Demo zoning placeholder — UNVERIFIED", 4.71, -74.07, 0.35),
+  metroZone(3, "Medellín metro (demo)", "Demo zoning placeholder — UNVERIFIED", 6.25, -75.56, 0.32),
+];
+
+const MX_FEATURES: Feature[] = [
+  feature(3, "México centro (demo)", "Demo zoning placeholder — UNVERIFIED", [
+    [-100.5, 18.5],
+    [-98.5, 19.0],
+    [-97.8, 20.2],
+    [-98.8, 20.8],
+    [-100.2, 20.0],
+    [-100.8, 19.0],
+    [-100.5, 18.5],
+  ]),
+  metroZone(3, "Mexico City metro (demo)", "Demo zoning placeholder — UNVERIFIED", 19.43, -99.13, 0.4),
+];
+
 function writeCollection(file: string, col: Collection) {
   const out = path.join(process.cwd(), "public", "geo", file);
   mkdirSync(path.dirname(out), { recursive: true });
@@ -261,15 +356,66 @@ writeCollection("hazard-bo.geojson", {
   features: BO_FEATURES,
 });
 
+writeCollection("hazard-ec.geojson", {
+  type: "FeatureCollection",
+  properties: {
+    source: "Ecuador demo hazard bands + metro washes (UNVERIFIED)",
+    license: "Demo geometries for Grieta — not official annex",
+    countryCode: "EC",
+    verified: false,
+  },
+  features: EC_FEATURES,
+});
+
+writeCollection("hazard-cl.geojson", {
+  type: "FeatureCollection",
+  properties: {
+    source: "Chile demo hazard bands + Santiago metro (UNVERIFIED)",
+    license: "Demo geometries for Grieta — not official annex",
+    countryCode: "CL",
+    verified: false,
+  },
+  features: CL_FEATURES,
+});
+
+writeCollection("hazard-co.geojson", {
+  type: "FeatureCollection",
+  properties: {
+    source: "Colombia demo hazard bands + Bogotá/Medellín metros (UNVERIFIED)",
+    license: "Demo geometries for Grieta — not official annex",
+    countryCode: "CO",
+    verified: false,
+  },
+  features: CO_FEATURES,
+});
+
+writeCollection("hazard-mx.geojson", {
+  type: "FeatureCollection",
+  properties: {
+    source: "Mexico demo hazard band + CDMX metro (UNVERIFIED)",
+    license: "Demo geometries for Grieta — not official annex",
+    countryCode: "MX",
+    verified: false,
+  },
+  features: MX_FEATURES,
+});
+
 writeCollection("hazard-latam.geojson", {
   type: "FeatureCollection",
   properties: {
     source:
-      "Combined PE (E.030-2018 simplified) + BO (placeholder) hazard bands for regional map view",
+      "Combined LatAm demo hazard: PE E.030-style + BO/EC/CL/CO/MX placeholders and metro washes",
     license:
-      "Demo composite; see hazard-pe.geojson and hazard-bo.geojson for per-country notes",
-    countryCode: ["PE", "BO"],
+      "Demo composite; PE/BO notes in hazard-pe/bo; other countries UNVERIFIED placeholders",
+    countryCode: ["PE", "BO", "EC", "CL", "CO", "MX"],
     verified: false,
   },
-  features: [...PE_FEATURES, ...BO_FEATURES],
+  features: [
+    ...PE_FEATURES,
+    ...BO_FEATURES,
+    ...EC_FEATURES,
+    ...CL_FEATURES,
+    ...CO_FEATURES,
+    ...MX_FEATURES,
+  ],
 });

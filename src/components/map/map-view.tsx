@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { MapLegend } from "@/components/map/map-legend";
 import { MapLayerControls } from "@/components/map/map-layer-controls";
+import { CitySwitcher } from "@/components/map/city-switcher";
 import { loadLocationDraft } from "@/lib/check/draft-store";
 import {
   DEFAULT_MAP_LAYER_PREFS,
@@ -55,7 +56,7 @@ export function MapView() {
   const tErrors = useTranslations("errors");
 
   const [cities, setCities] = useState<MapCity[]>([]);
-  const [cityId, setCityId] = useState("lima");
+  const [cityId, setCityId] = useState("all");
   const [level, setLevel] = useState<Level | "all">("all");
   const [typology, setTypology] = useState<Typology | "all">("all");
   const [cells, setCells] = useState<MapCell[]>([]);
@@ -84,6 +85,20 @@ export function MapView() {
   const updateLayers = useCallback((next: MapLayerPrefs) => {
     setLayerPrefs(next);
     saveMapLayerPrefs(next);
+  }, []);
+
+  const selectCity = useCallback((id: string) => {
+    setCityId(id);
+    setSelected(null);
+    setLayerPrefs((prev) => {
+      const next = {
+        ...prev,
+        showHomes: true,
+        showHazard: id === "all" ? prev.showHazard : true,
+      };
+      saveMapLayerPrefs(next);
+      return next;
+    });
   }, []);
 
   const load = useCallback(async () => {
@@ -141,36 +156,35 @@ export function MapView() {
   return (
     <AppShell>
       <div className="mx-auto w-full max-w-[var(--content-max)] overflow-x-hidden px-0 sm:px-0">
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-3 px-4 pt-2">
-          <div>
-            <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[var(--color-ink)]">
-              {t("title")}
-            </h1>
-            <p className="text-sm text-[var(--color-ink-muted)]">{t("subtitle")}</p>
+        <div className="mb-3 space-y-3 px-4 pt-2">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[var(--color-ink)]">
+                {t("title")}
+              </h1>
+              <p className="text-sm text-[var(--color-ink-muted)]">
+                {t("subtitle")}
+              </p>
+            </div>
           </div>
-          <label className="text-sm">
-            <span className="mb-1 block text-[var(--color-ink-muted)]">
-              {t("city")}
-            </span>
-            <select
-              className="min-h-[var(--touch-min)] rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)] px-3"
-              value={cityId}
-              data-testid="city-switcher"
-              onChange={(e) => {
-                setCityId(e.target.value);
-                setSelected(null);
-              }}
-            >
-              {(cities.length
+          <CitySwitcher
+            cities={
+              cities.length
                 ? cities
-                : [{ id: "lima", name: "Lima" }]
-              ).map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
+                : [
+                    {
+                      id: "all",
+                      name: "All sample cities",
+                      countryCode: "LATAM",
+                      center: { lat: -12, lng: -75 },
+                      zoom: 4,
+                    },
+                  ]
+            }
+            value={cityId}
+            onChange={selectCity}
+          />
+          <p className="text-xs text-[var(--color-ink-muted)]">{t("multiCityHint")}</p>
         </div>
 
         <div className="mb-2 flex flex-wrap items-center gap-2 px-4 pb-1">

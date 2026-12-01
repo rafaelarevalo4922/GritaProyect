@@ -31,7 +31,7 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--color-line)] bg-[var(--color-paper-raised)]/95 shadow-[var(--shadow-2)] backdrop-blur md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--color-line)] bg-[var(--color-paper-raised)]/92 shadow-[var(--shadow-2)] backdrop-blur-md md:hidden"
       aria-label={t("primary")}
     >
       <ul className="relative mx-auto flex h-[var(--bottom-nav-h)] max-w-[var(--content-max)] items-stretch">
@@ -52,7 +52,7 @@ export function BottomNav() {
               <Link
                 href={item.href}
                 className={[
-                  "flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold",
+                  "flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors duration-[var(--duration-fast)]",
                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-focus-ring)]",
                   active
                     ? "text-[var(--color-brand)]"
@@ -60,12 +60,21 @@ export function BottomNav() {
                 ].join(" ")}
                 aria-current={active ? "page" : undefined}
               >
-                <Icon
-                  size={20}
-                  strokeWidth={1.75}
-                  aria-hidden
-                  className={active ? "opacity-100" : "opacity-80"}
-                />
+                <span
+                  className={[
+                    "flex h-8 w-8 items-center justify-center rounded-full transition-[background-color,transform] duration-[var(--duration-med)] ease-[var(--ease-out)]",
+                    active
+                      ? "bg-[var(--color-brand-soft)] scale-105"
+                      : "bg-transparent",
+                  ].join(" ")}
+                >
+                  <Icon
+                    size={20}
+                    strokeWidth={1.75}
+                    aria-hidden
+                    className={active ? "opacity-100" : "opacity-80"}
+                  />
+                </span>
                 {t(item.key)}
               </Link>
             </li>

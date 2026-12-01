@@ -329,7 +329,46 @@ export function LocationStep() {
     );
   }
 
-  const canContinue = Boolean(soil);
+  const [alertMsg, setAlertMsg] = useState<string | null>(null);
+  const [navigating, setNavigating] = useState(false);
+
+  function continueToHome() {
+    if (navigating) return;
+    let nextSoil = soil;
+    if (!nextSoil) {
+      nextSoil = "unknown";
+      setSoil("unknown");
+      setAlertMsg(tLoc("missingSoilAlert"));
+    }
+    setNavigating(true);
+    const city =
+      place?.city ?? hazard?.city ?? (lat < -15 ? "Cochabamba" : "Lima");
+    const countryCode =
+      place?.countryCode ??
+      hazard?.countryCode ??
+      (lat < -15 ? "BO" : "PE");
+    // Persist before leave so score path sees soil even if effect hasn't run.
+    saveLocationDraft({
+      lat: roundCoord(lat),
+      lng: roundCoord(lng),
+      soil: nextSoil,
+      label: place?.label,
+      street: place?.street,
+      neighbourhood: place?.neighbourhood,
+      hazardLevel: hazard?.level,
+      hazardSource: hazard?.source,
+      hazardAttribution: hazard?.attribution,
+      city,
+      country: place?.country,
+      countryCode,
+      gridCellId: gridCellId(lat, lng),
+      updatedAt: new Date().toISOString(),
+    });
+    startTransition(() => {
+      router.push("/check/home");
+    });
+    window.setTimeout(() => setNavigating(false), 8000);
+  }
 
   return (
     <AppShell showNav={false}>
@@ -343,6 +382,14 @@ export function LocationStep() {
         <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[var(--color-ink)]">
           {tLoc("title")}
         </h1>
+        {alertMsg ? (
+          <p
+            className="rounded-[var(--radius-md)] border border-[var(--color-level-amber)]/40 bg-[var(--color-level-amber-bg)] px-3 py-2 text-sm text-[var(--color-level-amber)]"
+            role="alert"
+          >
+            {alertMsg}
+          </p>
+        ) : null}
 
         <div className="flex flex-col gap-3">
           <label className="text-sm font-medium" htmlFor="geocode-search">
@@ -498,7 +545,10 @@ export function LocationStep() {
           legend={tLoc("soilLegend")}
           options={soilOptions}
           value={soil}
-          onChange={(v) => setSoil(v as Soil)}
+          onChange={(v) => {
+            setAlertMsg(null);
+            setSoil(v as Soil);
+          }}
           columns={2}
         />
 
@@ -511,10 +561,8 @@ export function LocationStep() {
           </Link>
           <Button
             className="flex-1"
-            disabled={!canContinue}
-            onClick={() => {
-              router.push("/check/home");
-            }}
+            disabled={navigating}
+            onClick={continueToHome}
           >
             {tLoc("next")}
           </Button>

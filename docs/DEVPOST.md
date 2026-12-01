@@ -6,13 +6,32 @@
 
 ## Description
 
-Grieta helps households in seismic Latin America who live in self-built or informal construction. In about five minutes they pin an approximate area, answer illustrated questions, photograph cracks (coin for scale), and receive a green / yellow / red pre-diagnosis with reasons, actions, an optional X-ray house illustration, and a shareable PDF. The app never claims a home is “safe” or “certified.”
+Grieta helps households in seismic Latin America who live in self-built or informal construction. In about five minutes they pin an approximate area, answer illustrated questions, photograph cracks (a bank or ID card for scale), and receive a green / yellow / red pre-diagnosis with reasons, actions, an optional X-ray house illustration, and a shareable PDF. The app never claims a home is “safe” or “certified.”
 
 A community map shows anonymized neighborhood cells (k ≥ 5). Families can monitor cracks over time; professionals receive consented leads with a report link (city + level only). Scoring rules live as Markdown cards compiled into config, tests, i18n, and methodology. Institutions can query the same logic through `seismic-mcp`.
 
 ## Built with
 
 Next.js 15 · TypeScript · Tailwind · Supabase · Leaflet/OSM · USGS · Vitest · fast-check · Playwright · next-intl · @react-pdf/renderer · Kiro specs/hooks/steering · seismic-mcp · (optional) OpenAI vision
+
+## Inspiration
+
+In seismic cities across Latin America, many families live in homes built without an engineer, often with floors added later. They see cracks but cannot tell whether they matter, and they pay for an engineer only if they know it is needed.
+
+## Challenges
+
+Being useful without overclaiming: separating what science can estimate (hazard, scenarios) from what it cannot (prediction), measuring cracks from phone photos with a bank card for scale, and staying conservative inside a 5-minute flow.
+
+## What we learned
+
+- Writing rules as plain-language cards keeps docs, tests and code in sync (38 cards compiled by `npm run rules:build`).
+- A forbidden-word check on result, report and landing text keeps copy honest.
+- Property tests state what the engine must never do. At 1,000 runs they found no counterexample yet.
+- Most implementation used Cursor. `.kiro/` holds the specs, steering, hooks, agent and MCP server. See `docs/KIRO.md`.
+
+## What's next
+
+Civil engineer review of every rule, more countries through country cards, a professional directory and municipal dashboards.
 
 ## How to try
 

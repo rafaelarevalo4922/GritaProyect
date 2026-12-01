@@ -51,13 +51,26 @@ export async function processImageFile(
   ctx.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
 
-  const imageData = ctx.getImageData(0, 0, width, height);
-  const quality = assessQuality(
-    imageData.data,
-    width,
-    height,
-    thresholds,
-  );
+  // Quality on a downsampled frame — Laplacian on full ≤2000px stalls the UI.
+  const qualityMaxEdge = 480;
+  const qScale = Math.min(1, qualityMaxEdge / Math.max(width, height));
+  let qWidth = width;
+  let qHeight = height;
+  let qData: Uint8ClampedArray;
+  if (qScale < 1) {
+    qWidth = Math.max(1, Math.round(width * qScale));
+    qHeight = Math.max(1, Math.round(height * qScale));
+    const sample = document.createElement("canvas");
+    sample.width = qWidth;
+    sample.height = qHeight;
+    const sctx = sample.getContext("2d");
+    if (!sctx) throw new Error("Canvas 2D unavailable");
+    sctx.drawImage(canvas, 0, 0, qWidth, qHeight);
+    qData = sctx.getImageData(0, 0, qWidth, qHeight).data;
+  } else {
+    qData = ctx.getImageData(0, 0, width, height).data;
+  }
+  const quality = assessQuality(qData, qWidth, qHeight, thresholds);
 
   const blob: Blob = await new Promise((resolve, reject) => {
     canvas.toBlob(
