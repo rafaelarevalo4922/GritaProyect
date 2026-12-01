@@ -17,7 +17,7 @@ const DEFAULTS: FeatureFlags = {
   prosDirectory: true,
   liveOverlay: false,
   realAI: false,
-  countryEC: false,
+  countryEC: true,
   xrayView: true,
 };
 
@@ -82,6 +82,6 @@ export function getPublicFeatures(): FeatureFlags {
     institutionalView: false,
     liveOverlay: false,
     realAI: false,
-    countryEC: false,
+    countryEC: true,
   };
 }

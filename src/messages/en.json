@@ -75,21 +75,22 @@
 
     "biz": {
       "title": "For professionals and institutions",
-      "sub": "Indicative pricing — conversation starters, not quotes.",
+      "sub": "An example of how Grieta could be funded or create value later. The app is free today — nothing is charged.",
+      "note": "Sample figures for partner conversations — not active prices or a quote.",
       "engineers": {
         "title": "Engineers and contractors",
         "body": "Qualified review requests with a shared report link — city and level only.",
-        "price": "From ~$29 / qualified lead (indicative)"
+        "price": "Future example: from ~$29 / qualified lead"
       },
       "finance": {
         "title": "Microfinance and brands",
         "body": "Know which homes need attention before you finance upgrades.",
-        "price": "Pilot packs from ~$500 / month (indicative)"
+        "price": "Future example: pilot packs from ~$500 / month"
       },
       "cities": {
         "title": "Municipalities",
         "body": "Anonymized vulnerability map for neighborhoods with k ≥ 5 homes.",
-        "price": "City pilots from ~$2,000 (indicative)"
+        "price": "Future example: city pilots from ~$2,000"
       },
       "contact": "Contact us:"
     },

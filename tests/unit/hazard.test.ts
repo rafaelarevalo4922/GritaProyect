@@ -49,12 +49,34 @@ describe("HazardProvider", () => {
     expect(zone?.level).toBe(2);
   });
 
-  it("outside PE/BO → conservative default level 4", () => {
+  it("outside mapped LatAm → conservative default level 4", () => {
     const chained = getHazardProvider();
     const hit = chained.resolve(0, 0);
     expect(hit.source).toBe("conservative_default");
     expect(hit.level).toBe(4);
     expect(hit.attribution.toLowerCase()).toContain("cauteloso");
+  });
+
+  it("resolves Santiago via city table or country zone", () => {
+    const chained = getHazardProvider();
+    const hit = chained.resolve(-33.45, -70.67);
+    expect(["city_table", "country_zone"]).toContain(hit.source);
+    expect(hit.level).toBeGreaterThanOrEqual(3);
+    expect(hit.countryCode).toBe("CL");
+  });
+
+  it("resolves Bogotá via city table or country zone", () => {
+    const chained = getHazardProvider();
+    const hit = chained.resolve(4.71, -74.07);
+    expect(["city_table", "country_zone"]).toContain(hit.source);
+    expect(hit.countryCode).toBe("CO");
+  });
+
+  it("resolves Mexico City via city table or country zone", () => {
+    const chained = getHazardProvider();
+    const hit = chained.resolve(19.43, -99.13);
+    expect(["city_table", "country_zone"]).toContain(hit.source);
+    expect(hit.countryCode).toBe("MX");
   });
 
   it("ConservativeDefault always returns level 4", () => {

@@ -81,6 +81,27 @@ const COUNTRY_BBOXES: CountryBBox[] = [
     minLng: -81.1,
     maxLng: -75.1,
   },
+  {
+    countryCode: "CL",
+    minLat: -56.0,
+    maxLat: -17.5,
+    minLng: -76.0,
+    maxLng: -66.0,
+  },
+  {
+    countryCode: "CO",
+    minLat: -4.3,
+    maxLat: 12.5,
+    minLng: -79.1,
+    maxLng: -66.8,
+  },
+  {
+    countryCode: "MX",
+    minLat: 14.5,
+    maxLat: 32.7,
+    minLng: -118.5,
+    maxLng: -86.5,
+  },
 ];
 
 function loadOptionalGrid(country: string): HazardGrid | null {
@@ -102,9 +123,9 @@ function loadCountryFile(cc: string): CountryConfig {
   return countryConfigSchema.parse(JSON.parse(readFileSync(file, "utf8")));
 }
 
-/** Active country codes based on feature flags. */
+/** Active country codes based on feature flags + shipped country cards. */
 export function activeCountryCodes(): string[] {
-  const codes = ["pe", "bo"];
+  const codes = ["pe", "bo", "cl", "co", "mx"];
   if (getFeatures().countryEC) codes.push("ec");
   return codes;
 }
@@ -165,6 +186,32 @@ export function countryZoneLevel(
       level,
       attribution:
         "Zonificación sísmica Ecuador (aproximación regional — pendiente revisión)",
+    };
+  }
+  if (countryCode === "CL") {
+    // Coast / west often higher; inland valleys slightly lower (placeholder).
+    const level: HazardLevel = lng <= -71.2 ? 4 : 3;
+    return {
+      level,
+      attribution:
+        "Zonificación sísmica Chile (aproximación regional — pendiente revisión)",
+    };
+  }
+  if (countryCode === "CO") {
+    const level: HazardLevel = lng <= -74.5 ? 3 : 2;
+    return {
+      level,
+      attribution:
+        "Zonificación sísmica Colombia (aproximación regional — pendiente revisión)",
+    };
+  }
+  if (countryCode === "MX") {
+    // Pacific / south-central typically higher than northeast (placeholder).
+    const level: HazardLevel = lat <= 21 ? 3 : 2;
+    return {
+      level,
+      attribution:
+        "Zonificación sísmica México (aproximación regional — pendiente revisión)",
     };
   }
   return null;
@@ -251,7 +298,7 @@ export class CityTableHazardProvider implements HazardProvider {
 }
 
 /**
- * Fallback when inside PE/BO/EC but far from a listed city.
+ * Fallback when inside a mapped country but far from a listed city.
  * Avoids showing "outside coverage → 4" for every rural pin in-country.
  */
 export class CountryZoneHazardProvider implements HazardProvider {
@@ -270,7 +317,7 @@ export class CountryZoneHazardProvider implements HazardProvider {
   }
 }
 
-/** Last resort outside PE/BO/EC mapped area. */
+/** Last resort outside mapped LatAm countries. */
 export class ConservativeDefaultHazardProvider implements HazardProvider {
   resolve(lat: number, lng: number): HazardResult {
     void lat;
@@ -279,7 +326,7 @@ export class ConservativeDefaultHazardProvider implements HazardProvider {
       level: 4,
       source: "conservative_default",
       attribution:
-        "Fuera de la cobertura mapeada (PE/BO) — usamos el ajuste más cauteloso",
+        "Fuera de la cobertura mapeada (PE/BO/EC/CL/CO/MX) — usamos el ajuste más cauteloso",
       licenseNote: "Sin raster comercial en este fallback",
     };
   }

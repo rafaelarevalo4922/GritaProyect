@@ -8,7 +8,6 @@ import { ChoiceCardGroup, type ChoiceOption } from "@/components/ui/choice-card"
 import { CheckStepHeader } from "@/components/check/check-step-header";
 import { Stepper } from "@/components/ui/stepper";
 import { Disclaimer } from "@/components/ui/disclaimer";
-import { Toast } from "@/components/ui/toast";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   HOME_QUESTIONS,
@@ -80,7 +79,6 @@ function fromModifierAnswer(
   return "unknown";
 }
 
-const AUTO_ADVANCE_MS = 280;
 const NAV_WATCHDOG_MS = 8000;
 
 export function HomeWizard() {
@@ -96,13 +94,8 @@ export function HomeWizard() {
   const [questionId, setQuestionId] = useState<QuestionId>("typology");
   const [hydrated, setHydrated] = useState(false);
   const [navigating, setNavigating] = useState(false);
-  const [undoOpen, setUndoOpen] = useState(false);
-  const [undoQuestionId, setUndoQuestionId] = useState<QuestionId | null>(
-    null,
-  );
   const [alertMsg, setAlertMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const advanceTimer = useRef<number | null>(null);
   const navWatchdog = useRef<number | null>(null);
   /** Avoid stale closures when advancing right after a selection. */
   const answersRef = useRef(answers);
@@ -110,7 +103,6 @@ export function HomeWizard() {
 
   useEffect(() => {
     return () => {
-      if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
       if (navWatchdog.current) window.clearTimeout(navWatchdog.current);
     };
   }, []);
@@ -197,27 +189,8 @@ export function HomeWizard() {
     beginNavigate("/check/cracks");
   }
 
-  function scheduleAdvance(from: HomeAnswers, fromQuestion: QuestionId) {
-    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
-    setUndoQuestionId(fromQuestion);
-    setUndoOpen(true);
-    advanceTimer.current = window.setTimeout(() => {
-      goNext(from);
-      advanceTimer.current = null;
-    }, AUTO_ADVANCE_MS);
-  }
-
-  function undoAutoAdvance() {
-    if (advanceTimer.current) {
-      window.clearTimeout(advanceTimer.current);
-      advanceTimer.current = null;
-    }
-    if (undoQuestionId) goTo(undoQuestionId);
-    setUndoOpen(false);
-    setUndoQuestionId(null);
-  }
-
-  function applyChoiceAndMaybeAdvance(value: string) {
+  /** Select an answer only — never auto-advance; user must tap Next. */
+  function applyChoice(value: string) {
     setAlertMsg(null);
     if (current.id === "typology") {
       const typology = value as Typology;
@@ -233,7 +206,6 @@ export function HomeWizard() {
       next.modifiers = rest;
       setAnswers(next);
       answersRef.current = next;
-      // Stay on typology until user taps Next (list of visibles may change).
       return;
     }
     if (current.id === "ageBand") {
@@ -243,7 +215,6 @@ export function HomeWizard() {
       };
       setAnswers(next);
       answersRef.current = next;
-      scheduleAdvance(next, current.id);
       return;
     }
     const q = HOME_QUESTIONS.find((x) => x.id === current.id);
@@ -258,7 +229,6 @@ export function HomeWizard() {
     };
     setAnswers(next);
     answersRef.current = next;
-    scheduleAdvance(next, current.id);
   }
 
   function goBack() {
@@ -301,11 +271,6 @@ export function HomeWizard() {
 
   function advanceFromNextButton() {
     if (navigating) return;
-    if (advanceTimer.current) {
-      window.clearTimeout(advanceTimer.current);
-      advanceTimer.current = null;
-    }
-    setUndoOpen(false);
 
     let snapshot = answersRef.current;
     const answered =
@@ -331,11 +296,6 @@ export function HomeWizard() {
 
   function skipRemaining() {
     if (navigating) return;
-    if (advanceTimer.current) {
-      window.clearTimeout(advanceTimer.current);
-      advanceTimer.current = null;
-    }
-    setUndoOpen(false);
     const filled = fillHomeDefaults(answersRef.current);
     setAnswers(filled);
     answersRef.current = filled;
@@ -481,7 +441,7 @@ export function HomeWizard() {
             legendClassName="sr-only"
             options={options}
             value={selectedValue}
-            onChange={applyChoiceAndMaybeAdvance}
+            onChange={applyChoice}
           />
         )}
 
@@ -549,14 +509,6 @@ export function HomeWizard() {
           </Button>
         </div>
       </div>
-      <Toast
-        open={undoOpen}
-        message={tCommon("autoAdvanced")}
-        actionLabel={tCommon("actions.undo")}
-        onAction={undoAutoAdvance}
-        onClose={() => setUndoOpen(false)}
-        durationMs={3500}
-      />
     </AppShell>
   );
 }

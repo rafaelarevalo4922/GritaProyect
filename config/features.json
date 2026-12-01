@@ -5,6 +5,6 @@
   "prosDirectory": true,
   "liveOverlay": false,
   "realAI": false,
-  "countryEC": false,
+  "countryEC": true,
   "xrayView": true
 }

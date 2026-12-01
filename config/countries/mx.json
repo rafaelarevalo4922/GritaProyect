@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [
+    "Mexico seismic zoning (placeholder mapping — pending engineer review)"
+  ],
+  "note": "Placeholder values pending review by a civil engineer",
+  "countryCode": "MX",
+  "name": "Mexico",
+  "civilDefenseUrl": "https://www.gob.mx/cenapred",
+  "coastalKm": 20,
+  "tsunamiInfoUrl": "https://www.gob.mx/cenapred",
+  "currency": "MXN",
+  "localeDefault": "es",
+
+  "cities": {
+    "Mexico City": {
+      "hazardLevel": 3,
+      "lat": 19.43,
+      "lng": -99.13
+    }
+  }
+}

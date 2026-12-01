@@ -10,10 +10,10 @@ export type MapLayerPrefs = {
 
 export const MAP_LAYER_STORAGE_KEY = "grieta.mapLayers.v1";
 
-/** Landing + community defaults: Homes ON, Hazard OFF (R52 / clean first paint). */
+/** Landing + community defaults: Homes ON, Hazard ON so zone danger is visible. */
 export const DEFAULT_MAP_LAYER_PREFS: MapLayerPrefs = {
   showHomes: true,
-  showHazard: false,
+  showHazard: true,
 };
 
 export function loadMapLayerPrefs(

@@ -75,21 +75,22 @@
 
     "biz": {
       "title": "Para profesionales e instituciones",
-      "sub": "Precios indicativos — punto de partida, no cotización.",
+      "sub": "Ejemplo de cómo Grieta podría financiarse o generar valor más adelante. Hoy la app es gratuita: no se cobra nada.",
+      "note": "Cifras de ejemplo para conversar con posibles aliados — no son tarifas activas ni una cotización.",
       "engineers": {
         "title": "Ingenieros y contratistas",
         "body": "Solicitudes de revisión calificadas con enlace al informe — solo ciudad y nivel.",
-        "price": "Desde ~$29 / lead calificado (indicativo)"
+        "price": "Ejemplo futuro: desde ~$29 / lead calificado"
       },
       "finance": {
         "title": "Microfinanzas y marcas",
         "body": "Saber qué casas necesitan atención antes de financiar mejoras.",
-        "price": "Pilotos desde ~$500 / mes (indicativo)"
+        "price": "Ejemplo futuro: pilotos desde ~$500 / mes"
       },
       "cities": {
         "title": "Municipalidades",
         "body": "Mapa de vulnerabilidad anonimizado para barrios con k ≥ 5 casas.",
-        "price": "Pilotos de ciudad desde ~$2.000 (indicativo)"
+        "price": "Ejemplo futuro: pilotos de ciudad desde ~$2.000"
       },
       "contact": "Escríbenos:"
     },

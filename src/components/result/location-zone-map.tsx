@@ -50,11 +50,23 @@ export function LocationZoneMap({
     const name = (city ?? "").toLowerCase();
     if (name.includes("cochabamba")) return "cochabamba";
     if (name.includes("arequipa")) return "arequipa";
+    if (name.includes("trujillo")) return "trujillo";
+    if (name.includes("cusco") || name.includes("cuzco")) return "cusco";
     if (name.includes("la paz")) return "la_paz";
     if (name.includes("santa cruz")) return "santa_cruz";
     if (name.includes("quito")) return "quito";
     if (name.includes("guayaquil")) return "guayaquil";
-    if ((countryCode ?? "").toUpperCase() === "BO") return "cochabamba";
+    if (name.includes("santiago")) return "santiago";
+    if (name.includes("bogot")) return "bogota";
+    if (name.includes("medell")) return "medellin";
+    if (name.includes("mexico") || name.includes("méxico") || name.includes("cdmx"))
+      return "mexico_city";
+    const cc = (countryCode ?? "").toUpperCase();
+    if (cc === "BO") return "cochabamba";
+    if (cc === "EC") return "quito";
+    if (cc === "CL") return "santiago";
+    if (cc === "CO") return "bogota";
+    if (cc === "MX") return "mexico_city";
     return "lima";
   }, [city, countryCode]);
 

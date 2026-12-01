@@ -29,25 +29,22 @@ export type HistoryCatalog = {
 
 let cached: HistoryCatalog | null | undefined;
 
+const CATALOG_CANDIDATES = ["usgs-m5-latam.json", "usgs-m5-pe-bo.json"] as const;
+
 export function loadQuakeHistoryCatalog(): HistoryCatalog | null {
   if (cached !== undefined) return cached;
-  const file = path.join(
-    process.cwd(),
-    "data",
-    "quake-history",
-    "usgs-m5-pe-bo.json",
-  );
-  if (!existsSync(file)) {
-    cached = null;
-    return null;
+  for (const name of CATALOG_CANDIDATES) {
+    const file = path.join(process.cwd(), "data", "quake-history", name);
+    if (!existsSync(file)) continue;
+    try {
+      cached = JSON.parse(readFileSync(file, "utf8")) as HistoryCatalog;
+      return cached;
+    } catch {
+      continue;
+    }
   }
-  try {
-    cached = JSON.parse(readFileSync(file, "utf8")) as HistoryCatalog;
-    return cached;
-  } catch {
-    cached = null;
-    return null;
-  }
+  cached = null;
+  return null;
 }
 
 /** Reset module cache (tests). */

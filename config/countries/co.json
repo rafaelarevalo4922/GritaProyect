@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0",
+  "verified": false,
+  "reviewedBy": null,
+  "sources": [
+    "Colombia seismic zoning (placeholder mapping — pending engineer review)"
+  ],
+  "note": "Placeholder values pending review by a civil engineer",
+  "countryCode": "CO",
+  "name": "Colombia",
+  "civilDefenseUrl": "https://portal.gestiondelriesgo.gov.co/",
+  "coastalKm": 20,
+  "tsunamiInfoUrl": "https://portal.gestiondelriesgo.gov.co/",
+  "currency": "COP",
+  "localeDefault": "es",
+
+  "cities": {
+    "Bogotá": {
+      "hazardLevel": 3,
+      "lat": 4.71,
+      "lng": -74.07
+    },
+    "Medellín": {
+      "hazardLevel": 3,
+      "lat": 6.25,
+      "lng": -75.56
+    }
+  }
+}

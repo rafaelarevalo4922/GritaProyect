@@ -1,6 +1,6 @@
 /**
- * Build local USGS historical catalog for PE/BO (+ 300 km), M≥5, 1900→endtime.
- * Epic 20.1 — deterministic for a fixed endtime.
+ * Build local USGS historical catalog for LatAm demo coverage (M≥5, 1900→endtime).
+ * Covers PE/BO/EC/CL/CO/MX map cities + ~300 km margin.
  *
  * Usage:
  *   npx tsx scripts/data/build-quake-history.ts [--endtime=2020-12-31]
@@ -11,14 +11,16 @@ import path from "path";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "data", "quake-history");
-const OUT_FILE = path.join(OUT_DIR, "usgs-m5-pe-bo.json");
+const OUT_FILE = path.join(OUT_DIR, "usgs-m5-latam.json");
+/** Keep legacy filename in sync for older loaders. */
+const LEGACY_OUT_FILE = path.join(OUT_DIR, "usgs-m5-pe-bo.json");
 
-/** Bounding box covering Peru + Bolivia + ~300 km margin. */
+/** Bounding box covering LatAm demo countries + margin. */
 const BBOX = {
-  minlatitude: -23.5,
-  maxlatitude: 1.5,
-  minlongitude: -86.5,
-  maxlongitude: -56.5,
+  minlatitude: -40.0,
+  maxlatitude: 25.0,
+  minlongitude: -105.0,
+  maxlongitude: -55.0,
 };
 
 type CatalogEvent = {
@@ -154,7 +156,7 @@ export async function buildCatalog(opts: {
   return {
     provenance: {
       source: "USGS FDSN Event",
-      query: "fdsnws/event/1/query bbox PE+BO+300km minmagnitude=5",
+      query: "fdsnws/event/1/query bbox LatAm(PE/BO/EC/CL/CO/MX)+margin minmagnitude=5",
       minmagnitude: 5,
       starttime,
       endtime: opts.endtime,
@@ -171,9 +173,11 @@ async function main() {
   console.log(`Building USGS history M≥5 through ${endtime}…`);
   const catalog = await buildCatalog({ endtime });
   mkdirSync(OUT_DIR, { recursive: true });
-  writeFileSync(OUT_FILE, `${JSON.stringify(catalog, null, 2)}\n`, "utf8");
+  const payload = `${JSON.stringify(catalog, null, 2)}\n`;
+  writeFileSync(OUT_FILE, payload, "utf8");
+  writeFileSync(LEGACY_OUT_FILE, payload, "utf8");
   console.log(
-    `Wrote ${catalog.events.length} events → ${OUT_FILE} (hash ${catalog.provenance.contentHash.slice(0, 12)}…)`,
+    `Wrote ${catalog.events.length} events → ${OUT_FILE} (and legacy ${path.basename(LEGACY_OUT_FILE)}; hash ${catalog.provenance.contentHash.slice(0, 12)}…)`,
   );
 
   // Idempotency check: re-hash events only (builtAt may differ)

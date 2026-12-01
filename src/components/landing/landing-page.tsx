@@ -288,6 +288,9 @@ export function LandingPage() {
           <p className="mt-2 max-w-[44ch] text-[var(--color-ink-muted)]">
             {t("biz.sub")}
           </p>
+          <p className="mt-2 max-w-[52ch] text-sm text-[var(--color-ink-muted)]">
+            {t("biz.note")}
+          </p>
           <ul className="mt-10 grid gap-8 md:grid-cols-3">
             {(["engineers", "finance", "cities"] as const).map((key) => (
               <li key={key}>
@@ -297,7 +300,9 @@ export function LandingPage() {
                 <p className="mt-2 text-sm text-[var(--color-ink-muted)]">
                   {t(`biz.${key}.body`)}
                 </p>
-                <p className="mt-3 text-sm font-medium">{t(`biz.${key}.price`)}</p>
+                <p className="mt-3 text-sm font-medium text-[var(--color-ink-muted)]">
+                  {t(`biz.${key}.price`)}
+                </p>
               </li>
             ))}
           </ul>
