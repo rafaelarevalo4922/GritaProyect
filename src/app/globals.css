@@ -70,6 +70,32 @@ body {
   background-size: 7px 7px, 9px 9px, 11px 11px;
 }
 
+.grieta-brick-courses {
+  background-image:
+    linear-gradient(rgb(40 24 16 / 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(40 24 16 / 0.22) 1px, transparent 1px);
+  background-size: 100% 11%, 18% 100%;
+}
+
+@keyframes grieta-xray-ghost-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-56px) scale(1.05);
+  }
+}
+
+.grieta-xray-ghost {
+  animation: grieta-xray-ghost-rise 1.55s var(--ease-out, ease) forwards;
+  pointer-events: none;
+}
+
 .grieta-facade-panels {
   background-image:
     linear-gradient(rgb(18 24 34 / 0.45) 1px, transparent 1px),
@@ -185,6 +211,11 @@ body {
   }
 
   .grieta-dust {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .grieta-xray-ghost {
     animation: none !important;
     opacity: 0 !important;
   }

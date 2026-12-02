@@ -3,6 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { Mascot } from "@/components/brand/mascot";
 import { LiveOverlay } from "@/components/check/live-overlay";
 import { getClientFeatures } from "@/lib/features-client";
 
@@ -96,9 +97,15 @@ export function CameraOverlay({ inputRef, onPick, disabled }: CameraOverlayProps
           />
         </>
       )}
-      <p className="relative mb-4 text-center text-sm text-[var(--color-ink-muted)]">
-        {t("cameraTip")}
-      </p>
+      <div className="relative mb-4 flex items-start justify-center gap-3">
+        <Mascot
+          className="mt-0.5 h-12 w-12 shrink-0 text-[var(--color-brand)]"
+          title="Grietín"
+        />
+        <p className="max-w-[22rem] text-left text-sm text-[var(--color-ink-muted)]">
+          {t("cameraTip")}
+        </p>
+      </div>
       <input
         ref={inputRef}
         type="file"

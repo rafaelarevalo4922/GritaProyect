@@ -47,7 +47,7 @@ export function MapView() {
   const tErrors = useTranslations("errors");
 
   const [cities, setCities] = useState<MapCity[]>([]);
-  const [cityId, setCityId] = useState("all");
+  const [cityId, setCityId] = useState("lima");
   const [cells, setCells] = useState<MapCell[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);

@@ -247,7 +247,10 @@ export function HomeWizard() {
     setAnswers((prev) => {
       const floors = Math.min(5, Math.max(1, value)) as 1 | 2 | 3 | 4 | 5;
       const rest = { ...prev.modifiers };
-      if (floors < 2) delete rest.overhanging_upper_floors;
+      if (floors < 2) {
+        delete rest.overhanging_upper_floors;
+        delete rest.added_floors_no_engineer;
+      }
       const next = { ...prev, floors, modifiers: rest };
       answersRef.current = next;
       return next;

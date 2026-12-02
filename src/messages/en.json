@@ -67,12 +67,12 @@
     },
     "mapTeaser": {
       "title": "Neighborhood signal",
-      "sub": "Anonymized cells with enough homes to protect privacy. Sample screening data across several LatAm cities — switch city or open All.",
+      "sub": "Anonymized cells with enough homes to protect privacy. Starts in Lima; switch city or open World view.",
       "cta": "Open the community map",
       "attribution": "© OpenStreetMap contributors",
       "sampleData": "Sample data",
       "changeCity": "Change city",
-      "multiCityHint": "Shows every sample city at once. Search or tap a chip only if you want to zoom into one place. Real coverage grows with completed checks (k ≥ 5)."
+      "multiCityHint": "Opens on Lima. Search or tap a chip for another city, or World to see all samples. Real coverage grows with completed checks (k ≥ 5)."
     },
 
     "biz": {
@@ -465,7 +465,7 @@
       "guide1": "Close photo with an ISO card for scale",
       "guide2": "Another photo from about 2 meters away",
       "guide3": "Use good outdoor light if you can",
-      "cameraTip": "Frame the crack. Keep a card in view when possible.",
+      "cameraTip": "Put your card next to the crack — Grietín doesn’t bite. Frame the fissure clearly.",
       "coinDetected": "Scale reference detected ✓",
       "cardDetected": "Card detected ✓",
       "measure": {
@@ -581,7 +581,7 @@
     "whyRed": "Why it came out red",
     "whatToDo": "What to do",
     "riskIndex": "Home vulnerability index",
-    "riskIndexFootnote": "Not an earthquake probability. High scores show as 90+ to avoid false precision.",
+    "riskIndexFootnote": "Not an earthquake probability.",
     "redAlertBadge": "Red alert",
     "becauseOf": "Because: {reason}",
     "becauseReasons": {
@@ -687,7 +687,7 @@
       "shake": "Shake it",
       "weakList": "Weak points",
       "noWeak": "No highlighted weak points",
-      "addedTag": "added later",
+      "addedTag": "added floor",
       "weak": {
         "openGround": "Open ground floor",
         "addedFloor": "Added floor",
@@ -695,6 +695,14 @@
         "crack": "Structural crack",
         "tank": "Heavy roof / tank",
         "slope": "Sloped ground"
+      },
+      "ghost": {
+        "openGround": "ghost of the open ground",
+        "addedFloor": "ghost of the added floor",
+        "column": "ghost of the column",
+        "crack": "ghost of the crack",
+        "tank": "ghost of the tank",
+        "slope": "ghost of the slope"
       }
     },
     "share": {
@@ -733,7 +741,7 @@
   },
   "map": {
     "title": "Community map",
-    "subtitle": "World basemap view. Home bubbles are LatAm pilot samples — there is no worldwide home screening layer yet.",
+    "subtitle": "Starts in Lima. Home bubbles are LatAm pilot samples — use World view to see every sample city.",
     "coverageNote": "Every country is tinted by significant M≥6 quakes (USGS 1990–2025). Home bubbles remain LatAm samples; country color is real seismic history.",
     "city": "City or region",
     "allCities": "World view (LatAm samples)",
@@ -742,7 +750,7 @@
     "searchCity": "Find a city",
     "searchCityPlaceholder": "Search Lima, Bogotá, Santiago…",
     "searchCityEmpty": "No city matches that search.",
-    "multiCityHint": "Starts on a world view. Home cells are LatAm. Zoom into a city for detail. Report hazard/history uses USGS and country tables.",
+    "multiCityHint": "Opens on Lima. Tap World or search another city to change focus. Report hazard/history uses USGS and country tables.",
     "filters": {
       "allLevels": "All levels",
       "allTypologies": "All building types"
@@ -758,10 +766,10 @@
     "layerVulnerability": "Homes",
     "layerHomes": "Homes",
     "layerHazard": "Hazard zones",
-    "layerOutlook": "Future quakes",
-    "outlookNote": "Pulses mark where strong quakes are more likely to recur based on USGS history (M≥6, 1990–2025). This is recurrence statistics — not a date and not a warning that shaking is about to start. Nobody can pin when the next one will occur.",
+    "layerOutlook": "Frequent quakes",
+    "outlookNote": "Pulses mark where strong quakes have recurred in USGS history (M≥6, 1990–2025). Historical recurrence — not a forecast and not a warning that shaking is about to start.",
     "outlookTooltip": "{count} M≥6 quakes on record · statistical intensity {level}/4",
-    "legendOutlook": "Future quakes (statistical recurrence)",
+    "legendOutlook": "Frequent quakes (historical recurrence)",
     "legendOutlookPulse": "animated pulses",
     "smoothView": "Smooth view",
     "sampleData": "Sample data",
@@ -916,14 +924,16 @@
     "kNote": "Export contains only aggregated rows (k ≥ 5). No assessment ids."
   },
   "errors": {
-    "notFound": "We could not find that page.",
-    "generic": "Something went wrong. Please try again.",
-    "syncOffline": "You are offline. Answers stay on this device and sync when you reconnect.",
-    "syncRetry": "We could not save to the cloud. Your answers are still on this device.",
+    "notFound": "This page fell into a crack.",
+    "notFoundHint": "Grietín searched the rubble and found nothing. Head back home.",
+    "generic": "A crack opened in the code. Please try again.",
+    "syncOffline": "You’re offline — Grietín keeps everything on this device and syncs when you’re back.",
+    "syncRetry": "The cloud shook. Your answers are still safe here.",
     "retry": "Retry",
-    "storeUnavailable": "Data service is unavailable. Please try again later.",
+    "storeUnavailable": "The data store is under construction. Try again a bit later.",
     "shareUnavailable": "Sharing needs a live database. Deploy with Supabase or try again later.",
-    "mapLoadFailed": "Could not load map cells. Check your connection and retry."
+    "mapLoadFailed": "The map crumbled. Check your connection and try again.",
+    "backHome": "Back home"
   },
   "demo": {
     "title": "Demo",

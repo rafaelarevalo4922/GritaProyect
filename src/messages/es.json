@@ -67,12 +67,12 @@
     },
     "mapTeaser": {
       "title": "Señal del barrio",
-      "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Datos de muestra en varias ciudades de LatAm — cambia de ciudad o elige Todas.",
+      "sub": "Celdas anonimizadas con suficientes casas para proteger la privacidad. Empieza en Lima; cambia de ciudad o elige Ver mundo.",
       "cta": "Abrir el mapa comunitario",
       "attribution": "© Colaboradores de OpenStreetMap",
       "sampleData": "Datos de muestra",
       "changeCity": "Cambiar ciudad",
-      "multiCityHint": "Muestra todas las ciudades muestra de una vez. Busca o toca un chip solo si quieres acercarte a un lugar. La cobertura real crece con revisiones completadas (k ≥ 5)."
+      "multiCityHint": "Abre en Lima. Busca o toca un chip para otra ciudad, o Ver mundo para ver todas. La cobertura real crece con revisiones completadas (k ≥ 5)."
     },
 
     "biz": {
@@ -465,7 +465,7 @@
       "guide1": "Foto de cerca con tarjeta ISO para escala",
       "guide2": "Otra foto desde unos 2 metros",
       "guide3": "Usa buena luz exterior si puedes",
-      "cameraTip": "Encuadra la grieta. Mantén una tarjeta a la vista si puedes.",
+      "cameraTip": "Pon tu tarjeta junto a la grieta — Grietín no muerde. Encuadra bien la fisura.",
       "coinDetected": "Referencia de escala detectada ✓",
       "cardDetected": "Tarjeta detectada ✓",
       "measure": {
@@ -580,7 +580,7 @@
     "whyRed": "Por qué salió rojo",
     "whatToDo": "Qué hacer",
     "riskIndex": "Índice de vulnerabilidad de la casa",
-    "riskIndexFootnote": "No es una probabilidad de sismo. Rangos altos se muestran como 90+ para no fingir precisión.",
+    "riskIndexFootnote": "No es una probabilidad de sismo.",
     "redAlertBadge": "Alerta roja",
     "becauseOf": "Porque: {reason}",
     "becauseReasons": {
@@ -686,7 +686,7 @@
       "shake": "Sacudir",
       "weakList": "Puntos débiles",
       "noWeak": "Sin puntos débiles destacados",
-      "addedTag": "agregado después",
+      "addedTag": "piso agregado",
       "weak": {
         "openGround": "Planta baja abierta",
         "addedFloor": "Piso agregado",
@@ -694,6 +694,14 @@
         "crack": "Grieta estructural",
         "tank": "Tanque / techo pesado",
         "slope": "Terreno en pendiente"
+      },
+      "ghost": {
+        "openGround": "fantasma de la planta abierta",
+        "addedFloor": "fantasma del piso agregado",
+        "column": "fantasma de la columna",
+        "crack": "fantasma de la grieta",
+        "tank": "fantasma del tanque",
+        "slope": "fantasma de la ladera"
       }
     },
     "share": {
@@ -732,7 +740,7 @@
   },
   "map": {
     "title": "Mapa comunitario",
-    "subtitle": "Vista mundial del basemap. Las burbujas de viviendas son muestras del piloto LatAm (no hay aún cribado mundial de casas).",
+    "subtitle": "Empieza en Lima. Las burbujas de viviendas son muestras del piloto LatAm — usa Ver mundo para ver todas las ciudades.",
     "coverageNote": "Cada país se colorea por sismos significativos M≥6 (USGS 1990–2025). Las burbujas de viviendas siguen siendo muestras LatAm; el color del país es el historial sísmico real.",
     "city": "Ciudad o región",
     "allCities": "Vista mundial (muestras LatAm)",
@@ -741,7 +749,7 @@
     "searchCity": "Buscar ciudad",
     "searchCityPlaceholder": "Busca Lima, Bogotá, Santiago…",
     "searchCityEmpty": "Ninguna ciudad coincide con esa búsqueda.",
-    "multiCityHint": "Empieza en vista mundial. Las celdas de viviendas están en LatAm. Acércate a una ciudad para ver detalle. El peligro/historial del reporte usa USGS y tablas por país.",
+    "multiCityHint": "Abre en Lima. Toca Ver mundo o busca otra ciudad si quieres cambiar el foco. El peligro/historial del reporte usa USGS y tablas por país.",
     "filters": {
       "allLevels": "Todos los niveles",
       "allTypologies": "Todos los tipos"
@@ -757,10 +765,10 @@
     "layerVulnerability": "Viviendas",
     "layerHomes": "Viviendas",
     "layerHazard": "Zonas de amenaza",
-    "layerOutlook": "Futuros sismos",
-    "outlookNote": "Los pulsos marcan dónde, según el historial USGS (M≥6, 1990–2025), es más probable que vuelvan a ocurrir sismos fuertes. Es estadística de recurrencia — no una fecha ni un aviso de que “va a temblar”. Nadie puede fijar cuándo ocurrirá el siguiente.",
+    "layerOutlook": "Sismos frecuentes",
+    "outlookNote": "Los pulsos marcan dónde, según el historial USGS (M≥6, 1990–2025), han recurrido sismos fuertes. Es recurrencia histórica — no una predicción ni un aviso de que “va a temblar”.",
     "outlookTooltip": "{count} sismos M≥6 registrados · intensidad estadística {level}/4",
-    "legendOutlook": "Futuros sismos (recurrencia estadística)",
+    "legendOutlook": "Sismos frecuentes (recurrencia histórica)",
     "legendOutlookPulse": "pulsos animados",
     "smoothView": "Vista suave",
     "sampleData": "Datos de muestra",
@@ -916,14 +924,16 @@
     "kNote": "La exportación solo incluye filas agregadas (k ≥ 5). Sin ids de evaluaciones."
   },
   "errors": {
-    "notFound": "No encontramos esa página.",
-    "generic": "Algo salió mal. Inténtalo de nuevo.",
-    "syncOffline": "Sin conexión. Tus respuestas están en este dispositivo y se enviarán al reconectar.",
-    "syncRetry": "No pudimos guardar en la nube. Tus respuestas siguen aquí.",
+    "notFound": "Esta página se la tragó una grieta.",
+    "notFoundHint": "Grietín buscó entre los escombros y no encontró nada. Vuelve al inicio.",
+    "generic": "Se nos abrió una grieta en el código. Inténtalo de nuevo.",
+    "syncOffline": "Sin conexión — Grietín guarda todo en este dispositivo y lo envía al reconectar.",
+    "syncRetry": "La nube tembló. Tus respuestas siguen aquí a salvo.",
     "retry": "Reintentar",
-    "storeUnavailable": "El servicio de datos no está disponible. Inténtalo más tarde.",
-    "shareUnavailable": "Compartir requiere una base de datos en vivo. Despliega con Supabase o inténtalo más tarde.",
-    "mapLoadFailed": "No se pudieron cargar las celdas del mapa. Revisa tu conexión e inténtalo de nuevo."
+    "storeUnavailable": "El almacén de datos está en obras. Vuelve un poco más tarde.",
+    "shareUnavailable": "Compartir necesita una base en vivo. Despliega con Supabase o inténtalo más tarde.",
+    "mapLoadFailed": "El mapa se hizo polvo. Revisa tu conexión e inténtalo de nuevo.",
+    "backHome": "Volver al inicio"
   },
   "demo": {
     "title": "Demo",

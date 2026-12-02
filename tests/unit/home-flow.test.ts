@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   isHomeComplete,
+  showAddedFloors,
   showThinColumns,
   visibleQuestions,
   type HomeAnswers,
@@ -31,6 +32,21 @@ describe("showIf / thin columns", () => {
 
   it("hides thin_columns until typology is chosen", () => {
     expect(showThinColumns(base())).toBe(false);
+  });
+});
+
+describe("showAddedFloors", () => {
+  it("hides added-floor question on 1-storey homes", () => {
+    expect(showAddedFloors(base({ floors: 1 }))).toBe(false);
+    const ids = visibleQuestions(base({ floors: 1, typology: "adobe" })).map(
+      (q) => q.id,
+    );
+    expect(ids).not.toContain("added_floors_no_engineer");
+  });
+
+  it("shows added-floor question from 2 storeys up", () => {
+    expect(showAddedFloors(base({ floors: 2 }))).toBe(true);
+    expect(showAddedFloors(base({ floors: 3 }))).toBe(true);
   });
 });
 

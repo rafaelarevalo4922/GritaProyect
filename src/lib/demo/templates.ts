@@ -54,7 +54,7 @@ export const DEMO_LIMA_INPUT: AssessmentInput = {
   ],
 };
 
-/** Template B — Cochabamba: confined masonry with growing crack → yellow-ish. */
+/** Template B — Cochabamba: 2-storey confined masonry + roof tank → yellow-ish. */
 export const DEMO_COCHABAMBA_INPUT: AssessmentInput = {
   hazardLevel: 3,
   hazardSource: "city_table",
@@ -64,6 +64,7 @@ export const DEMO_COCHABAMBA_INPUT: AssessmentInput = {
   ageBand: "10to25",
   answers: answers({
     heavy_roof_or_tank: "yes",
+    added_floors_no_engineer: "yes",
     no_plans_or_permit: "unknown",
   }),
   cracks: [

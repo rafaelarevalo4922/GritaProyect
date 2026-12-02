@@ -64,6 +64,11 @@ export function showOverhanging(answers: HomeAnswers): boolean {
   return (answers.floors ?? 1) >= 2;
 }
 
+/** Added floor — impossible to answer “yes” on a true 1-storey house. */
+export function showAddedFloors(answers: HomeAnswers): boolean {
+  return (answers.floors ?? 1) >= 2;
+}
+
 /** Short-column detail — framed / confined systems. */
 export function showShortColumns(answers: HomeAnswers): boolean {
   const t = answers.typology;
@@ -90,7 +95,7 @@ export const HOME_QUESTIONS: QuestionDef[] = [
     kind: "choice",
     copyKey: "added_floors_no_engineer",
     modifierId: "added_floors_no_engineer",
-    showIf: () => true,
+    showIf: showAddedFloors,
   },
   {
     id: "open_ground_floor",

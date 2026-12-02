@@ -42,20 +42,20 @@ export function LandingPage() {
   const [cells, setCells] = useState<MapCell[]>([]);
   const [cities, setCities] = useState<MapCity[]>([
     {
-      id: "all",
-      name: "All sample cities",
-      countryCode: "LATAM",
-      center: { lat: -12, lng: -75 },
-      zoom: 4,
+      id: "lima",
+      name: "Lima",
+      countryCode: "PE",
+      center: { lat: -12.05, lng: -77.04 },
+      zoom: 12,
     },
   ]);
-  const [cityId, setCityId] = useState("all");
+  const [cityId, setCityId] = useState("lima");
   const [city, setCity] = useState<MapCity | null>({
-    id: "all",
-    name: "All sample cities",
-    countryCode: "LATAM",
-    center: { lat: -12, lng: -75 },
-    zoom: 4,
+    id: "lima",
+    name: "Lima",
+    countryCode: "PE",
+    center: { lat: -12.05, lng: -77.04 },
+    zoom: 12,
   });
   const [isDemo, setIsDemo] = useState(true);
   const [hazardUrl, setHazardUrl] = useState<string | null>(
@@ -165,11 +165,17 @@ export function LandingPage() {
                 </Button>
               </Link>
             </div>
-            <div className="pointer-events-none absolute bottom-8 right-4 hidden opacity-80 md:block md:right-8">
-              <Mascot
-                className="h-16 w-16 text-[var(--color-paper)]/50"
-                title={t("easterEgg")}
-              />
+            <div className="pointer-events-none absolute bottom-[18%] right-[8%] z-[2] sm:bottom-[22%] sm:right-[14%] md:right-[18%]">
+              <div className="relative">
+                <div
+                  className="absolute -inset-3 rounded-full bg-[var(--color-paper)]/10 blur-md"
+                  aria-hidden
+                />
+                <Mascot
+                  className="relative h-24 w-24 text-[var(--color-paper)] sm:h-28 sm:w-28 md:h-32 md:w-32"
+                  title={t("easterEgg")}
+                />
+              </div>
             </div>
             <CrackLine
               className="mt-10 max-w-xs text-[var(--color-paper)]/40"

@@ -5,12 +5,9 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const INTRO_MS = 2800;
 
-const FLOORS = 14;
-const COLS = 5;
-
 /**
- * Polished-concrete mid-rise for the landing hero.
- * Same quake timing/motion; clearer building form + realistic facade cracks.
+ * Self-built brick house (2 storeys + added top + roof tank) for the landing hero.
+ * Matches the product story better than a mid-rise tower.
  */
 export function HeroBuilding() {
   const reduced = useReducedMotion();
@@ -35,70 +32,51 @@ export function HeroBuilding() {
       data-phase={phase}
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_72%_38%,#243a55_0%,transparent_58%),linear-gradient(180deg,#0b1c33_0%,#071422_100%)]" />
-      <div className="grieta-concrete-noise absolute inset-0 opacity-[0.35]" />
+      <div className="grieta-concrete-noise absolute inset-0 opacity-[0.28]" />
 
       <div
         className={[
-          "grieta-hero-building absolute bottom-0 right-[-6%] h-[78%] w-[min(68%,14rem)] origin-bottom opacity-45 sm:right-[-2%] sm:h-[86%] sm:w-[min(48%,22rem)] sm:opacity-70 md:right-[2%] md:h-[92%] md:w-[min(38%,28rem)] md:opacity-90 lg:w-[min(34%,30rem)]",
+          "grieta-hero-building absolute bottom-0 right-[-2%] h-[58%] w-[min(78%,16rem)] origin-bottom opacity-70 sm:right-[2%] sm:h-[64%] sm:w-[min(52%,20rem)] sm:opacity-85 md:right-[6%] md:h-[70%] md:w-[min(40%,22rem)] md:opacity-95",
           phase === "quake" ? "grieta-hero-building--quake" : "",
         ].join(" ")}
       >
-        {/* Side depth face — reads as a real building volume */}
-        <div className="absolute bottom-0 left-0 top-[3%] w-[14%] bg-[linear-gradient(100deg,#2a303c_0%,#1a202c_100%)] shadow-[-10px_0_28px_rgb(0_0_0/0.35)]">
-          <div className="grieta-facade-side-bands absolute inset-0 opacity-50" />
+        {/* Side depth */}
+        <div className="absolute bottom-0 left-0 top-[18%] w-[12%] bg-[linear-gradient(100deg,#5a4034_0%,#3a281f_100%)] shadow-[-8px_0_20px_rgb(0_0_0/0.35)]" />
+
+        {/* Main brick volume — 2 storeys */}
+        <div className="absolute bottom-0 left-[10%] right-[8%] top-[28%] overflow-hidden rounded-tl-[0.15rem] bg-[linear-gradient(145deg,#b07a58_0%,#8a553c_40%,#6b3f2c_78%,#4a2c1f_100%)] shadow-[-22px_0_50px_rgb(0_0_0/0.4)]">
+          <div className="grieta-brick-courses absolute inset-0 opacity-55" />
+          <div className="absolute inset-0 bg-[linear-gradient(105deg,transparent_20%,rgb(255_255_255/0.1)_38%,transparent_52%)]" />
+
+          {/* Upper original floor windows */}
+          <div className="absolute inset-x-[10%] top-[12%] flex h-[28%] gap-[8%]">
+            <div className="h-full flex-1 rounded-[1px] border border-[rgb(20_14_10/0.45)] bg-[linear-gradient(180deg,rgb(160_200_210/0.3),rgb(30_40_55/0.75))]" />
+            <div className="h-full flex-1 rounded-[1px] border border-[rgb(20_14_10/0.45)] bg-[linear-gradient(180deg,rgb(160_200_210/0.22),rgb(30_40_55/0.8))]" />
+          </div>
+
+          {/* Ground floor — slightly open / garage feel */}
+          <div className="absolute inset-x-[12%] bottom-[8%] top-[52%] rounded-[1px] border border-[rgb(12_10_8/0.5)] bg-[linear-gradient(180deg,rgb(20_28_40/0.85),rgb(10_14_22/0.95))]">
+            <div className="absolute inset-x-[18%] top-[10%] bottom-[12%] border border-[rgb(80_100_120/0.25)]" />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-[7%] bg-[linear-gradient(180deg,#5a4638,#2e221a)]" />
         </div>
 
-        {/* Main facade */}
-        <div className="absolute bottom-0 left-[12%] right-0 top-0 overflow-hidden rounded-tl-[0.2rem] bg-[linear-gradient(145deg,#7a808c_0%,#555c6a_32%,#3f4654_68%,#2c3342_100%)] shadow-[-28px_0_70px_rgb(0_0_0/0.4)]">
-          {/* Roof parapet */}
-          <div className="absolute inset-x-0 top-0 z-[2] h-[3.2%] bg-[linear-gradient(180deg,#8a909c,#5a616e)] shadow-[0_4px_10px_rgb(0_0_0/0.35)]">
-            <div className="absolute inset-x-[6%] bottom-[18%] top-[28%] bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.12),transparent)]" />
+        {/* Added floor — lighter unfinished volume on top */}
+        <div className="absolute left-[16%] right-[14%] top-[8%] h-[22%] overflow-hidden border border-dashed border-[rgb(220_200_170/0.35)] bg-[linear-gradient(160deg,#c9a882_0%,#a88868_55%,#8a6a4e_100%)] shadow-[-12px_0_28px_rgb(0_0_0/0.3)]">
+          <div className="grieta-brick-courses absolute inset-0 opacity-35" />
+          <div className="absolute inset-x-[18%] top-[22%] bottom-[28%] rounded-[1px] bg-[linear-gradient(180deg,rgb(150_190_200/0.25),rgb(25_35_50/0.7))]" />
+          <div className="absolute inset-x-[8%] top-[6%] text-center text-[0.45rem] font-semibold uppercase tracking-[0.12em] text-[rgb(60_42_28/0.55)] sm:text-[0.55rem]">
+            +
           </div>
-
-          {/* Polished sheen */}
-          <div className="absolute inset-0 bg-[linear-gradient(105deg,transparent_16%,rgb(255_255_255/0.16)_34%,transparent_46%,rgb(255_255_255/0.06)_72%,transparent_90%)]" />
-
-          {/* Floor slabs */}
-          <div className="absolute inset-x-0 top-[3.2%] bottom-[7%] flex flex-col">
-            {Array.from({ length: FLOORS }, (_, floor) => (
-              <div
-                key={floor}
-                className="relative flex flex-1 border-b border-[rgb(16_22_32/0.45)]"
-              >
-                <div className="absolute inset-x-0 top-0 h-px bg-[rgb(255_255_255/0.08)]" />
-                <div className="flex h-full w-full items-stretch gap-[2.2%] px-[4%] py-[1.4%]">
-                  {Array.from({ length: COLS }, (_, col) => {
-                    const lit = (floor + col) % 3 !== 0;
-                    return (
-                      <div
-                        key={col}
-                        className={[
-                          "relative h-full flex-1 rounded-[1px] border border-[rgb(10_14_22/0.55)]",
-                          lit
-                            ? "bg-[linear-gradient(180deg,rgb(170_205_215/0.28),rgb(80_110_130/0.22))]"
-                            : "bg-[linear-gradient(180deg,rgb(20_28_40/0.72),rgb(12_18_28/0.85))]",
-                        ].join(" ")}
-                      >
-                        <div className="absolute inset-y-[8%] left-1/2 w-px -translate-x-1/2 bg-[rgb(10_14_22/0.35)]" />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Ground floor / lobby */}
-          <div className="absolute inset-x-0 bottom-0 h-[7%] border-t border-[rgb(16_22_32/0.55)] bg-[linear-gradient(180deg,#4a5160,#2a3140)]">
-            <div className="absolute inset-[18%_38%_12%_38%] rounded-[1px] bg-[linear-gradient(180deg,rgb(150_190_200/0.25),rgb(30_40_55/0.7))] shadow-[inset_0_0_12px_rgb(0_0_0/0.35)]" />
-            <div className="absolute inset-x-[8%] top-[10%] h-px bg-[rgb(255_255_255/0.1)]" />
-          </div>
-
-          {/* Left fade into night sky / copy */}
-          <div className="absolute inset-y-0 left-0 w-[28%] bg-[linear-gradient(90deg,#0b1c33_0%,rgb(11_28_51/0.4)_55%,transparent_100%)]" />
         </div>
 
-        {/* Facade cracks — branching lightning style */}
+        {/* Roof slab + water tank */}
+        <div className="absolute left-[14%] right-[12%] top-[5%] h-[4%] bg-[linear-gradient(180deg,#6a7380,#3e4654)] shadow-[0_4px_10px_rgb(0_0_0/0.35)]" />
+        <div className="absolute left-[42%] top-[-2%] h-[9%] w-[16%] rounded-[40%] bg-[linear-gradient(160deg,#7eb0c4,#3d6a7e)] shadow-[0_4px_12px_rgb(0_0_0/0.4)]">
+          <div className="absolute inset-x-[30%] top-[-18%] h-[22%] rounded-sm bg-[#2f5260]" />
+        </div>
+
+        {/* Facade cracks */}
         <svg
           className="absolute inset-0 h-full w-full"
           viewBox="0 0 400 800"
@@ -111,15 +89,10 @@ export function HeroBuilding() {
                 : "grieta-facade-cracks grieta-facade-cracks--open"
             }
           >
-            {/* Soft outer chip */}
             <path d={CRACK_MAIN} fill="#ece8e0" opacity="0.35" transform="translate(2,0)" />
-            {/* Dark void */}
             <path d={CRACK_MAIN} fill="#0a0e14" opacity="0.92" />
             <path d={CRACK_B1} fill="#0a0e14" opacity="0.88" />
             <path d={CRACK_B2} fill="#0a0e14" opacity="0.85" />
-            <path d={CRACK_B3} fill="#0a0e14" opacity="0.82" />
-            <path d={CRACK_B4} fill="#0a0e14" opacity="0.8" />
-            {/* Capillary strokes */}
             <g
               fill="none"
               stroke="#0a0e14"
@@ -129,39 +102,30 @@ export function HeroBuilding() {
               <path d={CAP_1} strokeWidth="2.2" opacity="0.9" />
               <path d={CAP_2} strokeWidth="1.7" opacity="0.85" />
               <path d={CAP_3} strokeWidth="1.5" opacity="0.8" />
-              <path d={CAP_4} strokeWidth="1.3" opacity="0.75" />
-              <path d={CAP_5} strokeWidth="1.1" opacity="0.7" />
-              <path d={CAP_6} strokeWidth="1" opacity="0.65" />
             </g>
           </g>
 
           {phase === "quake" ? (
             <g className="grieta-facade-dust" fill="#cfc8bc">
-              <circle cx="210" cy="120" r="1.6" className="grieta-dust grieta-dust--1" />
-              <circle cx="248" cy="180" r="1.2" className="grieta-dust grieta-dust--2" />
-              <circle cx="180" cy="260" r="1.4" className="grieta-dust grieta-dust--3" />
-              <circle cx="265" cy="320" r="1.1" className="grieta-dust grieta-dust--4" />
-              <circle cx="195" cy="400" r="1.5" className="grieta-dust grieta-dust--5" />
-              <circle cx="230" cy="460" r="1.2" className="grieta-dust grieta-dust--2" />
-              <circle cx="170" cy="520" r="1.3" className="grieta-dust grieta-dust--3" />
-              <circle cx="255" cy="200" r="1.8" className="grieta-dust grieta-dust--1" />
-              <circle cx="200" cy="340" r="1.1" className="grieta-dust grieta-dust--4" />
+              <circle cx="210" cy="220" r="1.6" className="grieta-dust grieta-dust--1" />
+              <circle cx="248" cy="300" r="1.2" className="grieta-dust grieta-dust--2" />
+              <circle cx="180" cy="380" r="1.4" className="grieta-dust grieta-dust--3" />
+              <circle cx="265" cy="460" r="1.1" className="grieta-dust grieta-dust--4" />
+              <circle cx="195" cy="540" r="1.5" className="grieta-dust grieta-dust--5" />
             </g>
           ) : null}
         </svg>
 
-        {/* Detached panel */}
+        {/* Detached brick from quake */}
         <div
           className={[
-            "grieta-broken-slab absolute left-[34%] top-[30%] h-[8%] w-[16%] rounded-[1px]",
-            "bg-[linear-gradient(160deg,#6a7180,#3a4250)] opacity-95",
+            "grieta-broken-slab absolute left-[38%] top-[42%] h-[6%] w-[12%] rounded-[1px]",
+            "bg-[linear-gradient(160deg,#a07050,#5a3828)] opacity-95",
             phase === "quake" || phase === "static"
               ? "grieta-broken-slab--fallen"
               : "",
           ].join(" ")}
-        >
-          <div className="absolute inset-[18%_22%] bg-[rgb(140_180_190/0.2)]" />
-        </div>
+        />
       </div>
 
       <div className="absolute inset-y-0 left-0 w-[min(88%,40rem)] bg-[linear-gradient(90deg,rgb(11_28_51/0.94)_0%,rgb(11_28_51/0.72)_48%,transparent_100%)] sm:w-[min(78%,38rem)] md:w-[min(62%,34rem)]" />
@@ -169,25 +133,16 @@ export function HeroBuilding() {
   );
 }
 
-/* Jagged filled trunk + forks (viewBox 400×800) — lightning / root style */
+/* Shorter crack paths suited to a low house silhouette */
 const CRACK_MAIN =
-  "M196 0 L218 0 L208 36 L236 62 L214 98 L248 128 L218 168 L254 204 L222 248 L260 286 L228 330 L266 368 L232 412 L270 452 L236 498 L272 538 L240 582 L276 624 L248 668 L268 720 L258 800 L236 800 L244 720 L226 668 L252 624 L218 582 L248 538 L214 498 L246 452 L210 412 L242 368 L208 330 L244 286 L208 248 L238 204 L204 168 L232 128 L200 98 L220 62 L194 36 Z";
+  "M210 60 L232 60 L224 110 L248 150 L222 200 L252 250 L228 310 L258 370 L234 440 L262 510 L240 580 L268 650 L250 720 L258 800 L236 800 L244 720 L226 650 L248 580 L220 510 L246 440 L214 370 L242 310 L210 250 L236 200 L208 150 L228 110 Z";
 
 const CRACK_B1 =
-  "M214 98 L176 118 L148 148 L122 172 L104 190 L96 204 L104 208 L124 188 L152 162 L180 134 L214 108 Z";
+  "M224 110 L186 140 L158 180 L136 210 L124 228 L132 234 L154 208 L182 170 L214 130 Z";
 
 const CRACK_B2 =
-  "M254 204 L292 218 L318 246 L348 268 L366 282 L358 290 L338 274 L310 254 L286 230 L254 214 Z";
+  "M252 250 L292 270 L318 310 L340 340 L332 350 L308 322 L284 290 L252 262 Z";
 
-const CRACK_B3 =
-  "M228 330 L188 352 L158 386 L136 414 L118 438 L110 452 L118 456 L138 430 L162 400 L190 368 L228 340 Z";
-
-const CRACK_B4 =
-  "M270 452 L308 470 L336 502 L360 528 L378 548 L370 556 L350 534 L324 508 L298 482 L270 462 Z";
-
-const CAP_1 = "M236 62 L268 48 L292 58 L286 72 L304 78";
-const CAP_2 = "M248 128 L278 110 L302 122 L318 108";
-const CAP_3 = "M222 248 L190 268 L168 292 L154 310 L162 318";
-const CAP_4 = "M266 368 L298 350 L322 366 L340 352 L356 360";
-const CAP_5 = "M236 498 L204 520 L182 548 L168 572";
-const CAP_6 = "M276 624 L304 640 L326 668 L318 686 L342 698";
+const CAP_1 = "M248 150 L278 132 L298 148";
+const CAP_2 = "M228 310 L198 334 L178 360";
+const CAP_3 = "M258 370 L290 392 L310 420";
