@@ -8,7 +8,7 @@ const INTRO_MS = 3000;
 /** Fraction revealed by the timed intro (before heavy scroll). */
 const INTRO_PROGRESS = 0.28;
 
-const VIEW_W = 72;
+const VIEW_W = 90;
 const VIEW_H = 2400;
 
 type CrackNode = { x: number; y: number; w: number };
@@ -22,17 +22,37 @@ function silhouetteFromSpine(spine: CrackNode[]): string {
   return `M ${left[0]} L ${left.slice(1).join(" L ")} L ${right.join(" L ")} Z`;
 }
 
-/** Edge spine hugging the page margin (x near 0–side). */
-function buildEdgeSpine(seed: number, toward: "in" | "out"): CrackNode[] {
+/**
+ * Jagged edge spine (lightning / root style) — abrupt angles, not soft sine waves.
+ */
+function buildEdgeSpine(seed: number): CrackNode[] {
   const nodes: CrackNode[] = [];
-  const baseX = toward === "in" ? 18 : 14;
-  let x = baseX;
-  for (let y = 0; y <= VIEW_H; y += 48) {
-    const wobble = Math.sin((y + seed) * 0.011) * 7 + Math.sin((y + seed) * 0.027) * 4;
-    x = baseX + wobble;
-    const taper = Math.max(0.35, 5.2 - (y / VIEW_H) * 4.4);
-    const pulse = 1 + Math.sin((y + seed) * 0.019) * 0.35;
-    nodes.push({ x, y, w: taper * pulse });
+  let x = 16;
+  let y = 0;
+  let step = 0;
+  while (y <= VIEW_H) {
+    const zig = ((seed * 17 + step * 31) % 11) - 5;
+    const zag = ((seed * 7 + step * 13) % 9) - 4;
+    x = Math.max(8, Math.min(34, x + zig * 1.15));
+    const t = y / VIEW_H;
+    const taper = Math.max(0.4, 6.2 - t * 5.4);
+    const fat = step % 5 === 0 ? 1.35 : step % 3 === 0 ? 0.85 : 1;
+    nodes.push({ x, y, w: taper * fat });
+    const dy = 28 + Math.abs(zag) * 3;
+    y += dy;
+    // Occasional sharp sideways kink
+    if (step % 4 === 2) {
+      x = Math.max(8, Math.min(36, x + (step % 2 === 0 ? 8 : -7)));
+      nodes.push({
+        x,
+        y: Math.min(VIEW_H, y - dy * 0.35),
+        w: taper * 0.9,
+      });
+    }
+    step += 1;
+  }
+  if (nodes[nodes.length - 1]?.y !== VIEW_H) {
+    nodes.push({ x, y: VIEW_H, w: 0.4 });
   }
   return nodes;
 }
@@ -42,47 +62,77 @@ function edgeBranches(
   direction: 1 | -1,
   seed: number,
 ): CrackNode[][] {
-  const picks = [4, 9, 15, 22, 28, 35, 42];
+  const picks = [3, 7, 12, 17, 23, 29, 35, 41, 48];
   return picks
     .map((idx, i) => {
       const start = spine[idx];
       if (!start) return null;
-      const len = 3 + (i % 3);
-      const branch: CrackNode[] = [{ ...start, w: Math.min(start.w, 1.8) }];
+      const len = 4 + (i % 4);
+      const branch: CrackNode[] = [{ ...start, w: Math.min(start.w, 2.1) }];
       for (let s = 1; s <= len; s++) {
         const prev = branch[s - 1]!;
+        const kink = ((seed + i * 9 + s * 5) % 7) - 3;
         branch.push({
-          x: prev.x + direction * (7 + (seed % 5) + s * 2.2),
-          y: prev.y + 14 + s * 8 + ((seed + i) % 7),
-          w: Math.max(0.25, 1.5 - s * 0.28),
+          x: prev.x + direction * (6 + (seed % 4) + s * 2.6) + kink * 0.4,
+          y: prev.y + 10 + s * 9 + Math.abs(kink),
+          w: Math.max(0.2, 1.7 - s * 0.32),
         });
+        // Capillary fork
+        if (s === 2 || s === 4) {
+          branch.push({
+            x: prev.x + direction * (4 + s * 3),
+            y: prev.y + 22 + s * 4,
+            w: Math.max(0.18, 0.9 - s * 0.12),
+          });
+          // Return toward main fork tip so silhouette stays a thin arm
+          branch.push({
+            x: prev.x + direction * (6 + s * 2.6),
+            y: prev.y + 10 + s * 9,
+            w: Math.max(0.2, 1.4 - s * 0.28),
+          });
+        }
       }
       return branch;
     })
     .filter((b): b is CrackNode[] => Boolean(b));
 }
 
-function hairlinesFromSpine(spine: CrackNode[], dir: 1 | -1, seed: number): string[] {
+function capillaryStrokes(
+  spine: CrackNode[],
+  dir: 1 | -1,
+  seed: number,
+): string[] {
   const out: string[] = [];
-  for (let i = 3; i < spine.length; i += 5) {
+  for (let i = 2; i < spine.length - 1; i += 3) {
     const n = spine[i]!;
-    const x2 = n.x + dir * (10 + (seed % 6));
-    const y2 = n.y + 18;
-    const x3 = x2 + dir * 6;
-    const y3 = y2 + 14;
-    out.push(`M${n.x.toFixed(1)} ${n.y.toFixed(1)} L${x2.toFixed(1)} ${y2} L${x3.toFixed(1)} ${y3}`);
+    const a = 9 + ((seed + i) % 8);
+    const b = 14 + ((seed + i * 3) % 10);
+    const x1 = n.x + dir * a;
+    const y1 = n.y + 12;
+    const x2 = x1 + dir * (5 + (i % 4));
+    const y2 = y1 + b;
+    const x3 = x2 + dir * 4;
+    const y3 = y2 + 8 + (i % 5);
+    out.push(
+      `M${n.x.toFixed(1)} ${n.y.toFixed(1)} L${x1.toFixed(1)} ${y1} L${x2.toFixed(1)} ${y2} L${x3.toFixed(1)} ${y3}`,
+    );
+    if (i % 6 === 0) {
+      out.push(
+        `M${x1.toFixed(1)} ${y1} L${(x1 + dir * 7).toFixed(1)} ${(y1 - 8).toFixed(1)} L${(x1 + dir * 11).toFixed(1)} ${(y1 + 4).toFixed(1)}`,
+      );
+    }
   }
   return out;
 }
 
-const LEFT_SPINE = buildEdgeSpine(11, "in");
-const RIGHT_SPINE = buildEdgeSpine(47, "in");
+const LEFT_SPINE = buildEdgeSpine(11);
+const RIGHT_SPINE = buildEdgeSpine(47);
 const LEFT_BRANCHES = edgeBranches(LEFT_SPINE, 1, 11).map(silhouetteFromSpine);
 const RIGHT_BRANCHES = edgeBranches(RIGHT_SPINE, -1, 47).map(silhouetteFromSpine);
 const LEFT_MAIN = silhouetteFromSpine(LEFT_SPINE);
 const RIGHT_MAIN = silhouetteFromSpine(RIGHT_SPINE);
-const LEFT_HAIR = hairlinesFromSpine(LEFT_SPINE, 1, 11);
-const RIGHT_HAIR = hairlinesFromSpine(RIGHT_SPINE, -1, 47);
+const LEFT_CAPS = capillaryStrokes(LEFT_SPINE, 1, 11);
+const RIGHT_CAPS = capillaryStrokes(RIGHT_SPINE, -1, 47);
 
 type EdgeProps = {
   side: "left" | "right";
@@ -92,19 +142,18 @@ type EdgeProps = {
 };
 
 function EdgeCrack({ side, progress, introReady, scrollDriving }: EdgeProps) {
-  // Right edge lags a bit so both sides “rip” in sequence while scrolling.
   const localProgress =
     side === "right" ? Math.max(0, progress - 0.06) : progress;
   const hiddenPct = Math.max(0, Math.min(100, (1 - localProgress) * 100));
   const main = side === "left" ? LEFT_MAIN : RIGHT_MAIN;
   const branches = side === "left" ? LEFT_BRANCHES : RIGHT_BRANCHES;
-  const hair = side === "left" ? LEFT_HAIR : RIGHT_HAIR;
+  const caps = side === "left" ? LEFT_CAPS : RIGHT_CAPS;
   const flip = side === "right";
 
   return (
     <div
       className={[
-        "pointer-events-none absolute inset-y-0 z-[3] w-[min(9vw,3.75rem)] select-none sm:w-[min(8vw,4.25rem)] md:w-[4.75rem]",
+        "pointer-events-none absolute inset-y-0 z-[3] w-[min(11vw,4.5rem)] select-none sm:w-[min(9vw,5rem)] md:w-[5.25rem]",
         side === "left" ? "left-0" : "right-0",
       ].join(" ")}
       aria-hidden
@@ -125,42 +174,44 @@ function EdgeCrack({ side, progress, introReady, scrollDriving }: EdgeProps) {
             transformOrigin: "center",
           }}
         >
-          {/* Light chip rim */}
-          <g fill="#e8e4dc" opacity={0.55} transform="translate(1.1, 0)">
+          {/* Chip highlight */}
+          <g fill="#ddd7ce" opacity={0.45} transform="translate(1.2, 0)">
             <path d={main} />
-            {branches.map((d) => (
-              <path key={`rim-${d.slice(0, 24)}`} d={d} />
+            {branches.map((d, i) => (
+              <path key={`rim-${i}`} d={d} />
             ))}
           </g>
 
-          {/* Dark void — reads on paper and night */}
-          <g fill="#141a24" opacity={0.82}>
+          {/* Black void trunk + forks */}
+          <g fill="#0a0e14" opacity={0.92}>
             <path d={main} />
-            {branches.map((d) => (
-              <path key={`void-${d.slice(0, 24)}`} d={d} />
+            {branches.map((d, i) => (
+              <path key={`void-${i}`} d={d} />
             ))}
           </g>
 
-          {/* Inner shadow line */}
-          <path
-            d={main}
-            fill="none"
-            stroke="#070a10"
-            strokeWidth={1.2}
-            opacity={0.55}
-          />
-
-          {/* Spider hairlines toward content (still in margin) */}
+          {/* Capillary spider cracks */}
           <g
             fill="none"
-            stroke="#9a9388"
-            strokeWidth={0.85}
+            stroke="#0a0e14"
+            strokeWidth={1.05}
             strokeLinecap="round"
             strokeLinejoin="round"
-            opacity={0.55}
+            opacity={0.78}
           >
-            {hair.map((d) => (
+            {caps.map((d) => (
               <path key={d} d={d} />
+            ))}
+          </g>
+          <g
+            fill="none"
+            stroke="#cfc8bc"
+            strokeWidth={0.55}
+            strokeLinecap="round"
+            opacity={0.35}
+          >
+            {caps.map((d) => (
+              <path key={`hi-${d}`} d={d} />
             ))}
           </g>
         </g>
@@ -171,7 +222,7 @@ function EdgeCrack({ side, progress, introReady, scrollDriving }: EdgeProps) {
 
 /**
  * Edge-only page cracks: left + right margins rip open on intro / scroll.
- * Keeps map, copy, and center UI clear.
+ * Lightning-style branching stays in the margins so content stays clear.
  */
 export function LandingPageCrack() {
   const reduced = useReducedMotion();

@@ -79,6 +79,13 @@ body {
   background-position: 0 0, 0 0, 0 1px, 1px 0;
 }
 
+.grieta-facade-side-bands {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.25) 1px, transparent 1px);
+  background-size: 100% 8%, 45% 100%;
+}
+
 .grieta-facade-windows {
   background-image:
     linear-gradient(rgb(12 20 32 / 0.55) 1px, transparent 1px),
