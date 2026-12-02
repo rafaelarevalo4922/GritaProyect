@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CrackLine } from "@/components/brand/crack-line";
 import { Mascot } from "@/components/brand/mascot";
@@ -18,6 +18,7 @@ import {
   saveMapLayerPrefs,
   type MapLayerPrefs,
 } from "@/lib/map/layer-prefs";
+import { listSeismicHotspots } from "@/lib/map/seismic-outlook";
 import type { MapCell, MapCity } from "@/lib/map/types";
 
 const VulnerabilityMap = dynamic(
@@ -72,6 +73,8 @@ export function LandingPage() {
     saveMapLayerPrefs(next);
   }, []);
 
+  const outlookHotspots = useMemo(() => listSeismicHotspots(24), []);
+
   const selectCity = useCallback(
     (id: string) => {
       setCityId(id);
@@ -82,6 +85,7 @@ export function LandingPage() {
           ...prev,
           showHomes: true,
           showHazard: id === "all" ? prev.showHazard : true,
+          showOutlook: prev.showOutlook || id === "all",
         };
         saveMapLayerPrefs(next);
         return next;
@@ -257,6 +261,15 @@ export function LandingPage() {
         </div>
         {city ? (
           <div>
+            {layerPrefs.showOutlook ? (
+              <p
+                className="mb-3 rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper)] px-3 py-2 text-xs text-[var(--color-ink-muted)]"
+                role="note"
+                data-testid="outlook-note"
+              >
+                {tMap("outlookNote")}
+              </p>
+            ) : null}
             <VulnerabilityMap
               cells={cells}
               center={city.center}
@@ -267,11 +280,20 @@ export function LandingPage() {
               showVulnerability={layerPrefs.showHomes}
               showHazard={layerPrefs.showHazard}
               hazardUrl={hazardUrl}
+              showOutlook={layerPrefs.showOutlook}
+              outlookHotspots={outlookHotspots}
+              outlookSubtitle={(h) =>
+                tMap("outlookTooltip", {
+                  count: h.eventCount,
+                  level: h.hazardLevel,
+                })
+              }
               fitToCells
             />
             <MapLegend
               showVulnerability={layerPrefs.showHomes}
               showHazard={layerPrefs.showHazard}
+              showOutlook={layerPrefs.showOutlook}
               isDemo={isDemo}
               hazardSource={tMap("hazardSource")}
               hazardUnverified

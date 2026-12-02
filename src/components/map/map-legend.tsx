@@ -6,6 +6,7 @@ import { ELEVATED_SCALE, HAZARD_SCALE } from "@/lib/map/scale";
 type Props = {
   showVulnerability: boolean;
   showHazard: boolean;
+  showOutlook?: boolean;
   isDemo: boolean;
   hazardSource?: string;
   hazardUnverified?: boolean;
@@ -14,13 +15,14 @@ type Props = {
 export function MapLegend({
   showVulnerability,
   showHazard,
+  showOutlook = false,
   isDemo,
   hazardSource,
   hazardUnverified = false,
 }: Props) {
   const t = useTranslations("map");
 
-  if (!showVulnerability && !showHazard && !isDemo) {
+  if (!showVulnerability && !showHazard && !showOutlook && !isDemo) {
     return null;
   }
 
@@ -81,6 +83,27 @@ export function MapLegend({
               {t("hazardUnverified")}
             </span>
           ) : null}
+        </div>
+      ) : null}
+
+      {showOutlook ? (
+        <div
+          className="flex flex-wrap items-center gap-2"
+          data-testid="legend-outlook"
+        >
+          <span className="font-medium text-[var(--color-ink)]">
+            {t("legendOutlook")}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="relative inline-block h-4 w-4"
+              aria-hidden
+            >
+              <span className="absolute inset-0 rounded-full border border-[#c8553d] opacity-50" />
+              <span className="absolute inset-[30%] rounded-full bg-[#c8553d]" />
+            </span>
+            <span>{t("legendOutlookPulse")}</span>
+          </span>
         </div>
       ) : null}
     </div>

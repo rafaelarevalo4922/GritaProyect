@@ -17,11 +17,12 @@ function toggleClass(active: boolean): string {
 }
 
 /**
- * Compact layer toggles: Clean view · Hazard · Homes (last two multi-select).
+ * Compact layer toggles: Clean · Hazard · Homes · Statistical outlook.
  */
 export function MapLayerControls({ prefs, onChange, className = "" }: Props) {
   const t = useTranslations("map");
-  const isClean = !prefs.showHomes && !prefs.showHazard;
+  const isClean =
+    !prefs.showHomes && !prefs.showHazard && !prefs.showOutlook;
 
   return (
     <div
@@ -57,6 +58,17 @@ export function MapLayerControls({ prefs, onChange, className = "" }: Props) {
         onClick={() => onChange({ ...prefs, showHomes: !prefs.showHomes })}
       >
         {t("layerHomes")}
+      </button>
+      <button
+        type="button"
+        className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${toggleClass(prefs.showOutlook)}`}
+        aria-pressed={prefs.showOutlook}
+        data-testid="toggle-outlook"
+        onClick={() =>
+          onChange({ ...prefs, showOutlook: !prefs.showOutlook })
+        }
+      >
+        {t("layerOutlook")}
       </button>
     </div>
   );

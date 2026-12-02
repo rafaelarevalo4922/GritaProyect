@@ -16,10 +16,11 @@ describe("map layer prefs", () => {
     }
   });
 
-  it("defaults to homes on and hazard off", () => {
+  it("defaults to homes, hazard, and outlook on", () => {
     expect(DEFAULT_MAP_LAYER_PREFS).toEqual({
       showHomes: true,
-      showHazard: false,
+      showHazard: true,
+      showOutlook: true,
     });
   });
 
@@ -27,14 +28,28 @@ describe("map layer prefs", () => {
     expect(cleanViewPrefs()).toEqual({
       showHomes: false,
       showHazard: false,
+      showOutlook: false,
     });
   });
 
   it("round-trips through localStorage", () => {
-    saveMapLayerPrefs({ showHomes: true, showHazard: true });
+    saveMapLayerPrefs({ showHomes: true, showHazard: true, showOutlook: false });
     expect(loadMapLayerPrefs()).toEqual({
       showHomes: true,
       showHazard: true,
+      showOutlook: false,
+    });
+  });
+
+  it("fills missing outlook from fallback when loading older prefs", () => {
+    window.localStorage.setItem(
+      MAP_LAYER_STORAGE_KEY,
+      JSON.stringify({ showHomes: false, showHazard: true }),
+    );
+    expect(loadMapLayerPrefs()).toEqual({
+      showHomes: false,
+      showHazard: true,
+      showOutlook: DEFAULT_MAP_LAYER_PREFS.showOutlook,
     });
   });
 

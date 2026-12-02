@@ -38,6 +38,100 @@ body {
   z-index: 0;
 }
 
+/* Statistical outlook pulses (concentric rings that expand and fade) */
+.grieta-pulse-marker {
+  background: transparent !important;
+  border: none !important;
+  pointer-events: auto !important;
+}
+
+.grieta-pulse {
+  position: relative;
+  width: var(--pulse-size, 40px);
+  height: var(--pulse-size, 40px);
+}
+
+.grieta-pulse__core {
+  position: absolute;
+  inset: 38%;
+  border-radius: 999px;
+  background: #c8553d;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.grieta-pulse.is-l4 .grieta-pulse__core {
+  background: #8f1d2c;
+}
+.grieta-pulse.is-l3 .grieta-pulse__core {
+  background: #c8553d;
+}
+.grieta-pulse.is-l2 .grieta-pulse__core {
+  background: #e08a2e;
+}
+.grieta-pulse.is-l1 .grieta-pulse__core {
+  background: #c9b02b;
+}
+
+.grieta-pulse__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid #c8553d;
+  opacity: 0.8;
+  animation: grieta-pulse-ring var(--pulse-speed, 1.8s) ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.grieta-pulse.is-l4 .grieta-pulse__ring {
+  border-color: #8f1d2c;
+}
+.grieta-pulse.is-l3 .grieta-pulse__ring {
+  border-color: #c8553d;
+}
+.grieta-pulse.is-l2 .grieta-pulse__ring {
+  border-color: #e08a2e;
+}
+
+.grieta-pulse__ring--delay {
+  animation-delay: calc(var(--pulse-speed, 1.8s) * 0.33);
+}
+
+.grieta-pulse__ring--delay2 {
+  animation-delay: calc(var(--pulse-speed, 1.8s) * 0.66);
+}
+
+@keyframes grieta-pulse-ring {
+  0% {
+    transform: scale(0.28);
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grieta-pulse__ring {
+    animation: none !important;
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+  .grieta-pulse__ring--delay {
+    transform: scale(0.75);
+    opacity: 0.28;
+  }
+  .grieta-pulse__ring--delay2 {
+    transform: scale(0.5);
+    opacity: 0.2;
+  }
+}
+
 @keyframes xray-sway {
   0%,
   100% {

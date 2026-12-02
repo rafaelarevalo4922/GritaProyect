@@ -18,6 +18,7 @@ import {
   type MapLayerPrefs,
 } from "@/lib/map/layer-prefs";
 import { CITY_HAZARD_LEVEL } from "@/lib/map/demo-cells";
+import { listSeismicHotspots } from "@/lib/map/seismic-outlook";
 import type { MapCell, MapCity } from "@/lib/map/types";
 import { Link } from "@/i18n/navigation";
 
@@ -81,14 +82,17 @@ export function MapView() {
     setLayerPrefs((prev) => {
       const next = {
         ...prev,
-        // Keep homes samples on; always show seismicity/hazard wash.
         showHomes: true,
         showHazard: true,
+        // Keep statistical outlook visible when changing cities.
+        showOutlook: prev.showOutlook || id === "all",
       };
       saveMapLayerPrefs(next);
       return next;
     });
   }, []);
+
+  const outlookHotspots = useMemo(() => listSeismicHotspots(24), []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -196,6 +200,16 @@ export function MapView() {
           </button>
         </div>
 
+        {layerPrefs.showOutlook ? (
+          <p
+            className="mb-3 rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)] px-3 py-2 text-xs text-[var(--color-ink-muted)]"
+            role="note"
+            data-testid="outlook-note"
+          >
+            {t("outlookNote")}
+          </p>
+        ) : null}
+
         <VulnerabilityMap
           cells={cells}
           center={city.center}
@@ -208,12 +222,21 @@ export function MapView() {
           showHazard={layerPrefs.showHazard}
           hazardUrl={hazardUrl}
           smoothView={smoothView}
+          showOutlook={layerPrefs.showOutlook}
+          outlookHotspots={outlookHotspots}
+          outlookSubtitle={(h) =>
+            t("outlookTooltip", {
+              count: h.eventCount,
+              level: h.hazardLevel,
+            })
+          }
           fitToCells={cityId !== "all"}
         />
 
         <MapLegend
           showVulnerability={layerPrefs.showHomes}
           showHazard={layerPrefs.showHazard}
+          showOutlook={layerPrefs.showOutlook}
           isDemo={isDemo}
           hazardSource={t("hazardSource")}
           hazardUnverified

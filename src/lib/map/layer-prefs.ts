@@ -1,19 +1,22 @@
 /**
- * Persist map overlay choices (homes / hazard) in localStorage.
+ * Persist map overlay choices in localStorage.
  * Failures are swallowed — private mode / blocked storage must not break the map.
  */
 
 export type MapLayerPrefs = {
   showHomes: boolean;
   showHazard: boolean;
+  /** Statistical recurrence hotspots with pulse animation (not a timed forecast). */
+  showOutlook: boolean;
 };
 
-export const MAP_LAYER_STORAGE_KEY = "grieta.mapLayers.v1";
+export const MAP_LAYER_STORAGE_KEY = "grieta.mapLayers.v2";
 
-/** Landing + community defaults: Homes ON, Hazard ON so zone danger is visible. */
+/** Defaults: hazard + outlook on so the map feels alive on first visit. */
 export const DEFAULT_MAP_LAYER_PREFS: MapLayerPrefs = {
   showHomes: true,
   showHazard: true,
+  showOutlook: true,
 };
 
 export function loadMapLayerPrefs(
@@ -33,6 +36,10 @@ export function loadMapLayerPrefs(
         typeof parsed.showHazard === "boolean"
           ? parsed.showHazard
           : fallback.showHazard,
+      showOutlook:
+        typeof parsed.showOutlook === "boolean"
+          ? parsed.showOutlook
+          : fallback.showOutlook,
     };
   } catch {
     return fallback;
@@ -49,5 +56,5 @@ export function saveMapLayerPrefs(prefs: MapLayerPrefs): void {
 }
 
 export function cleanViewPrefs(): MapLayerPrefs {
-  return { showHomes: false, showHazard: false };
+  return { showHomes: false, showHazard: false, showOutlook: false };
 }
