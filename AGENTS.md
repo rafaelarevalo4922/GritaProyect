@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-This repository is spec-driven. Any agent (Kiro, Cursor, Claude, others) follows this workflow.
+This repository is spec-driven. Agents working in Kiro follow this workflow.
 
 ## Before writing code
 1. Read `.kiro/steering/hackathon-rules.md` (mandatory competition rules), `product.md`, `tech.md`, `structure.md`.

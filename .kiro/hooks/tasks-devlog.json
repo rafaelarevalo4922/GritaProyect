@@ -7,6 +7,6 @@
   },
   "then": {
     "type": "prompt",
-    "prompt": "A task checkbox changed. Append a DEVLOG.md entry using: YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Cursor | other> · summary · decisions · tests. Do not invent passing tests."
+    "prompt": "A task checkbox changed. Append a DEVLOG.md entry using: YYYY-MM-DD · <story id> · Tool: <Kiro IDE | Kiro CLI> · summary · decisions · tests. Do not invent passing tests."
   }
 }

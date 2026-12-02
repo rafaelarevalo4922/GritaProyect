@@ -5,8 +5,8 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 /** Delay before edge cracks start opening on their own. */
 const INTRO_MS = 3000;
-/** Fraction revealed by the timed intro (before heavy scroll). */
-const INTRO_PROGRESS = 0.28;
+/** Minimum reveal after intro (fraction of first viewport). */
+const INTRO_VIEW_FRAC = 0.38;
 
 const VIEW_W = 90;
 const VIEW_H = 2400;
@@ -22,9 +22,6 @@ function silhouetteFromSpine(spine: CrackNode[]): string {
   return `M ${left[0]} L ${left.slice(1).join(" L ")} L ${right.join(" L ")} Z`;
 }
 
-/**
- * Jagged edge spine (lightning / root style) — abrupt angles, not soft sine waves.
- */
 function buildEdgeSpine(seed: number): CrackNode[] {
   const nodes: CrackNode[] = [];
   let x = 16;
@@ -40,7 +37,6 @@ function buildEdgeSpine(seed: number): CrackNode[] {
     nodes.push({ x, y, w: taper * fat });
     const dy = 28 + Math.abs(zag) * 3;
     y += dy;
-    // Occasional sharp sideways kink
     if (step % 4 === 2) {
       x = Math.max(8, Math.min(36, x + (step % 2 === 0 ? 8 : -7)));
       nodes.push({
@@ -77,14 +73,12 @@ function edgeBranches(
           y: prev.y + 10 + s * 9 + Math.abs(kink),
           w: Math.max(0.2, 1.7 - s * 0.32),
         });
-        // Capillary fork
         if (s === 2 || s === 4) {
           branch.push({
             x: prev.x + direction * (4 + s * 3),
             y: prev.y + 22 + s * 4,
             w: Math.max(0.18, 0.9 - s * 0.12),
           });
-          // Return toward main fork tip so silhouette stays a thin arm
           branch.push({
             x: prev.x + direction * (6 + s * 2.6),
             y: prev.y + 10 + s * 9,
@@ -136,26 +130,28 @@ const RIGHT_CAPS = capillaryStrokes(RIGHT_SPINE, -1, 47);
 
 type EdgeProps = {
   side: "left" | "right";
-  progress: number;
+  /** Pixel height of the crack from the top of the page. */
+  extentPx: number;
   introReady: boolean;
   scrollDriving: boolean;
 };
 
-function EdgeCrack({ side, progress, introReady, scrollDriving }: EdgeProps) {
-  const localProgress =
-    side === "right" ? Math.max(0, progress - 0.06) : progress;
-  const hiddenPct = Math.max(0, Math.min(100, (1 - localProgress) * 100));
+function EdgeCrack({ side, extentPx, introReady, scrollDriving }: EdgeProps) {
   const main = side === "left" ? LEFT_MAIN : RIGHT_MAIN;
   const branches = side === "left" ? LEFT_BRANCHES : RIGHT_BRANCHES;
   const caps = side === "left" ? LEFT_CAPS : RIGHT_CAPS;
   const flip = side === "right";
+  // Right edge lags a few px so both sides rip in sequence.
+  const height = Math.max(0, side === "right" ? extentPx - 48 : extentPx);
 
   return (
     <div
       className={[
-        "pointer-events-none absolute inset-y-0 z-[3] w-[min(9vw,3.75rem)] select-none opacity-80 sm:w-[min(8vw,4.25rem)] md:w-[4.5rem]",
+        "pointer-events-none fixed top-0 z-[3] overflow-hidden select-none",
+        "w-[min(7.5vw,2.75rem)] sm:w-[min(7vw,3.25rem)] md:w-[3.75rem]",
         side === "left" ? "left-0" : "right-0",
       ].join(" ")}
+      style={{ height }}
       aria-hidden
       data-testid={`landing-edge-crack-${side}`}
       data-intro={introReady ? "open" : "pending"}
@@ -164,56 +160,47 @@ function EdgeCrack({ side, progress, introReady, scrollDriving }: EdgeProps) {
       <svg
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         preserveAspectRatio="none"
-        className="h-full w-full overflow-visible"
+        className="grieta-page-crack__body h-full w-full"
+        style={{
+          transform: flip ? "scaleX(-1)" : undefined,
+          transformOrigin: "center",
+          minHeight: "100%",
+        }}
       >
+        <g fill="#ddd7ce" opacity={0.4} transform="translate(1.2, 0)">
+          <path d={main} />
+          {branches.map((d, i) => (
+            <path key={`rim-${i}`} d={d} />
+          ))}
+        </g>
+        <g fill="#0a0e14" opacity={0.9}>
+          <path d={main} />
+          {branches.map((d, i) => (
+            <path key={`void-${i}`} d={d} />
+          ))}
+        </g>
         <g
-          className="grieta-page-crack__body"
-          style={{
-            clipPath: `inset(0 0 ${hiddenPct}% 0)`,
-            transform: flip ? "scaleX(-1)" : undefined,
-            transformOrigin: "center",
-          }}
+          fill="none"
+          stroke="#0a0e14"
+          strokeWidth={1.05}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity={0.75}
         >
-          {/* Chip highlight */}
-          <g fill="#ddd7ce" opacity={0.45} transform="translate(1.2, 0)">
-            <path d={main} />
-            {branches.map((d, i) => (
-              <path key={`rim-${i}`} d={d} />
-            ))}
-          </g>
-
-          {/* Black void trunk + forks */}
-          <g fill="#0a0e14" opacity={0.92}>
-            <path d={main} />
-            {branches.map((d, i) => (
-              <path key={`void-${i}`} d={d} />
-            ))}
-          </g>
-
-          {/* Capillary spider cracks */}
-          <g
-            fill="none"
-            stroke="#0a0e14"
-            strokeWidth={1.05}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity={0.78}
-          >
-            {caps.map((d) => (
-              <path key={d} d={d} />
-            ))}
-          </g>
-          <g
-            fill="none"
-            stroke="#cfc8bc"
-            strokeWidth={0.55}
-            strokeLinecap="round"
-            opacity={0.35}
-          >
-            {caps.map((d) => (
-              <path key={`hi-${d}`} d={d} />
-            ))}
-          </g>
+          {caps.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+        <g
+          fill="none"
+          stroke="#cfc8bc"
+          strokeWidth={0.55}
+          strokeLinecap="round"
+          opacity={0.3}
+        >
+          {caps.map((d) => (
+            <path key={`hi-${d}`} d={d} />
+          ))}
         </g>
       </svg>
     </div>
@@ -221,45 +208,50 @@ function EdgeCrack({ side, progress, introReady, scrollDriving }: EdgeProps) {
 }
 
 /**
- * Edge-only page cracks: left + right margins rip open on intro / scroll.
- * Lightning-style branching stays in the margins so content stays clear.
+ * Fixed edge cracks whose tip descends with scroll (grows downward).
  */
 export function LandingPageCrack() {
   const reduced = useReducedMotion();
-  const [progress, setProgress] = useState(reduced ? 1 : 0);
+  const [extentPx, setExtentPx] = useState(0);
   const [introReady, setIntroReady] = useState(reduced);
   const [scrollDriving, setScrollDriving] = useState(false);
 
   useEffect(() => {
     if (reduced) {
-      setProgress(1);
+      setExtentPx(
+        typeof document !== "undefined"
+          ? document.documentElement.scrollHeight
+          : 0,
+      );
+      setIntroReady(true);
       return;
     }
 
     let raf = 0;
-    let introFloor = 0;
+    let floor = 0;
     let scrolledPastIntro = false;
 
     const measure = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollP = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      if (scrollP > introFloor + 0.02) scrolledPastIntro = true;
+      const vh = window.innerHeight;
+      const docH = document.documentElement.scrollHeight;
+      // Tip follows the bottom of the viewport as you scroll.
+      const tip = Math.min(docH, window.scrollY + vh);
+      if (tip > floor + 8) scrolledPastIntro = true;
       if (scrolledPastIntro) setScrollDriving(true);
-      setProgress(Math.max(introFloor, scrollP));
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(measure);
+      setExtentPx(Math.max(floor, tip));
     };
 
     const timer = window.setTimeout(() => {
-      introFloor = INTRO_PROGRESS;
+      floor = Math.round(window.innerHeight * INTRO_VIEW_FRAC);
       setIntroReady(true);
       measure();
     }, INTRO_MS);
 
     measure();
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(measure);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
@@ -275,13 +267,13 @@ export function LandingPageCrack() {
     <div data-testid="landing-page-crack" aria-hidden>
       <EdgeCrack
         side="left"
-        progress={progress}
+        extentPx={extentPx}
         introReady={introReady}
         scrollDriving={scrollDriving}
       />
       <EdgeCrack
         side="right"
-        progress={progress}
+        extentPx={extentPx}
         introReady={introReady}
         scrollDriving={scrollDriving}
       />

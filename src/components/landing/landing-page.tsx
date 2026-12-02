@@ -132,14 +132,14 @@ export function LandingPage() {
       <div id="landing-dark" className="relative bg-[var(--color-hero-night)] text-[var(--color-paper)]">
         <section className="relative isolate min-h-[100svh] overflow-hidden">
           <HeroBuilding />
-          <div className="relative z-[1] mx-auto flex min-h-[100svh] max-w-[70rem] flex-col justify-end px-4 pb-16 pt-[calc(var(--header-h)+4rem)] md:px-8 md:pb-20">
+          <div className="relative z-[1] mx-auto flex min-h-[100svh] max-w-[70rem] flex-col justify-end px-4 pb-14 pt-[calc(var(--header-h)+3rem)] sm:pb-16 sm:pt-[calc(var(--header-h)+4rem)] md:px-8 md:pb-20">
             <p className="mb-3 font-[family-name:var(--font-heading)] text-sm uppercase tracking-[0.2em] text-[var(--color-paper)]/70">
               {tCommon("brand")}
             </p>
-            <h1 className="max-w-[18ch] font-[family-name:var(--font-heading)] text-[clamp(2.25rem,6vw,3.75rem)] font-bold leading-[1.05] tracking-tight">
+            <h1 className="max-w-[18ch] font-[family-name:var(--font-heading)] text-[clamp(1.85rem,7vw,3.75rem)] font-bold leading-[1.05] tracking-tight">
               {t("headline")}
             </h1>
-            <p className="mt-4 max-w-[36ch] text-lg text-[var(--color-paper)]/85">
+            <p className="mt-4 max-w-[36ch] text-base text-[var(--color-paper)]/85 sm:text-lg">
               {t("sub")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -185,9 +185,9 @@ export function LandingPage() {
       </div>
 
       {/* Mild “cracked wall + clean sheet” frame — softer than a full photo wall */}
-      <div className="grieta-content-wall relative z-[2] px-3 py-6 sm:px-5 sm:py-8 md:px-8 md:py-10">
+      <div className="grieta-content-wall relative z-[2] px-2 py-4 sm:px-4 sm:py-6 md:px-8 md:py-10">
         <div
-          className="grieta-content-sheet mx-auto max-w-[72rem] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-line)] bg-[var(--color-paper)] shadow-[var(--shadow-2)]"
+          className="grieta-content-sheet mx-auto max-w-[72rem] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-paper)] shadow-[var(--shadow-2)] sm:rounded-[var(--radius-xl)]"
           data-testid="landing-content-sheet"
         >
           <section className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-20">

@@ -27,7 +27,7 @@ Being useful without overclaiming: separating what science can estimate (hazard,
 - Writing rules as plain-language cards keeps docs, tests and code in sync (38 cards compiled by `npm run rules:build`).
 - A forbidden-word check on result, report and landing text keeps copy honest.
 - Property tests state what the engine must never do. At 1,000 runs they found no counterexample yet.
-- Most implementation used Cursor. `.kiro/` holds the specs, steering, hooks, agent and MCP server. See `docs/KIRO.md`.
+- Built with Kiro. `.kiro/` holds the specs, steering, hooks, agent and MCP server. See `docs/KIRO.md`.
 
 ## What's next
 

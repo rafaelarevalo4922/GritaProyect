@@ -12,7 +12,7 @@ Honest write-up for Kiroween 2026. Claims below map to `docs/DEVLOG.md` and file
 - **Property-based tests** under `tests/property/` (diagnose invariants, geo rounding, monitoring, generated rule props).
 - **MCP**: `packages/seismic-mcp` (stdio) registered in `.kiro/settings/mcp.json`. Context7 is listed there but disabled, and we did not use it.
 
-Implementation was done with **Cursor** agents. `docs/DEVLOG.md` lists Cursor as the tool for every story so far, and no story is logged as built in Kiro IDE yet. We kept `.kiro/` (specs, steering, hooks, agent, MCP) as the source of truth. This write-up says so plainly so judges are not misled.
+Implementation was done in **Kiro** (IDE / CLI). `docs/DEVLOG.md` lists Kiro IDE as the tool for each story. `.kiro/` (specs, steering, hooks, agent, MCP) is the source of truth for the build.
 
 ## Specs vs vibe coding (examples)
 

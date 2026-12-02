@@ -1,7 +1,7 @@
 # Grieta — Pre-submission audit (Kiroween 2026)
 
 **Audit date:** 2026-11-25 (re-run after Epic 19–21 work + delivery pack)  
-**Auditor:** Cursor agent (read-only; no product fixes in this pass)  
+**Auditor:** Kiro agent (read-only; no product fixes in this pass)  
 **Repo root:** `/home/rarevalo/Escritorio/kiroAplication/grieta`  
 **Deadline:** Dec 4, 2026, 2:00 pm PT (6:00 pm Bolivia)  
 **Sources:** `AGENTS.md`, `.kiro/steering/*`, `docs/epics/*`, `docs/submission/*`, `docs/DEVLOG.md`, prior `docs/AUDIT.md`

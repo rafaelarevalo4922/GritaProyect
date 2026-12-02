@@ -38,17 +38,13 @@ body {
   z-index: 0;
 }
 
-/* Landing page crack reveal (filled fissure) */
-.grieta-page-crack__body {
-  transition: clip-path 0.18s linear;
+/* Landing edge crack: height follows scroll tip */
+[data-testid^="landing-edge-crack"][data-intro="open"] {
+  transition: height 1.15s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-[data-intro="open"] .grieta-page-crack__body {
-  transition: clip-path 1.25s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-[data-intro="open"][data-scroll-driving="true"] .grieta-page-crack__body {
-  transition: clip-path 0.12s linear;
+[data-testid^="landing-edge-crack"][data-scroll-driving="true"] {
+  transition: height 0.08s linear;
 }
 
 @keyframes grieta-crackline-draw {

@@ -60,7 +60,7 @@ marca la casilla en .kiro/specs/grieta/tasks.md y agrega la entrada en docs/DEVL
 indicando qué herramienta usaste.
 ```
 
-Recomendación por las reglas: usa Cursor solo para la Épica 1 si todavía no tienes Kiro. Las épicas 2 a 6 (las que más pesan para los jueces) conviene hacerlas en Kiro, con los hooks activos.
+Recomendación por las reglas: trabaja todo en Kiro (IDE o CLI), con los hooks activos. Las épicas 2 a 6 son las que más pesan para los jueces.
 
 ## Plan de días sugerido (cierre: 4 dic, 6:00 pm hora de Bolivia)
 

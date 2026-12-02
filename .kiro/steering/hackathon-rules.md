@@ -36,10 +36,10 @@ Source: official Kiroween 2026 page and rules on Devpost (kiroween.devpost.com a
 7. Video not longer than 3 minutes.
 
 ## Tool-agnostic rule
-- Specs and steering live only in `.kiro/`. No editor-specific source-of-truth files (`.cursor/rules`, `.cursorrules`, `.windsurfrules`...). A pointer file may only say "read AGENTS.md and .kiro/".
+- Specs and steering live only in `.kiro/`. No editor-specific source-of-truth files outside `.kiro/`. A pointer file may only say "read AGENTS.md and .kiro/".
 - The project runs with plain `npm` commands; no editor-specific dependencies.
 - Every story is tracked in `.kiro/specs/grieta/tasks.md`.
-- `docs/DEVLOG.md` records **which tool built each story** (Kiro IDE / Kiro CLI / other). The write-up must reflect real Kiro usage.
+- `docs/DEVLOG.md` records **which Kiro surface built each story** (Kiro IDE / Kiro CLI). The write-up must reflect real Kiro usage.
 
 ## Judging (20% each)
 Potential impact · Technological implementation (deliberate, varied Kiro use) · Design (complete, polished) · Innovation/idea (unusual combinations, public data) · Presentation (end-to-end video, problem + audience, memorable). Stage one is pass/fail on theme fit and required tools.

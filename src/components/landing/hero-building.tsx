@@ -39,7 +39,7 @@ export function HeroBuilding() {
 
       <div
         className={[
-          "grieta-hero-building absolute bottom-[-2%] right-[-4%] h-[108%] w-[min(72%,38rem)] origin-bottom md:right-[0%] md:w-[min(56%,40rem)]",
+          "grieta-hero-building absolute bottom-[-2%] right-[-8%] h-[100%] w-[min(92%,20rem)] origin-bottom opacity-55 sm:right-[-4%] sm:w-[min(78%,28rem)] sm:opacity-80 md:right-[0%] md:h-[108%] md:w-[min(56%,40rem)] md:opacity-100",
           phase === "quake" ? "grieta-hero-building--quake" : "",
         ].join(" ")}
       >
