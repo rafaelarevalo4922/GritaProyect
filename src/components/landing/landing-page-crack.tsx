@@ -28,46 +28,46 @@ function silhouetteFromSpine(spine: CrackNode[]): string {
 
 /** Main vertical fissure — wide at the top, tapering, irregular. */
 const MAIN_SPINE: CrackNode[] = [
-  { x: 78, y: 0, w: 11 },
-  { x: 72, y: 48, w: 9.5 },
-  { x: 86, y: 92, w: 8.2 },
-  { x: 64, y: 148, w: 7.4 },
-  { x: 70, y: 198, w: 6.8 },
-  { x: 94, y: 255, w: 6.2 },
-  { x: 58, y: 318, w: 5.8 },
-  { x: 66, y: 372, w: 5.4 },
-  { x: 48, y: 430, w: 5.1 },
-  { x: 74, y: 488, w: 4.8 },
-  { x: 88, y: 545, w: 4.5 },
-  { x: 52, y: 610, w: 4.3 },
-  { x: 68, y: 668, w: 4.1 },
-  { x: 42, y: 730, w: 3.9 },
-  { x: 76, y: 792, w: 3.7 },
-  { x: 60, y: 850, w: 3.5 },
-  { x: 82, y: 910, w: 3.4 },
-  { x: 54, y: 972, w: 3.2 },
-  { x: 70, y: 1035, w: 3.1 },
-  { x: 46, y: 1098, w: 2.95 },
-  { x: 78, y: 1160, w: 2.85 },
-  { x: 62, y: 1225, w: 2.75 },
-  { x: 90, y: 1288, w: 2.65 },
-  { x: 50, y: 1355, w: 2.55 },
-  { x: 72, y: 1418, w: 2.45 },
-  { x: 58, y: 1480, w: 2.35 },
-  { x: 84, y: 1545, w: 2.25 },
-  { x: 48, y: 1610, w: 2.15 },
-  { x: 66, y: 1675, w: 2.05 },
-  { x: 80, y: 1740, w: 1.95 },
-  { x: 54, y: 1805, w: 1.85 },
-  { x: 70, y: 1870, w: 1.7 },
+  { x: 78, y: 0, w: 16 },
+  { x: 72, y: 48, w: 14 },
+  { x: 86, y: 92, w: 12 },
+  { x: 64, y: 148, w: 11 },
+  { x: 70, y: 198, w: 10 },
+  { x: 94, y: 255, w: 9.2 },
+  { x: 58, y: 318, w: 8.6 },
+  { x: 66, y: 372, w: 8 },
+  { x: 48, y: 430, w: 7.4 },
+  { x: 74, y: 488, w: 7 },
+  { x: 88, y: 545, w: 6.5 },
+  { x: 52, y: 610, w: 6.1 },
+  { x: 68, y: 668, w: 5.7 },
+  { x: 42, y: 730, w: 5.4 },
+  { x: 76, y: 792, w: 5.1 },
+  { x: 60, y: 850, w: 4.8 },
+  { x: 82, y: 910, w: 4.5 },
+  { x: 54, y: 972, w: 4.2 },
+  { x: 70, y: 1035, w: 4 },
+  { x: 46, y: 1098, w: 3.7 },
+  { x: 78, y: 1160, w: 3.5 },
+  { x: 62, y: 1225, w: 3.3 },
+  { x: 90, y: 1288, w: 3.1 },
+  { x: 50, y: 1355, w: 2.95 },
+  { x: 72, y: 1418, w: 2.8 },
+  { x: 58, y: 1480, w: 2.65 },
+  { x: 84, y: 1545, w: 2.5 },
+  { x: 48, y: 1610, w: 2.35 },
+  { x: 66, y: 1675, w: 2.2 },
+  { x: 80, y: 1740, w: 2.05 },
+  { x: 54, y: 1805, w: 1.9 },
+  { x: 70, y: 1870, w: 1.75 },
   { x: 60, y: 1935, w: 1.55 },
   { x: 74, y: 2000, w: 1.4 },
-  { x: 56, y: 2065, w: 1.25 },
-  { x: 68, y: 2130, w: 1.1 },
-  { x: 62, y: 2195, w: 0.95 },
-  { x: 70, y: 2260, w: 0.75 },
-  { x: 64, y: 2320, w: 0.55 },
-  { x: 66, y: 2400, w: 0.35 },
+  { x: 56, y: 2065, w: 1.2 },
+  { x: 68, y: 2130, w: 1.05 },
+  { x: 62, y: 2195, w: 0.9 },
+  { x: 70, y: 2260, w: 0.7 },
+  { x: 64, y: 2320, w: 0.5 },
+  { x: 66, y: 2400, w: 0.3 },
 ];
 
 const BRANCH_LEFT: CrackNode[] = [
@@ -189,7 +189,7 @@ export function LandingPageCrack() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-y-0 right-0 z-[3] w-[min(36vw,12rem)] select-none md:w-[min(28vw,14rem)]"
+      className="pointer-events-none absolute inset-y-0 right-[8%] z-[3] w-[min(42vw,15rem)] select-none md:right-[14%] md:w-[min(32vw,16rem)]"
       aria-hidden
       data-testid="landing-page-crack"
       data-intro={introReady ? "open" : "pending"}
@@ -204,15 +204,15 @@ export function LandingPageCrack() {
           className="grieta-page-crack__body"
           style={{ clipPath: `inset(0 0 ${hiddenPct}% 0)` }}
         >
-          {/* Light rim — reads on the night hero */}
-          <g fill="#f6f3ee" opacity={0.55} transform="translate(1.2, 0)">
+          {/* Bright rim — punchier on the concrete facade */}
+          <g fill="#f6f3ee" opacity={0.78} transform="translate(1.6, 0)">
             {FILLS.map((d, i) => (
               <path key={`light-${i}`} d={d} />
             ))}
           </g>
 
-          {/* Dark core — reads on paper sections */}
-          <g fill="#142033" opacity={0.72}>
+          {/* Dark core void */}
+          <g fill="#0b1018" opacity={0.88}>
             {FILLS.map((d, i) => (
               <path key={`dark-${i}`} d={d} />
             ))}
@@ -222,9 +222,9 @@ export function LandingPageCrack() {
           <path
             d={FILLS[0]}
             fill="none"
-            stroke="#5aa8a8"
-            strokeWidth={1.1}
-            opacity={0.45}
+            stroke="#7ec8c8"
+            strokeWidth={1.4}
+            opacity={0.55}
           />
 
           {/* Micro fractures */}

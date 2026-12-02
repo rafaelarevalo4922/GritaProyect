@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { AppHeader } from "@/components/layout/app-header";
 import { LandingDashboard } from "@/components/landing/landing-dashboard";
 import { LandingPageCrack } from "@/components/landing/landing-page-crack";
+import { HeroBuilding } from "@/components/landing/hero-building";
 import { MapLayerControls } from "@/components/map/map-layer-controls";
 import { MapLegend } from "@/components/map/map-legend";
 import { CitySwitcher } from "@/components/map/city-switcher";
@@ -130,15 +131,8 @@ export function LandingPage() {
       {/* Dark band: hero + dashboard — sticky header stays night-toned while this is on screen */}
       <div id="landing-dark" className="relative bg-[var(--color-hero-night)] text-[var(--color-paper)]">
         <section className="relative isolate min-h-[100svh] overflow-hidden">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-40"
-            style={{
-              background:
-                "radial-gradient(ellipse 80% 60% at 70% 40%, #1a3a5c 0%, transparent 55%), linear-gradient(180deg, transparent 55%, #0b1c33 100%)",
-            }}
-            aria-hidden
-          />
-          <div className="relative mx-auto flex min-h-[100svh] max-w-[70rem] flex-col justify-end px-4 pb-16 pt-[calc(var(--header-h)+4rem)] md:px-8 md:pb-20">
+          <HeroBuilding />
+          <div className="relative z-[1] mx-auto flex min-h-[100svh] max-w-[70rem] flex-col justify-end px-4 pb-16 pt-[calc(var(--header-h)+4rem)] md:px-8 md:pb-20">
             <p className="mb-3 font-[family-name:var(--font-heading)] text-sm uppercase tracking-[0.2em] text-[var(--color-paper)]/70">
               {tCommon("brand")}
             </p>
