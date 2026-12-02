@@ -7,7 +7,9 @@
       "map": "Map",
       "pros": "Pros",
       "settings": "Settings",
-      "primary": "Primary"
+      "primary": "Primary",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     },
     "language": {
       "switchTo": "ES",

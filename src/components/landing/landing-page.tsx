@@ -8,7 +8,6 @@ import { Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
 import { AppHeader } from "@/components/layout/app-header";
 import { LandingDashboard } from "@/components/landing/landing-dashboard";
-import { LandingPageCrack } from "@/components/landing/landing-page-crack";
 import { HeroBuilding } from "@/components/landing/hero-building";
 import { MapLayerControls } from "@/components/map/map-layer-controls";
 import { MapLegend } from "@/components/map/map-legend";
@@ -125,26 +124,25 @@ export function LandingPage() {
 
   return (
     <div className="relative overflow-x-hidden bg-[var(--color-paper)] text-[var(--color-ink)]">
-      <LandingPageCrack />
       <AppHeader darkZoneId="landing-dark" initialTone="dark" />
 
       {/* Dark band: hero + dashboard — sticky header stays night-toned while this is on screen */}
       <div id="landing-dark" className="relative bg-[var(--color-hero-night)] text-[var(--color-paper)]">
         <section className="relative isolate min-h-[100svh] overflow-hidden">
           <HeroBuilding />
-          <div className="relative z-[1] mx-auto flex min-h-[100svh] max-w-[70rem] flex-col justify-end px-4 pb-14 pt-[calc(var(--header-h)+3rem)] sm:pb-16 sm:pt-[calc(var(--header-h)+4rem)] md:px-8 md:pb-20">
-            <p className="mb-3 font-[family-name:var(--font-heading)] text-sm uppercase tracking-[0.2em] text-[var(--color-paper)]/70">
+          <div className="relative z-[1] mx-auto flex min-h-[100svh] max-w-[var(--content-max)] flex-col justify-end px-4 pb-12 pt-[calc(var(--header-h)+2.5rem)] sm:pb-16 sm:pt-[calc(var(--header-h)+3.5rem)] md:px-8 md:pb-20">
+            <p className="mb-2 font-[family-name:var(--font-heading)] text-[length:var(--text-caption)] uppercase tracking-[0.18em] text-[var(--color-paper)]/70 sm:mb-3 sm:tracking-[0.2em]">
               {tCommon("brand")}
             </p>
-            <h1 className="max-w-[18ch] font-[family-name:var(--font-heading)] text-[clamp(1.85rem,7vw,3.75rem)] font-bold leading-[1.05] tracking-tight">
+            <h1 className="max-w-[16ch] font-[family-name:var(--font-heading)] text-[length:var(--text-display)] font-bold leading-[var(--leading-tight)] tracking-tight sm:max-w-[18ch]">
               {t("headline")}
             </h1>
-            <p className="mt-4 max-w-[36ch] text-base text-[var(--color-paper)]/85 sm:text-lg">
+            <p className="mt-3 max-w-[34ch] text-[length:var(--text-body)] text-[var(--color-paper)]/85 sm:mt-4 sm:max-w-[38ch] sm:text-[length:var(--text-body-lg)]">
               {t("sub")}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
               <Link href="/check/location">
-                <Button type="button" className="min-w-[10rem]">
+                <Button type="button" className="min-w-[9rem] sm:min-w-[10rem]">
                   {tCommon("actions.startCheck")}
                 </Button>
               </Link>
@@ -152,7 +150,7 @@ export function LandingPage() {
                 <Button
                   type="button"
                   variant="secondary"
-                  className="min-w-[10rem] border-[var(--color-paper)]/30 bg-transparent text-[var(--color-paper)] hover:bg-[var(--color-paper)]/10"
+                  className="min-w-[9rem] border-[var(--color-paper)]/30 bg-transparent text-[var(--color-paper)] hover:bg-[var(--color-paper)]/10 sm:min-w-[10rem]"
                 >
                   {tCommon("actions.seeDemo")}
                 </Button>
@@ -161,7 +159,7 @@ export function LandingPage() {
                 <Button
                   type="button"
                   variant="tertiary"
-                  className="min-w-[10rem] text-[var(--color-paper)] hover:bg-white/10"
+                  className="min-w-[9rem] text-[var(--color-paper)] hover:bg-white/10 sm:min-w-[10rem]"
                 >
                   {t("ctaDashboard")}
                 </Button>
@@ -185,28 +183,28 @@ export function LandingPage() {
       </div>
 
       {/* Mild “cracked wall + clean sheet” frame — softer than a full photo wall */}
-      <div className="grieta-content-wall relative z-[2] px-2 py-4 sm:px-4 sm:py-6 md:px-8 md:py-10">
+      <div className="grieta-content-wall relative z-[2] px-3 py-3 sm:px-6 sm:py-6 md:px-10 md:py-8 lg:px-14 lg:py-10">
         <div
-          className="grieta-content-sheet mx-auto max-w-[72rem] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-paper)] shadow-[var(--shadow-2)] sm:rounded-[var(--radius-xl)]"
+          className="grieta-content-sheet mx-auto max-w-[min(72rem,100%)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-paper)] shadow-[var(--shadow-2)] sm:rounded-[var(--radius-xl)]"
           data-testid="landing-content-sheet"
         >
-          <section className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-20">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+          <section className="mx-auto max-w-[var(--content-max)] px-4 py-10 sm:py-14 md:px-8 md:py-16">
+            <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-title)] font-bold leading-[var(--leading-tight)]">
               {t("how.title")}
             </h2>
-            <p className="mt-2 max-w-[40ch] text-[var(--color-ink-muted)]">
+            <p className="mt-2 max-w-[40ch] text-[length:var(--text-body)] text-[var(--color-ink-muted)]">
               {t("how.sub")}
             </p>
-            <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            <ol className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 md:grid-cols-3">
               {(["1", "2", "3"] as const).map((n) => (
                 <li key={n} className="border-t border-[var(--color-concrete-300)] pt-4">
-                  <p className="text-sm font-semibold text-[var(--color-brand)]">
+                  <p className="text-[length:var(--text-caption)] font-semibold text-[var(--color-brand)]">
                     {t(`how.step${n}.label`)}
                   </p>
-                  <p className="mt-2 font-[family-name:var(--font-heading)] text-xl font-semibold">
+                  <p className="mt-2 font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold">
                     {t(`how.step${n}.title`)}
                   </p>
-                  <p className="mt-2 text-[var(--color-ink-muted)]">
+                  <p className="mt-2 text-[length:var(--text-body)] text-[var(--color-ink-muted)]">
                     {t(`how.step${n}.body`)}
                   </p>
                 </li>
@@ -215,40 +213,40 @@ export function LandingPage() {
           </section>
 
           <section className="border-y border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]">
-            <div className="mx-auto grid max-w-[70rem] gap-10 px-4 py-14 md:grid-cols-2 md:px-8 md:py-16">
+            <div className="mx-auto grid max-w-[var(--content-max)] gap-8 px-4 py-10 sm:gap-10 sm:py-14 md:grid-cols-2 md:px-8 md:py-16">
               <div>
-                <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold">
+                <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-title)] font-bold leading-[var(--leading-tight)]">
                   {t("means.title")}
                 </h2>
-                <p className="mt-3 text-[var(--color-ink-muted)]">{t("means.body")}</p>
+                <p className="mt-3 text-[length:var(--text-body)] text-[var(--color-ink-muted)]">{t("means.body")}</p>
               </div>
               <div>
-                <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold">
+                <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-title)] font-bold leading-[var(--leading-tight)]">
                   {t("means.notTitle")}
                 </h2>
-                <p className="mt-3 text-[var(--color-ink-muted)]">
+                <p className="mt-3 text-[length:var(--text-body)] text-[var(--color-ink-muted)]">
                   {t("means.notBody")}
                 </p>
               </div>
             </div>
           </section>
 
-          <section className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-20">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <section className="mx-auto max-w-[var(--content-max)] px-4 py-10 sm:py-14 md:px-8 md:py-16">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-6 sm:gap-4">
               <div>
-                <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+                <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-title)] font-bold leading-[var(--leading-tight)]">
                   {t("mapTeaser.title")}
                 </h2>
-                <p className="mt-2 max-w-[42ch] text-[var(--color-ink-muted)]">
+                <p className="mt-2 max-w-[42ch] text-[length:var(--text-body)] text-[var(--color-ink-muted)]">
                   {t("mapTeaser.sub")}
                 </p>
               </div>
-              <Link href="/map" className="font-semibold text-[var(--color-brand)] underline-offset-4 hover:underline">
+              <Link href="/map" className="text-[length:var(--text-body)] font-semibold text-[var(--color-brand)] underline-offset-4 hover:underline">
                 {t("mapTeaser.cta")}
               </Link>
             </div>
-            <div className="mb-3 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-3 space-y-2.5 sm:space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                 <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
               </div>
               <CitySwitcher
@@ -257,7 +255,7 @@ export function LandingPage() {
                 onChange={selectCity}
                 testId="landing-city-switcher"
               />
-              <p className="text-xs text-[var(--color-ink-muted)]">
+              <p className="text-[length:var(--text-caption)] text-[var(--color-ink-muted)]">
                 {t("mapTeaser.multiCityHint")}
               </p>
             </div>
@@ -305,32 +303,32 @@ export function LandingPage() {
           </section>
 
           <section className="border-t border-[var(--color-concrete-300)] bg-[var(--color-concrete-100)]/70">
-            <div className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-16">
-              <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+            <div className="mx-auto max-w-[var(--content-max)] px-4 py-10 sm:py-14 md:px-8 md:py-16">
+              <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-title)] font-bold leading-[var(--leading-tight)]">
                 {t("biz.title")}
               </h2>
-              <p className="mt-2 max-w-[44ch] text-[var(--color-ink-muted)]">
+              <p className="mt-2 max-w-[44ch] text-[length:var(--text-body)] text-[var(--color-ink-muted)]">
                 {t("biz.sub")}
               </p>
-              <p className="mt-2 max-w-[52ch] text-sm text-[var(--color-ink-muted)]">
+              <p className="mt-2 max-w-[52ch] text-[length:var(--text-caption)] text-[var(--color-ink-muted)]">
                 {t("biz.note")}
               </p>
-              <ul className="mt-10 grid gap-8 md:grid-cols-3">
+              <ul className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 md:grid-cols-3">
                 {(["engineers", "finance", "cities"] as const).map((key) => (
                   <li key={key}>
-                    <h3 className="font-[family-name:var(--font-heading)] text-xl font-semibold">
+                    <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold">
                       {t(`biz.${key}.title`)}
                     </h3>
-                    <p className="mt-2 text-sm text-[var(--color-ink-muted)]">
+                    <p className="mt-2 text-[length:var(--text-caption)] text-[var(--color-ink-muted)] sm:text-[length:var(--text-body)]">
                       {t(`biz.${key}.body`)}
                     </p>
-                    <p className="mt-3 text-sm font-medium text-[var(--color-ink-muted)]">
+                    <p className="mt-3 text-[length:var(--text-caption)] font-medium text-[var(--color-ink-muted)]">
                       {t(`biz.${key}.price`)}
                     </p>
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 text-sm">
+              <p className="mt-8 text-[length:var(--text-caption)] sm:text-[length:var(--text-body)]">
                 {t("biz.contact")}{" "}
                 <a
                   className="font-semibold underline underline-offset-2"
@@ -342,14 +340,14 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-16">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+          <section className="mx-auto max-w-[var(--content-max)] px-4 py-10 sm:py-14 md:px-8 md:py-16">
+            <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-title)] font-bold leading-[var(--leading-tight)]">
               {t("method.title")}
             </h2>
-            <p className="mt-3 max-w-[52ch] text-[var(--color-ink-muted)]">
+            <p className="mt-3 max-w-[52ch] text-[length:var(--text-body)] text-[var(--color-ink-muted)]">
               {t("method.body")}
             </p>
-            <ul className="mt-6 list-disc space-y-2 pl-5 text-sm text-[var(--color-ink-muted)]">
+            <ul className="mt-6 list-disc space-y-2 pl-5 text-[length:var(--text-caption)] text-[var(--color-ink-muted)] sm:text-[length:var(--text-body)]">
               <li>{t("method.sources.hazard")}</li>
               <li>{t("method.sources.usgs")}</li>
               <li>{t("method.sources.osm")}</li>

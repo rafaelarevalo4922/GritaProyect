@@ -7,7 +7,9 @@
       "map": "Mapa",
       "pros": "Profesionales",
       "settings": "Ajustes",
-      "primary": "Principal"
+      "primary": "Principal",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú"
     },
     "language": {
       "switchTo": "EN",

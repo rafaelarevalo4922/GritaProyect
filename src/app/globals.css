@@ -10,21 +10,19 @@
 
 html {
   max-width: 100vw;
-}
-
-body {
-  max-width: 100vw;
-  /* clip avoids sticky/fixed breakage that overflow-x:hidden can cause */
-  overflow-x: clip;
+  font-size: clamp(15px, 0.25vw + 14.2px, 17px);
 }
 
 body {
   margin: 0;
+  max-width: 100vw;
   min-height: 100vh;
+  /* clip avoids sticky/fixed breakage that overflow-x:hidden can cause */
+  overflow-x: clip;
   background: var(--color-paper);
   color: var(--color-ink);
   font-size: var(--text-body);
-  line-height: 1.5;
+  line-height: var(--leading-body);
 }
 
 *:focus-visible {
@@ -38,15 +36,6 @@ body {
   z-index: 0;
 }
 
-/* Landing edge crack: height follows scroll tip */
-[data-testid^="landing-edge-crack"][data-intro="open"] {
-  transition: height 1.15s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-[data-testid^="landing-edge-crack"][data-scroll-driving="true"] {
-  transition: height 0.08s linear;
-}
-
 @keyframes grieta-crackline-draw {
   from {
     clip-path: inset(0 100% 0 0);
@@ -56,14 +45,14 @@ body {
   }
 }
 
-/* Mild cracked-wall frame behind the clean content sheet */
+/* Soft wall frame behind the clean content sheet — no heavy edge cracks */
 .grieta-content-wall {
-  background-color: #e7e2da;
+  background-color: #ebe7e0;
   background-image:
-    radial-gradient(circle at 12% 18%, rgb(20 32 51 / 0.04) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 78% 42%, rgb(0 0 0 / 0.05) 0 1px, transparent 1.5px),
-    linear-gradient(90deg, rgb(210 204 194 / 0.9) 0%, transparent 9%, transparent 91%, rgb(210 204 194 / 0.9) 100%),
-    linear-gradient(180deg, #ebe6de 0%, #e2ddd4 100%);
+    radial-gradient(circle at 12% 18%, rgb(20 32 51 / 0.03) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 42%, rgb(0 0 0 / 0.035) 0 1px, transparent 1.5px),
+    linear-gradient(90deg, rgb(216 210 200 / 0.55) 0%, transparent 7%, transparent 93%, rgb(216 210 200 / 0.55) 100%),
+    linear-gradient(180deg, #efebe4 0%, #e6e1d8 100%);
   background-size: 8px 8px, 10px 10px, 100% 100%, 100% 100%;
 }
 
@@ -182,10 +171,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grieta-page-crack__body {
-    transition: none !important;
-  }
-
   .grieta-hero-building--quake {
     animation: none !important;
   }

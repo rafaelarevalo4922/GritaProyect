@@ -39,7 +39,7 @@ export function HeroBuilding() {
 
       <div
         className={[
-          "grieta-hero-building absolute bottom-[-2%] right-[-8%] h-[100%] w-[min(92%,20rem)] origin-bottom opacity-55 sm:right-[-4%] sm:w-[min(78%,28rem)] sm:opacity-80 md:right-[0%] md:h-[108%] md:w-[min(56%,40rem)] md:opacity-100",
+          "grieta-hero-building absolute bottom-0 right-[-6%] h-[78%] w-[min(68%,14rem)] origin-bottom opacity-45 sm:right-[-2%] sm:h-[86%] sm:w-[min(48%,22rem)] sm:opacity-70 md:right-[2%] md:h-[92%] md:w-[min(38%,28rem)] md:opacity-90 lg:w-[min(34%,30rem)]",
           phase === "quake" ? "grieta-hero-building--quake" : "",
         ].join(" ")}
       >
@@ -164,7 +164,7 @@ export function HeroBuilding() {
         </div>
       </div>
 
-      <div className="absolute inset-y-0 left-0 w-[min(72%,36rem)] bg-[linear-gradient(90deg,rgb(11_28_51/0.9)_0%,rgb(11_28_51/0.55)_58%,transparent_100%)] md:w-[min(58%,34rem)]" />
+      <div className="absolute inset-y-0 left-0 w-[min(88%,40rem)] bg-[linear-gradient(90deg,rgb(11_28_51/0.94)_0%,rgb(11_28_51/0.72)_48%,transparent_100%)] sm:w-[min(78%,38rem)] md:w-[min(62%,34rem)]" />
     </div>
   );
 }

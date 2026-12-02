@@ -137,3 +137,24 @@ export function UserSearch(props: IconProps) {
 export function Check(props: IconProps) {
   return base(props, <path d="M20 6 9 17l-5-5" />);
 }
+
+export function Menu(props: IconProps) {
+  return base(
+    props,
+    <>
+      <path d="M4 5h16" />
+      <path d="M4 12h16" />
+      <path d="M4 19h16" />
+    </>,
+  );
+}
+
+export function X(props: IconProps) {
+  return base(
+    props,
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>,
+  );
+}

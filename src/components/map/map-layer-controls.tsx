@@ -33,7 +33,7 @@ export function MapLayerControls({ prefs, onChange, className = "" }: Props) {
     >
       <button
         type="button"
-        className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${toggleClass(isClean)}`}
+        className={`min-h-[2.25rem] rounded-[var(--radius-md)] border px-2.5 text-[length:var(--text-caption)] sm:min-h-[2.5rem] sm:px-3 sm:text-sm ${toggleClass(isClean)}`}
         aria-pressed={isClean}
         onClick={() => onChange(cleanViewPrefs())}
       >
@@ -41,7 +41,7 @@ export function MapLayerControls({ prefs, onChange, className = "" }: Props) {
       </button>
       <button
         type="button"
-        className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${toggleClass(prefs.showHazard)}`}
+        className={`min-h-[2.25rem] rounded-[var(--radius-md)] border px-2.5 text-[length:var(--text-caption)] sm:min-h-[2.5rem] sm:px-3 sm:text-sm ${toggleClass(prefs.showHazard)}`}
         aria-pressed={prefs.showHazard}
         data-testid="toggle-hazard"
         onClick={() =>
@@ -52,7 +52,7 @@ export function MapLayerControls({ prefs, onChange, className = "" }: Props) {
       </button>
       <button
         type="button"
-        className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${toggleClass(prefs.showHomes)}`}
+        className={`min-h-[2.25rem] rounded-[var(--radius-md)] border px-2.5 text-[length:var(--text-caption)] sm:min-h-[2.5rem] sm:px-3 sm:text-sm ${toggleClass(prefs.showHomes)}`}
         aria-pressed={prefs.showHomes}
         data-testid="toggle-homes"
         onClick={() => onChange({ ...prefs, showHomes: !prefs.showHomes })}
@@ -61,7 +61,7 @@ export function MapLayerControls({ prefs, onChange, className = "" }: Props) {
       </button>
       <button
         type="button"
-        className={`min-h-[2.5rem] rounded-[var(--radius-md)] border px-3 text-sm ${toggleClass(prefs.showOutlook)}`}
+        className={`min-h-[2.25rem] rounded-[var(--radius-md)] border px-2.5 text-[length:var(--text-caption)] sm:min-h-[2.5rem] sm:px-3 sm:text-sm ${toggleClass(prefs.showOutlook)}`}
         aria-pressed={prefs.showOutlook}
         data-testid="toggle-outlook"
         onClick={() =>
