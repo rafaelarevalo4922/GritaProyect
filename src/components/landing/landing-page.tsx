@@ -184,172 +184,180 @@ export function LandingPage() {
         <LandingDashboard />
       </div>
 
-      <section className="mx-auto max-w-[70rem] px-4 py-16 md:px-8 md:py-24">
-        <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
-          {t("how.title")}
-        </h2>
-        <p className="mt-2 max-w-[40ch] text-[var(--color-ink-muted)]">
-          {t("how.sub")}
-        </p>
-        <ol className="mt-10 grid gap-8 md:grid-cols-3">
-          {(["1", "2", "3"] as const).map((n) => (
-            <li key={n} className="border-t border-[var(--color-concrete-300)] pt-4">
-              <p className="text-sm font-semibold text-[var(--color-brand)]">
-                {t(`how.step${n}.label`)}
-              </p>
-              <p className="mt-2 font-[family-name:var(--font-heading)] text-xl font-semibold">
-                {t(`how.step${n}.title`)}
-              </p>
-              <p className="mt-2 text-[var(--color-ink-muted)]">
-                {t(`how.step${n}.body`)}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="border-y border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]">
-        <div className="mx-auto grid max-w-[70rem] gap-10 px-4 py-16 md:grid-cols-2 md:px-8 md:py-20">
-          <div>
-            <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold">
-              {t("means.title")}
-            </h2>
-            <p className="mt-3 text-[var(--color-ink-muted)]">{t("means.body")}</p>
-          </div>
-          <div>
-            <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold">
-              {t("means.notTitle")}
-            </h2>
-            <p className="mt-3 text-[var(--color-ink-muted)]">
-              {t("means.notBody")}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[70rem] px-4 py-16 md:px-8 md:py-24">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
+      {/* Mild “cracked wall + clean sheet” frame — softer than a full photo wall */}
+      <div className="grieta-content-wall relative z-[2] px-3 py-6 sm:px-5 sm:py-8 md:px-8 md:py-10">
+        <div
+          className="grieta-content-sheet mx-auto max-w-[72rem] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-line)] bg-[var(--color-paper)] shadow-[var(--shadow-2)]"
+          data-testid="landing-content-sheet"
+        >
+          <section className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-20">
             <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
-              {t("mapTeaser.title")}
+              {t("how.title")}
             </h2>
-            <p className="mt-2 max-w-[42ch] text-[var(--color-ink-muted)]">
-              {t("mapTeaser.sub")}
+            <p className="mt-2 max-w-[40ch] text-[var(--color-ink-muted)]">
+              {t("how.sub")}
             </p>
-          </div>
-          <Link href="/map" className="font-semibold text-[var(--color-brand)] underline-offset-4 hover:underline">
-            {t("mapTeaser.cta")}
-          </Link>
-        </div>
-        <div className="mb-3 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
-          </div>
-          <CitySwitcher
-            cities={cities}
-            value={cityId}
-            onChange={selectCity}
-            testId="landing-city-switcher"
-          />
-          <p className="text-xs text-[var(--color-ink-muted)]">
-            {t("mapTeaser.multiCityHint")}
-          </p>
-        </div>
-        {city ? (
-          <div>
-            {layerPrefs.showOutlook ? (
-              <p
-                className="mb-3 rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper)] px-3 py-2 text-xs text-[var(--color-ink-muted)]"
-                role="note"
-                data-testid="outlook-note"
-              >
-                {tMap("outlookNote")}
+            <ol className="mt-10 grid gap-8 md:grid-cols-3">
+              {(["1", "2", "3"] as const).map((n) => (
+                <li key={n} className="border-t border-[var(--color-concrete-300)] pt-4">
+                  <p className="text-sm font-semibold text-[var(--color-brand)]">
+                    {t(`how.step${n}.label`)}
+                  </p>
+                  <p className="mt-2 font-[family-name:var(--font-heading)] text-xl font-semibold">
+                    {t(`how.step${n}.title`)}
+                  </p>
+                  <p className="mt-2 text-[var(--color-ink-muted)]">
+                    {t(`how.step${n}.body`)}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="border-y border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]">
+            <div className="mx-auto grid max-w-[70rem] gap-10 px-4 py-14 md:grid-cols-2 md:px-8 md:py-16">
+              <div>
+                <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold">
+                  {t("means.title")}
+                </h2>
+                <p className="mt-3 text-[var(--color-ink-muted)]">{t("means.body")}</p>
+              </div>
+              <div>
+                <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold">
+                  {t("means.notTitle")}
+                </h2>
+                <p className="mt-3 text-[var(--color-ink-muted)]">
+                  {t("means.notBody")}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-20">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+                  {t("mapTeaser.title")}
+                </h2>
+                <p className="mt-2 max-w-[42ch] text-[var(--color-ink-muted)]">
+                  {t("mapTeaser.sub")}
+                </p>
+              </div>
+              <Link href="/map" className="font-semibold text-[var(--color-brand)] underline-offset-4 hover:underline">
+                {t("mapTeaser.cta")}
+              </Link>
+            </div>
+            <div className="mb-3 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <MapLayerControls prefs={layerPrefs} onChange={updateLayers} />
+              </div>
+              <CitySwitcher
+                cities={cities}
+                value={cityId}
+                onChange={selectCity}
+                testId="landing-city-switcher"
+              />
+              <p className="text-xs text-[var(--color-ink-muted)]">
+                {t("mapTeaser.multiCityHint")}
               </p>
+            </div>
+            {city ? (
+              <div>
+                {layerPrefs.showOutlook ? (
+                  <p
+                    className="mb-3 rounded-[var(--radius-md)] border border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)] px-3 py-2 text-xs text-[var(--color-ink-muted)]"
+                    role="note"
+                    data-testid="outlook-note"
+                  >
+                    {tMap("outlookNote")}
+                  </p>
+                ) : null}
+                <VulnerabilityMap
+                  cells={cells}
+                  center={city.center}
+                  zoom={city.zoom}
+                  attribution={t("mapTeaser.attribution")}
+                  selectedId={null}
+                  onSelect={() => undefined}
+                  showVulnerability={layerPrefs.showHomes}
+                  showHazard={layerPrefs.showHazard}
+                  hazardUrl={hazardUrl}
+                  showOutlook={layerPrefs.showOutlook}
+                  outlookHotspots={outlookHotspots}
+                  outlookSubtitle={(h) =>
+                    tMap("outlookTooltip", {
+                      count: h.eventCount,
+                      level: h.hazardLevel,
+                    })
+                  }
+                  fitToCells
+                />
+                <MapLegend
+                  showVulnerability={layerPrefs.showHomes}
+                  showHazard={layerPrefs.showHazard}
+                  showOutlook={layerPrefs.showOutlook}
+                  isDemo={isDemo}
+                  hazardSource={tMap("hazardSource")}
+                  hazardUnverified
+                />
+              </div>
             ) : null}
-            <VulnerabilityMap
-              cells={cells}
-              center={city.center}
-              zoom={city.zoom}
-              attribution={t("mapTeaser.attribution")}
-              selectedId={null}
-              onSelect={() => undefined}
-              showVulnerability={layerPrefs.showHomes}
-              showHazard={layerPrefs.showHazard}
-              hazardUrl={hazardUrl}
-              showOutlook={layerPrefs.showOutlook}
-              outlookHotspots={outlookHotspots}
-              outlookSubtitle={(h) =>
-                tMap("outlookTooltip", {
-                  count: h.eventCount,
-                  level: h.hazardLevel,
-                })
-              }
-              fitToCells
-            />
-            <MapLegend
-              showVulnerability={layerPrefs.showHomes}
-              showHazard={layerPrefs.showHazard}
-              showOutlook={layerPrefs.showOutlook}
-              isDemo={isDemo}
-              hazardSource={tMap("hazardSource")}
-              hazardUnverified
-            />
-          </div>
-        ) : null}
-      </section>
+          </section>
 
-      <section className="bg-[var(--color-concrete-100)]">
-        <div className="mx-auto max-w-[70rem] px-4 py-16 md:px-8 md:py-24">
-          <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
-            {t("biz.title")}
-          </h2>
-          <p className="mt-2 max-w-[44ch] text-[var(--color-ink-muted)]">
-            {t("biz.sub")}
-          </p>
-          <p className="mt-2 max-w-[52ch] text-sm text-[var(--color-ink-muted)]">
-            {t("biz.note")}
-          </p>
-          <ul className="mt-10 grid gap-8 md:grid-cols-3">
-            {(["engineers", "finance", "cities"] as const).map((key) => (
-              <li key={key}>
-                <h3 className="font-[family-name:var(--font-heading)] text-xl font-semibold">
-                  {t(`biz.${key}.title`)}
-                </h3>
-                <p className="mt-2 text-sm text-[var(--color-ink-muted)]">
-                  {t(`biz.${key}.body`)}
-                </p>
-                <p className="mt-3 text-sm font-medium text-[var(--color-ink-muted)]">
-                  {t(`biz.${key}.price`)}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-sm">
-            {t("biz.contact")}{" "}
-            <a
-              className="font-semibold underline underline-offset-2"
-              href="mailto:hello@grieta.app"
-            >
-              hello@grieta.app
-            </a>
-          </p>
+          <section className="border-t border-[var(--color-concrete-300)] bg-[var(--color-concrete-100)]/70">
+            <div className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-16">
+              <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+                {t("biz.title")}
+              </h2>
+              <p className="mt-2 max-w-[44ch] text-[var(--color-ink-muted)]">
+                {t("biz.sub")}
+              </p>
+              <p className="mt-2 max-w-[52ch] text-sm text-[var(--color-ink-muted)]">
+                {t("biz.note")}
+              </p>
+              <ul className="mt-10 grid gap-8 md:grid-cols-3">
+                {(["engineers", "finance", "cities"] as const).map((key) => (
+                  <li key={key}>
+                    <h3 className="font-[family-name:var(--font-heading)] text-xl font-semibold">
+                      {t(`biz.${key}.title`)}
+                    </h3>
+                    <p className="mt-2 text-sm text-[var(--color-ink-muted)]">
+                      {t(`biz.${key}.body`)}
+                    </p>
+                    <p className="mt-3 text-sm font-medium text-[var(--color-ink-muted)]">
+                      {t(`biz.${key}.price`)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-sm">
+                {t("biz.contact")}{" "}
+                <a
+                  className="font-semibold underline underline-offset-2"
+                  href="mailto:hello@grieta.app"
+                >
+                  hello@grieta.app
+                </a>
+              </p>
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-[70rem] px-4 py-14 md:px-8 md:py-16">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+              {t("method.title")}
+            </h2>
+            <p className="mt-3 max-w-[52ch] text-[var(--color-ink-muted)]">
+              {t("method.body")}
+            </p>
+            <ul className="mt-6 list-disc space-y-2 pl-5 text-sm text-[var(--color-ink-muted)]">
+              <li>{t("method.sources.hazard")}</li>
+              <li>{t("method.sources.usgs")}</li>
+              <li>{t("method.sources.osm")}</li>
+              <li>{t("method.sources.practice")}</li>
+            </ul>
+          </section>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-[70rem] px-4 py-16 md:px-8 md:py-24">
-        <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
-          {t("method.title")}
-        </h2>
-        <p className="mt-3 max-w-[52ch] text-[var(--color-ink-muted)]">
-          {t("method.body")}
-        </p>
-        <ul className="mt-6 list-disc space-y-2 pl-5 text-sm text-[var(--color-ink-muted)]">
-          <li>{t("method.sources.hazard")}</li>
-          <li>{t("method.sources.usgs")}</li>
-          <li>{t("method.sources.osm")}</li>
-          <li>{t("method.sources.practice")}</li>
-        </ul>
-      </section>
+      </div>
 
       <footer className="border-t border-[var(--color-concrete-300)] bg-[var(--color-hero-night)] text-[var(--color-paper)]">
         <div className="mx-auto flex max-w-[70rem] flex-col gap-4 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between md:px-8">

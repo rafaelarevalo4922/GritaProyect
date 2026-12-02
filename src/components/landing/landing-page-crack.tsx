@@ -153,7 +153,7 @@ function EdgeCrack({ side, progress, introReady, scrollDriving }: EdgeProps) {
   return (
     <div
       className={[
-        "pointer-events-none absolute inset-y-0 z-[3] w-[min(11vw,4.5rem)] select-none sm:w-[min(9vw,5rem)] md:w-[5.25rem]",
+        "pointer-events-none absolute inset-y-0 z-[3] w-[min(9vw,3.75rem)] select-none opacity-80 sm:w-[min(8vw,4.25rem)] md:w-[4.5rem]",
         side === "left" ? "left-0" : "right-0",
       ].join(" ")}
       aria-hidden

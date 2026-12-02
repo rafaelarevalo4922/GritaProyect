@@ -60,6 +60,22 @@ body {
   }
 }
 
+/* Mild cracked-wall frame behind the clean content sheet */
+.grieta-content-wall {
+  background-color: #e7e2da;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgb(20 32 51 / 0.04) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 42%, rgb(0 0 0 / 0.05) 0 1px, transparent 1.5px),
+    linear-gradient(90deg, rgb(210 204 194 / 0.9) 0%, transparent 9%, transparent 91%, rgb(210 204 194 / 0.9) 100%),
+    linear-gradient(180deg, #ebe6de 0%, #e2ddd4 100%);
+  background-size: 8px 8px, 10px 10px, 100% 100%, 100% 100%;
+}
+
+.grieta-content-sheet {
+  position: relative;
+  z-index: 2;
+}
+
 /* —— Hero polished-concrete building —— */
 .grieta-concrete-noise {
   background-image:
