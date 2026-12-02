@@ -8,6 +8,7 @@ import { Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
 import { AppHeader } from "@/components/layout/app-header";
 import { LandingDashboard } from "@/components/landing/landing-dashboard";
+import { LandingPageCrack } from "@/components/landing/landing-page-crack";
 import { MapLayerControls } from "@/components/map/map-layer-controls";
 import { MapLegend } from "@/components/map/map-legend";
 import { CitySwitcher } from "@/components/map/city-switcher";
@@ -122,11 +123,12 @@ export function LandingPage() {
 
 
   return (
-    <div className="overflow-x-hidden bg-[var(--color-paper)] text-[var(--color-ink)]">
+    <div className="relative overflow-x-hidden bg-[var(--color-paper)] text-[var(--color-ink)]">
+      <LandingPageCrack />
       <AppHeader darkZoneId="landing-dark" initialTone="dark" />
 
       {/* Dark band: hero + dashboard — sticky header stays night-toned while this is on screen */}
-      <div id="landing-dark" className="bg-[var(--color-hero-night)] text-[var(--color-paper)]">
+      <div id="landing-dark" className="relative bg-[var(--color-hero-night)] text-[var(--color-paper)]">
         <section className="relative isolate min-h-[100svh] overflow-hidden">
           <div
             className="pointer-events-none absolute inset-0 opacity-40"
@@ -179,7 +181,7 @@ export function LandingPage() {
             </div>
             <CrackLine
               className="mt-10 max-w-xs text-[var(--color-paper)]/40"
-              animated
+              once
               label={t("loadingLine")}
             />
           </div>
