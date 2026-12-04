@@ -27,7 +27,7 @@ Being useful without overclaiming: separating what science can estimate (hazard,
 - Writing rules as plain-language cards keeps docs, tests and code in sync (38 cards compiled by `npm run rules:build`).
 - A forbidden-word check on result, report and landing text keeps copy honest.
 - Property tests state what the engine must never do. At 1,000 runs they found no counterexample yet.
-- Built with Kiro. `.kiro/` holds the specs, steering, hooks, agent and MCP server. See `docs/KIRO.md`.
+- Built with Kiro for specs, steering, hooks, the safety-reviewer agent and MCP; early product stories were prototyped in Cursor and consolidated on 26 Nov. See `docs/KIRO.md`.
 
 ## What's next
 
@@ -35,15 +35,15 @@ Civil engineer review of every rule, more countries through country cards, a pro
 
 ## How to try
 
-1. Open the live URL (add after Vercel deploy).
-2. Tap **See a demo** → Lima red template, no login (`/demo`).
+1. Open https://grita-proyect.vercel.app
+2. Tap **See a demo** → Lima red template, no login (`/en/demo`).
 3. Or walk the full check: location → home → cracks → result → share / map.
 
 ## Links
 
-- Live URL: _(add after Vercel deploy)_
-- Demo: `/demo`
-- Repo: _(this repository)_
+- Live URL: https://grita-proyect.vercel.app
+- Demo: https://grita-proyect.vercel.app/en/demo
+- Repo: https://github.com/rafaelarevalo4922/GritaProyect
 - Video: _(YouTube public link after Epic 18.3)_
 - Write-up: [docs/KIRO.md](./KIRO.md)
 

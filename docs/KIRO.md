@@ -8,11 +8,11 @@ Honest write-up for Kiroween 2026. Claims below map to `docs/DEVLOG.md` and file
 - **Steering** in `.kiro/steering/` (`product`, `tech`, `structure`, `hackathon-rules`).
 - **Hooks** in `.kiro/hooks/` (8 files: `domain-pbt`, `config-check`, `messages-copy`, `check-a11y-review`, `rules-on-save`, `country-on-save`, `methodology-stale-check`, `tasks-devlog`).
 - **Rule / country cards** in `.kiro/specs/rules/*.md` and `.kiro/specs/countries/*.md` → `npm run rules:build` / `countries:build`.
-- **Custom agent**: Safety reviewer (`.kiro/agents/safety-reviewer.md`) — audits overclaiming before epic close.
+- **Custom agent** (`.kiro/agents/safety-reviewer.md`): a safety-reviewer agent checks user-facing changes against Grieta’s safety rules — no wording that calls a home “safe”, “certified” or “approved”, no earthquake predictions, and red flags always shown first. It also guards playful copy on red results and coordinate leaks on share/map APIs, then returns **PASS** or **BLOCK** with citations.
 - **Property-based tests** under `tests/property/` (diagnose invariants, geo rounding, monitoring, generated rule props).
 - **MCP**: `packages/seismic-mcp` (stdio) registered in `.kiro/settings/mcp.json`. Context7 is listed there but disabled, and we did not use it.
 
-Implementation was done in **Kiro** (IDE / CLI). `docs/DEVLOG.md` lists Kiro IDE as the tool for each story. `.kiro/` (specs, steering, hooks, agent, MCP) is the source of truth for the build.
+Early product stories (epics 1–18 + 25 Nov polish) were prototyped in **Cursor** during the submission period and consolidated into this repository on **26 Nov 2026**. From that cutover onward, Epic 22 and continued `.kiro/` work (specs, steering, hooks, safety-reviewer agent, MCP registration) were done in **Kiro**. Each `docs/DEVLOG.md` entry names the real tool.
 
 ## Specs vs vibe coding (examples)
 
@@ -46,7 +46,7 @@ PENDING: record the `rules-on-save` hook and a `seismic-mcp` call in Kiro IDE, t
 
 ## What was *not* built only in Kiro
 
-Deploy credentials (Supabase/Vercel), video recording, engineer sign-off, and sales calls are human/ops. Live vision (`FEATURE_REAL_AI`) ships behind a flag with a mock default.
+Epics 1–18 and the 25 Nov audit/confidence polish were prototyped in Cursor before the Nov 26 git consolidation — see DEVLOG tool tags. Deploy credentials (Supabase/Vercel), video recording, engineer sign-off, and sales calls are human/ops. Live vision (`FEATURE_REAL_AI`) ships behind a flag with a mock default.
 
 ## Powers / third parties
 

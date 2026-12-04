@@ -8,8 +8,8 @@ This is **not** a structural certificate. The app never says a home is "safe", "
 
 ## Live demo
 
-- **App:** set `APP_BASE_URL` after Vercel deploy (see Deployment).
-- **One-click demo:** `/demo` — Lima red template, no login.
+- **App:** https://grita-proyect.vercel.app
+- **One-click demo:** https://grita-proyect.vercel.app/en/demo — Lima red template, no login.
 - **Default locale:** Spanish (`/es`), English at `/en`.
 
 ## The problem
@@ -94,7 +94,7 @@ Open [http://localhost:3000](http://localhost:3000) (redirects to `/es`).
 
 ## Operations (uptime until 29 Jan 2027)
 
-Vercel Cron (`vercel.json`) hits `/api/health` daily (14:00 UTC). That endpoint runs a trivial Supabase query so the free-tier project does not idle-pause. Alternative: paid Vercel/Supabase for the judging window. Document the live URL here after deploy.
+Vercel Cron (`vercel.json`) hits `/api/health` daily (14:00 UTC). That endpoint runs a trivial Supabase query so the free-tier project does not idle-pause. Alternative: paid Vercel/Supabase for the judging window. Live URL: https://grita-proyect.vercel.app.
 
 **Secrets:** never commit `.env.local`. Service role is server-only. Share links use `report_shares` tokens, not HMAC secrets.
 
@@ -131,6 +131,12 @@ Approximate grid cells only. Shared reports carry city + level, not coordinates.
 ## Specs & Kiro
 
 Spec-driven via [AGENTS.md](./AGENTS.md) and `.kiro/`. Write-up: [docs/KIRO.md](./docs/KIRO.md), video outline [docs/VIDEO.md](./docs/VIDEO.md), Devpost draft [docs/DEVPOST.md](./docs/DEVPOST.md). Dev log: [docs/DEVLOG.md](./docs/DEVLOG.md).
+
+**CUSTOM AGENT** (`.kiro/agents/safety-reviewer.md`): a safety-reviewer agent checks user-facing changes against Grieta’s safety rules — no wording that calls a home “safe”, “certified” or “approved”, no earthquake predictions, red flags always shown first, and share/map APIs that never leak exact coordinates or assessment ids. It reports **PASS** or **BLOCK** with file:key citations before an epic closes.
+
+### Pre-existing / early tooling note
+
+Early stories (epics **1–18** and the 25 Nov audit/confidence polish) were prototyped in **Cursor** during the submission period and consolidated into this repository on **26 Nov 2026** (that is why git history starts with a large first commit). From that cutover onward, Epic **22** and the continued work in `.kiro/` (specs, steering, hooks, the safety-reviewer agent, MCP registration) were done in **Kiro**. Rules require using Kiro — not using *only* Kiro — so each `docs/DEVLOG.md` entry names the real tool.
 
 ## License
 
