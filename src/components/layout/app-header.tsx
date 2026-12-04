@@ -21,7 +21,7 @@ type AppHeaderProps = {
   initialTone?: HeaderTone;
 };
 
-type NavHref = "/home" | "/check" | "/map" | "/pros" | "/settings";
+type NavHref = "/home" | "/check" | "/map" | "/pros" | "/info" | "/settings";
 
 export function AppHeader({
   darkZoneId = null,
@@ -43,6 +43,7 @@ export function AppHeader({
     ...(features.prosDirectory
       ? [{ href: "/pros" as const, label: t("nav.pros") }]
       : []),
+    { href: "/info", label: t("nav.info") },
     { href: "/settings", label: t("nav.settings") },
   ];
 
