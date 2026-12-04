@@ -360,6 +360,28 @@ export function LandingPage() {
               <li>{t("method.sources.practice")}</li>
             </ul>
           </section>
+
+          <section
+            className="border-t border-[var(--color-concrete-300)] bg-[var(--color-paper-raised)]"
+            data-testid="landing-app-info"
+          >
+            <div className="mx-auto flex max-w-[var(--content-max)] flex-col gap-4 px-4 py-10 sm:flex-row sm:items-end sm:justify-between sm:py-14 md:px-8 md:py-16">
+              <div>
+                <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-title)] font-bold leading-[var(--leading-tight)]">
+                  {t("infoTeaser.title")}
+                </h2>
+                <p className="mt-3 max-w-[46ch] text-[length:var(--text-body)] text-[var(--color-ink-muted)]">
+                  {t("infoTeaser.body")}
+                </p>
+              </div>
+              <Link
+                href="/info"
+                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-brand)] px-4 text-sm font-semibold text-[var(--color-paper)] hover:opacity-95"
+              >
+                {t("infoTeaser.cta")}
+              </Link>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -367,6 +389,9 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-[70rem] flex-col gap-4 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between md:px-8">
           <p>{t("footer.built")}</p>
           <div className="flex flex-wrap gap-4">
+            <Link href="/info" className="underline-offset-4 hover:underline">
+              {t("footer.appInfo")}
+            </Link>
             <Link href="/terms" className="underline-offset-4 hover:underline">
               {t("footer.terms")}
             </Link>

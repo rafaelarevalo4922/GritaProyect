@@ -114,8 +114,31 @@
       "terms": "Terms",
       "disclaimer": "Disclaimer",
       "privacy": "Privacy",
-      "methodology": "Methodology"
+      "methodology": "Methodology",
+      "appInfo": "Application information"
+    },
+    "infoTeaser": {
+      "title": "Application information",
+      "body": "Download the PDF or Word project overview: what Grieta does, how it works, and what we used to build it.",
+      "cta": "View downloads"
     }
+  },
+  "appInfo": {
+    "eyebrow": "Documentation",
+    "title": "Application information",
+    "body": "Project overview materials for Grieta: what the product does, how the check flow is implemented, and which technical pieces we used. Handy when you cannot attach PDF/Word in an external submission form.",
+    "bullets": {
+      "what": "What Grieta is and is not (visual pre-diagnosis, not a certificate).",
+      "how": "How the flow works: location, questionnaire, cracks, result, and map.",
+      "stack": "What we used to build it (Next.js, versioned rules, Kiro, MCP, public data sources)."
+    },
+    "downloadsTitle": "Downloads",
+    "downloadsSub": "Files served from this app. Open or save them on your device.",
+    "downloadPdf": "Download PDF",
+    "downloadDocx": "Download Word (.docx)",
+    "alsoInRepo": "They also live in the repository under",
+    "methodologyLink": "See methodology",
+    "homeLink": "Back home"
   },
   "check": {
     "title": "Check",

@@ -114,8 +114,31 @@
       "terms": "Términos",
       "disclaimer": "Descargo",
       "privacy": "Privacidad",
-      "methodology": "Metodología"
+      "methodology": "Metodología",
+      "appInfo": "Información de la aplicación"
+    },
+    "infoTeaser": {
+      "title": "Información de la aplicación",
+      "body": "Descarga el PDF o el Word con el overview del proyecto: qué hace Grieta, cómo funciona y qué se empleó para construirlo.",
+      "cta": "Ver descargas"
     }
+  },
+  "appInfo": {
+    "eyebrow": "Documentación",
+    "title": "Información de la aplicación",
+    "body": "Aquí tienes el material de overview de Grieta: para entender qué hace el producto, cómo se implementa el flujo de revisión y qué piezas técnicas se emplearon. Útil si no puedes adjuntar PDF/Word en una presentación externa.",
+    "bullets": {
+      "what": "Qué es Grieta y qué no es (prediagnóstico visual, no certificado).",
+      "how": "Cómo funciona el flujo: ubicación, cuestionario, grietas, resultado y mapa.",
+      "stack": "Qué se usó para construirlo (Next.js, reglas versionadas, Kiro, MCP, fuentes públicas)."
+    },
+    "downloadsTitle": "Descargas",
+    "downloadsSub": "Archivos servidos desde esta app. Se abren o descargan en tu dispositivo.",
+    "downloadPdf": "Descargar PDF",
+    "downloadDocx": "Descargar Word (.docx)",
+    "alsoInRepo": "También están en el repositorio en",
+    "methodologyLink": "Ver metodología",
+    "homeLink": "Volver al inicio"
   },
   "check": {
     "title": "Revisión",

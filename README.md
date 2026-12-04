@@ -10,7 +10,10 @@ This is **not** a structural certificate. The app never says a home is "safe", "
 
 - **App:** https://grita-proyect.vercel.app
 - **One-click demo:** https://grita-proyect.vercel.app/en/demo — Lima red template, no login.
+- **Application information (PDF + Word downloads):** https://grita-proyect.vercel.app/en/info
 - **Default locale:** Spanish (`/es`), English at `/en`.
+
+Overview files also live in [`docs/overview/`](./docs/overview/) and are served from `/docs/` on the live site.
 
 ## The problem
 
